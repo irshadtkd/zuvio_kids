@@ -12,7 +12,6 @@ import 'package:zuvio_kids/core/widgets/animated_kid_background.dart';
 import 'package:zuvio_kids/core/widgets/floating_mascot.dart';
 import 'package:zuvio_kids/core/widgets/kid_back_button.dart';
 import '../providers/animals_provider.dart';
-import '../widgets/animal_ai_magic_overlay.dart';
 import '../widgets/animal_animated_illustration.dart';
 import '../widgets/animal_step_indicator.dart';
 
@@ -94,18 +93,6 @@ class _AnimalsLearningScreenState extends ConsumerState<AnimalsLearningScreen> {
 
   bool _hasShownMidQuiz = false;
 
-  /// Controls the AI Magic overlay visibility.
-  bool _showAiMagic = false;
-
-  void _openAiMagic() {
-    KidSoundService.instance.stop();
-    setState(() => _showAiMagic = true);
-  }
-
-  void _closeAiMagic() {
-    setState(() => _showAiMagic = false);
-  }
-
   Future<void> _handleNext() async {
     final notifier = ref.read(animalsNotifierProvider.notifier);
     final state = ref.read(animalsNotifierProvider).valueOrNull;
@@ -127,7 +114,7 @@ class _AnimalsLearningScreenState extends ConsumerState<AnimalsLearningScreen> {
 
     return Scaffold(
       body: AnimatedKidBackground(
-        // The AI Magic overlay covers the full width; the lesson is centred below
+        // The mascot sits at the screen edge; the lesson is centred below
         maxContentWidth: double.infinity,
         child: SafeArea(
         child: asyncState.when(
@@ -401,13 +388,6 @@ class _AnimalsLearningScreenState extends ConsumerState<AnimalsLearningScreen> {
                               ),
                             ),
                             const SizedBox(height: 18),
-  
-                            // ── AI Magic Button ──────────────────────────────
-                            AnimalAiMagicButton(
-                              animalColor: animalColor,
-                              onPressed: _openAiMagic,
-                            ),
-                            const SizedBox(height: 18),
                           ],
                         ),
                       ),
@@ -517,27 +497,6 @@ class _AnimalsLearningScreenState extends ConsumerState<AnimalsLearningScreen> {
               bottom: 90,
               child: FloatingMascot(size: 60),
             ),
-
-            // ── AI Magic Overlay (shown when _showAiMagic is true) ─────────
-            if (_showAiMagic)
-              Positioned.fill(
-                child: Builder(
-                  builder: (context) {
-                    final state =
-                        ref.read(animalsNotifierProvider).valueOrNull;
-                    final animal = state?.currentAnimal;
-                    if (animal == null) return const SizedBox.shrink();
-                    return AnimalAiMagicOverlay(
-                      key: ValueKey(
-                          'ai_magic_${animal.id}_${DateTime.now().millisecondsSinceEpoch}'),
-                      animalEnglishName: animal.englishName,
-                      animalColor: Color(animal.colorValue),
-                      soundAssetId: animal.soundAssetId,
-                      onClose: _closeAiMagic,
-                    );
-                  },
-                ),
-              ),
           ],
         );
       },

@@ -947,14 +947,5 @@ class AppLocalizationsEn extends AppLocalizations {
   String get animalsQuizPlaySound => 'Play Sound Again';
 
   @override
-  String get btnAiMagic => '✨ AI Magic';
-
-  @override
-  String get aiMagicLoading => 'Generating magic...';
-
-  @override
-  String get aiMagicError => 'Magic is resting. Try again!';
-
-  @override
   String get colorsCongratsSubtitleUkg => 'You learned all 13 colors!';
 }

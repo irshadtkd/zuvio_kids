@@ -1371,18 +1371,6 @@
   "@animalsQuizPlaySound": {
     "description": "Button to replay the animal sound in quiz"
   },
-  "btnAiMagic": "✨ AI Magic",
-  "@btnAiMagic": {
-    "description": "Button label for the AI Magic feature in Animals session"
-  },
-  "aiMagicLoading": "Generating magic...",
-  "@aiMagicLoading": {
-    "description": "Message shown while AI magic is loading"
-  },
-  "aiMagicError": "Magic is resting. Try again!",
-  "@aiMagicError": {
-    "description": "Message shown when AI magic fails"
-  },
   "colorsCongratsSubtitleUkg": "You learned all 13 colors!",
   "@colorsCongratsSubtitleUkg": {
     "description": "Subtitle on colors congratulations screen for UKG"

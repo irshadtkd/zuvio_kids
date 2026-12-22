@@ -42,14 +42,6 @@ abstract final class CommonKeys {
   static const String prefStreakLastDate = 'pref_streak_last_date';
   static const String prefStreakRecord = 'pref_streak_record';
   static const String prefUnlockedBadges = 'pref_unlocked_badges';
-  static const String prefAiStudioApiKey = 'pref_ai_studio_api_key';
-
-  // ── AI Studio Configuration ───────────────────────────────────────────
-  static const String defaultAiStudio =
-      '';
-
-  static const String geminiEndpoint =
-      'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent';
 
   // ── Animals Session Identifiers ───────────────────────────────────────
   static const String sessionAnimals1 = 'animals_session_1';

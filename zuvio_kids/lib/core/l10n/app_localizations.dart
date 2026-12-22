@@ -1850,24 +1850,6 @@ abstract class AppLocalizations {
   /// **'Play Sound Again'**
   String get animalsQuizPlaySound;
 
-  /// Button label for the AI Magic feature in Animals session
-  ///
-  /// In en, this message translates to:
-  /// **'✨ AI Magic'**
-  String get btnAiMagic;
-
-  /// Message shown while AI magic is loading
-  ///
-  /// In en, this message translates to:
-  /// **'Generating magic...'**
-  String get aiMagicLoading;
-
-  /// Message shown when AI magic fails
-  ///
-  /// In en, this message translates to:
-  /// **'Magic is resting. Try again!'**
-  String get aiMagicError;
-
   /// Subtitle on colors congratulations screen for UKG
   ///
   /// In en, this message translates to:
