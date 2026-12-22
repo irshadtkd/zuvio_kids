@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zuvio_kids/core/constants/app_colors.dart';
-import 'package:zuvio_kids/core/constants/app_strings.dart';
+import 'package:zuvio_kids/core/constants/common_keys.dart';
 import 'package:zuvio_kids/core/l10n/app_localizations.dart';
 import 'package:zuvio_kids/core/providers/app_theme_provider.dart';
 import 'package:zuvio_kids/core/theme/app_theme.dart';
@@ -44,7 +44,7 @@ void main() {
 
       final prefs = await SharedPreferences.getInstance();
       expect(
-        prefs.getString(AppStrings.prefThemeMode),
+        prefs.getString(CommonKeys.prefThemeMode),
         AppThemeMode.candyCarnival.name,
       );
     });
@@ -66,14 +66,14 @@ void main() {
 
       final prefs = await SharedPreferences.getInstance();
       expect(
-        prefs.getString(AppStrings.prefThemeMode),
+        prefs.getString(CommonKeys.prefThemeMode),
         AppThemeMode.magicMeadow.name,
       );
     });
 
     test('retains selected theme across restarts', () async {
       SharedPreferences.setMockInitialValues({
-        AppStrings.prefThemeMode: AppThemeMode.candyCarnival.name,
+        CommonKeys.prefThemeMode: AppThemeMode.candyCarnival.name,
       });
 
       final container = ProviderContainer();
@@ -85,7 +85,7 @@ void main() {
 
     test('resets to default sunnySky and removes pref key on logout', () async {
       SharedPreferences.setMockInitialValues({
-        AppStrings.prefThemeMode: AppThemeMode.magicMeadow.name,
+        CommonKeys.prefThemeMode: AppThemeMode.magicMeadow.name,
       });
 
       final container = ProviderContainer();
@@ -100,7 +100,7 @@ void main() {
       );
 
       final prefs = await SharedPreferences.getInstance();
-      expect(prefs.containsKey(AppStrings.prefThemeMode), isFalse);
+      expect(prefs.containsKey(CommonKeys.prefThemeMode), isFalse);
     });
   });
 

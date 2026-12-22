@@ -1,6 +1,6 @@
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:just_audio/just_audio.dart';
-import 'package:zuvio_kids/core/constants/app_strings.dart';
+import 'package:zuvio_kids/core/constants/common_keys.dart';
 import 'package:zuvio_kids/core/utils/app_logger.dart';
 
 /// Centralised sound helper used by kid screens.
@@ -27,12 +27,12 @@ class KidSoundService {
 
   // ── Onomatopoeia fallback map (used when WAV asset is unavailable) ────────
   static const Map<String, String> _animalOnomatopoeia = {
-    AppStrings.idFriendPanda: 'Mmm… mrrr!',
-    AppStrings.idFriendBunny: 'Squeak squeak!',
-    AppStrings.idFriendLion: 'Roaarrr!',
-    AppStrings.idFriendFrog: 'Ribbit ribbit!',
-    AppStrings.idFriendCat: 'Meow!',
-    AppStrings.idFriendDog: 'Woof woof!',
+    CommonKeys.idFriendPanda: 'Mmm… mrrr!',
+    CommonKeys.idFriendBunny: 'Squeak squeak!',
+    CommonKeys.idFriendLion: 'Roaarrr!',
+    CommonKeys.idFriendFrog: 'Ribbit ribbit!',
+    CommonKeys.idFriendCat: 'Meow!',
+    CommonKeys.idFriendDog: 'Woof woof!',
   };
 
   // ── TTS initialisation ───────────────────────────────────────────────────
@@ -148,7 +148,7 @@ class KidSoundService {
   Future<void> playAnimalSound(String animalId) async {
     if (_isMuted) return;
     final id = animalId.toLowerCase();
-    final assetPath = '${AppStrings.assetsAudio}animals/$id.wav';
+    final assetPath = '${CommonKeys.assetsAudio}animals/$id.wav';
 
     try {
       await _tts.stop(); // Silence any ongoing TTS
@@ -172,7 +172,7 @@ class KidSoundService {
     if (_isMuted) return;
     try {
       await _clappingPlayer.stop();
-      await _clappingPlayer.setAsset(AppStrings.assetClappingSound);
+      await _clappingPlayer.setAsset(CommonKeys.assetClappingSound);
       await _clappingPlayer.seek(Duration.zero);
       await _clappingPlayer.play();
     } catch (e) {
@@ -185,7 +185,7 @@ class KidSoundService {
   Future<void> playCelebrationSounds(String animalId) async {
     if (_isMuted) return;
     final id = animalId.toLowerCase();
-    final animalAssetPath = '${AppStrings.assetsAudio}animals/$id.wav';
+    final animalAssetPath = '${CommonKeys.assetsAudio}animals/$id.wav';
 
     try {
       try {
@@ -218,7 +218,7 @@ class KidSoundService {
       // Play clapping sound
       final playClap = () async {
         try {
-          await _clappingPlayer.setAsset(AppStrings.assetClappingSound);
+          await _clappingPlayer.setAsset(CommonKeys.assetClappingSound);
           await _clappingPlayer.seek(Duration.zero);
           await _clappingPlayer.play();
         } catch (e) {

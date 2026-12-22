@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:zuvio_kids/core/constants/app_strings.dart';
+import 'package:zuvio_kids/core/constants/common_keys.dart';
 import 'package:zuvio_kids/core/providers/mascot_provider.dart';
 import 'package:zuvio_kids/core/utils/feedback_voice_bank.dart';
 import 'package:zuvio_kids/core/utils/kid_sound_service.dart';
@@ -117,7 +117,7 @@ class _FloatingMascotState extends ConsumerState<FloatingMascot>
     final onboardingState = ref.watch(onboardingNotifierProvider).valueOrNull;
     final avatar = onboardingState?.friendAvatar.isNotEmpty == true
         ? onboardingState!.friendAvatar
-        : AppStrings.defaultFriend;
+        : CommonKeys.defaultFriend;
 
     final hasMessage = widget.showSpeechBubble &&
         mascotState.speechMessage != null &&

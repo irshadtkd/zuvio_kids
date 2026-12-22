@@ -15,6 +15,7 @@ class NumbersState {
     this.selectedQuizAnswer,
     this.isAnswerCorrect,
     this.isSessionCompleted = false,
+    this.revisedCount = 0,
   });
 
   final String studentName;
@@ -27,6 +28,12 @@ class NumbersState {
   final int? selectedQuizAnswer;
   final bool? isAnswerCorrect;
   final bool isSessionCompleted;
+
+  /// How many numbers have been counted, in order, on the revision screen.
+  final int revisedCount;
+
+  bool get isRevisionComplete =>
+      activeSession != null && revisedCount >= activeSession!.numbers.length;
 
   NumberEntity? get currentNumber {
     if (activeSession == null) return null;
@@ -53,6 +60,7 @@ class NumbersState {
     int? selectedQuizAnswer,
     bool? isAnswerCorrect,
     bool? isSessionCompleted,
+    int? revisedCount,
     bool clearActiveSession = false,
     bool clearSelectedQuizAnswer = false,
     bool clearIsAnswerCorrect = false,
@@ -73,6 +81,7 @@ class NumbersState {
           ? null
           : (isAnswerCorrect ?? this.isAnswerCorrect),
       isSessionCompleted: isSessionCompleted ?? this.isSessionCompleted,
+      revisedCount: revisedCount ?? this.revisedCount,
     );
   }
 }

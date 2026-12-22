@@ -4,6 +4,7 @@ import 'package:zuvio_kids/core/constants/app_colors.dart';
 import 'package:zuvio_kids/core/constants/app_routes.dart';
 import 'package:zuvio_kids/core/constants/app_sizes.dart';
 import 'package:zuvio_kids/core/constants/app_strings.dart';
+import 'package:zuvio_kids/core/constants/common_keys.dart';
 import 'package:zuvio_kids/core/l10n/app_localizations.dart';
 import 'package:zuvio_kids/core/providers/app_theme_provider.dart';
 import 'package:zuvio_kids/core/providers/star_points_provider.dart';
@@ -175,7 +176,7 @@ class HomeScreen extends ConsumerWidget {
         state?.name.isNotEmpty == true ? state!.name : AppStrings.defaultChildName;
     final avatar = state?.friendAvatar.isNotEmpty == true
         ? state!.friendAvatar
-        : AppStrings.defaultFriend;
+        : CommonKeys.defaultFriend;
 
     // Speak mascot greeting once on first build
     ref.listen(onboardingNotifierProvider, (previous, next) {

@@ -11,6 +11,7 @@ abstract final class AppRoutes {
   static const String alphabetCongrats = '/alphabet/congrats';
   static const String numbersHub = '/numbers';
   static const String numbersLearning = '/numbers/learning';
+  static const String numbersRevision = '/numbers/revision';
   static const String numbersCongrats = '/numbers/congrats';
   static const String colorsLearning = '/colors/learning';
   static const String colorsCongrats = '/colors/congrats';

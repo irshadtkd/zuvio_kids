@@ -1,0 +1,1370 @@
+{
+  "@@locale": "en",
+
+  "appName": "ZuvioKids",
+  "@appName": {
+    "description": "The name of the application"
+  },
+
+  "btnRetry": "Retry",
+  "@btnRetry": {
+    "description": "Label for the Retry button shown on error screens"
+  },
+
+  "btnNext": "Next",
+  "@btnNext": {
+    "description": "Label for the Next navigation button"
+  },
+
+  "btnBack": "Back",
+  "@btnBack": {
+    "description": "Label for the Back navigation button"
+  },
+
+  "btnClose": "Close",
+  "@btnClose": {
+    "description": "Label for the Close button"
+  },
+
+  "btnStart": "Start",
+  "@btnStart": {
+    "description": "Label for the Start button"
+  },
+
+  "errorNetworkUnavailable": "No internet connection. Please try again.",
+  "@errorNetworkUnavailable": {
+    "description": "Error message shown when the device has no network connection"
+  },
+
+  "errorCacheFailure": "Could not load saved data. Please try again.",
+  "@errorCacheFailure": {
+    "description": "Error message shown when local cache cannot be read"
+  },
+
+  "errorPermissionDenied": "Permission denied. Please check your settings.",
+  "@errorPermissionDenied": {
+    "description": "Error message shown when the app lacks a required permission"
+  },
+
+  "errorUnexpected": "Something went wrong. Please try again later.",
+  "@errorUnexpected": {
+    "description": "Generic fallback error message"
+  },
+
+  "errorPageNotFound": "404 — Page not found",
+  "@errorPageNotFound": {
+    "description": "Error message when route is not found"
+  },
+
+  "titleSplashAdventure": "Kids Learning Adventure",
+  "@titleSplashAdventure": {
+    "description": "Title on the splash screen"
+  },
+
+  "subtitleSplash": "See, listen, touch, play!",
+  "@subtitleSplash": {
+    "description": "Subtitle on the splash screen"
+  },
+
+  "captionSplash": "No ads. Works offline.",
+  "@captionSplash": {
+    "description": "Footer caption on the splash screen"
+  },
+
+  "headingWelcomeFriend": "Hello, friend!",
+  "@headingWelcomeFriend": {
+    "description": "Heading on the welcome card"
+  },
+
+  "msgWelcomePanda": "I am Panda. Let us learn and play together!",
+  "@msgWelcomePanda": {
+    "description": "Welcome message spoken by Panda"
+  },
+
+  "btnForParents": "For parents",
+  "@btnForParents": {
+    "description": "Button to open the parents section"
+  },
+
+  "titleYourName": "Your name",
+  "@titleYourName": {
+    "description": "Title for name input step"
+  },
+
+  "speechBubbleName": "A grown-up can type my friend's name.",
+  "@speechBubbleName": {
+    "description": "Instruction in speech bubble on name step"
+  },
+
+  "labelName": "Name",
+  "@labelName": {
+    "description": "Label for child name input"
+  },
+
+  "hintChildName": "Mia",
+  "@hintChildName": {
+    "description": "Placeholder hint for name input"
+  },
+
+  "titleMyClass": "My class",
+  "@titleMyClass": {
+    "description": "Title for class selection step"
+  },
+
+  "speechBubbleClass": "Which class are you in?",
+  "@speechBubbleClass": {
+    "description": "Speech bubble prompt for class selection"
+  },
+
+  "classPreKg": "Pre-KG",
+  "@classPreKg": {
+    "description": "Pre-KG class label"
+  },
+
+  "agesPreKg": "Ages 3-4",
+  "@agesPreKg": {
+    "description": "Age range for Pre-KG"
+  },
+
+  "classLkg": "LKG",
+  "@classLkg": {
+    "description": "LKG class label"
+  },
+
+  "agesLkg": "Ages 4-5",
+  "@agesLkg": {
+    "description": "Age range for LKG"
+  },
+
+  "classUkg": "UKG",
+  "@classUkg": {
+    "description": "UKG class label"
+  },
+
+  "agesUkg": "Ages 5-6",
+  "@agesUkg": {
+    "description": "Age range for UKG"
+  },
+
+  "statusSelected": "Selected",
+  "@statusSelected": {
+    "description": "Text indicating item is selected"
+  },
+
+  "titleMyFriend": "My friend",
+  "@titleMyFriend": {
+    "description": "Title for friend selection step"
+  },
+
+  "speechBubbleFriend": "Pick a cartoon friend to learn with!",
+  "@speechBubbleFriend": {
+    "description": "Speech bubble prompt for friend selection"
+  },
+
+  "friendPanda": "Panda",
+  "@friendPanda": {
+    "description": "Name of Panda character"
+  },
+
+  "friendBunny": "Bunny",
+  "@friendBunny": {
+    "description": "Name of Bunny character"
+  },
+
+  "friendLion": "Lion",
+  "@friendLion": {
+    "description": "Name of Lion character"
+  },
+
+  "friendFrog": "Frog",
+  "@friendFrog": {
+    "description": "Name of Frog character"
+  },
+
+  "friendCat": "Cat",
+  "@friendCat": {
+    "description": "Name of Cat character"
+  },
+
+  "friendDog": "Dog",
+  "@friendDog": {
+    "description": "Name of Dog character"
+  },
+
+  "btnDone": "Done!",
+  "@btnDone": {
+    "description": "Label for Done action button"
+  },
+
+  "homeWelcomeBack": "Welcome back, {name}!",
+  "@homeWelcomeBack": {
+    "description": "Home greeting for the child",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Mia"
+      }
+    }
+  },
+
+  "homeSubtitle": "Let us learn and play together!",
+  "@homeSubtitle": {
+    "description": "Subtitle on home screen"
+  },
+
+  "homeCardActivities": "Fun Activities",
+  "@homeCardActivities": {
+    "description": "Label for activities card"
+  },
+
+  "homeCardStories": "Bedtime Stories",
+  "@homeCardStories": {
+    "description": "Label for stories card"
+  },
+
+  "homeCardGames": "Play Games",
+  "@homeCardGames": {
+    "description": "Label for games card"
+  },
+
+  "btnResetProfile": "Reset Profile",
+  "@btnResetProfile": {
+    "description": "Button to clear saved profile and restart onboarding"
+  },
+
+  "titleParentsSection": "For Parents",
+  "@titleParentsSection": {
+    "description": "Title for parents dialog"
+  },
+
+  "msgParentsSection": "Parent settings and controls will be available here.",
+  "@msgParentsSection": {
+    "description": "Message in parents dialog"
+  },
+
+  "homeGreeting": "Hi, {name}!",
+  "@homeGreeting": {
+    "description": "Home screen greeting with child name",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Mia"
+      }
+    }
+  },
+
+  "homePlayAndLearn": "Let us play and learn",
+  "@homePlayAndLearn": {
+    "description": "Subtitle below child greeting on home screen"
+  },
+
+  "categoryAlphabet": "Alphabet",
+  "@categoryAlphabet": {
+    "description": "Title for Alphabet learning category"
+  },
+
+  "categoryNumbers": "Numbers",
+  "@categoryNumbers": {
+    "description": "Title for Numbers learning category"
+  },
+
+  "categoryShapes": "Shapes",
+  "@categoryShapes": {
+    "description": "Title for Shapes learning category"
+  },
+
+  "categoryColors": "Colors",
+  "@categoryColors": {
+    "description": "Title for Colors learning category"
+  },
+
+  "categoryAnimals": "Animals",
+  "@categoryAnimals": {
+    "description": "Title for Animals learning category"
+  },
+
+  "categoryPuzzles": "Puzzles",
+  "@categoryPuzzles": {
+    "description": "Title for Puzzles learning category"
+  },
+
+  "labelMyGarden": "My Garden",
+  "@labelMyGarden": {
+    "description": "Label for My Garden reward section"
+  },
+
+  "tooltipGardenLocked": "My Garden is locked. Keep learning to unlock!",
+  "@tooltipGardenLocked": {
+    "description": "Tooltip when tapping locked garden button"
+  },
+
+  "visualAlphabetAbc": "A B C",
+  "@visualAlphabetAbc": {
+    "description": "Visual letters on the alphabet card"
+  },
+
+  "visualNumbers123": "1 2 3",
+  "@visualNumbers123": {
+    "description": "Visual numbers on the numbers card"
+  },
+
+  "visualAnimalsMoo": "Moo",
+  "@visualAnimalsMoo": {
+    "description": "Visual animal sound on the animals card"
+  },
+
+  "notifyActivityStarting": "{activity} activity is starting!",
+  "@notifyActivityStarting": {
+    "description": "Snackbar notification when tapping an activity",
+    "placeholders": {
+      "activity": {
+        "type": "String",
+        "example": "Alphabet"
+      }
+    }
+  },
+
+  "classWithSelected": "{ages} ✓ {status}",
+  "@classWithSelected": {
+    "description": "Formatted age with selected status",
+    "placeholders": {
+      "ages": {
+        "type": "String",
+        "example": "Ages 4-5"
+      },
+      "status": {
+        "type": "String",
+        "example": "Selected"
+      }
+    }
+  },
+
+  "menuChangeName": "Change Name",
+  "@menuChangeName": {
+    "description": "Profile bottom sheet option to change name"
+  },
+
+  "menuLogout": "Logout",
+  "@menuLogout": {
+    "description": "Profile bottom sheet option to log out / clear profile"
+  },
+
+  "menuChangeTheme": "Change Theme",
+  "@menuChangeTheme": {
+    "description": "Profile bottom sheet option to change the app color theme"
+  },
+
+  "themeDialogTitle": "Choose Theme",
+  "@themeDialogTitle": {
+    "description": "Header title of the theme selection modal"
+  },
+
+  "themeDialogSubtitle": "Pick your favourite colors!",
+  "@themeDialogSubtitle": {
+    "description": "Subtitle encouraging kids to pick a color theme"
+  },
+
+  "themeSunnySky": "Sunny Sky",
+  "@themeSunnySky": {
+    "description": "Name of the default blue theme"
+  },
+
+  "themeSunnySkyDesc": "Bright sky blue adventure",
+  "@themeSunnySkyDesc": {
+    "description": "Description of the default blue theme"
+  },
+
+  "themeCandyCarnival": "Candy Carnival",
+  "@themeCandyCarnival": {
+    "description": "Name of the pink candy theme"
+  },
+
+  "themeCandyCarnivalDesc": "Sweet pink & playful candy",
+  "@themeCandyCarnivalDesc": {
+    "description": "Description of the pink candy theme"
+  },
+
+  "themeMagicMeadow": "Magic Meadow",
+  "@themeMagicMeadow": {
+    "description": "Name of the green meadow theme"
+  },
+
+  "themeMagicMeadowDesc": "Fresh green playful meadow",
+  "@themeMagicMeadowDesc": {
+    "description": "Description of the green meadow theme"
+  },
+
+  "themeSelected": "Active",
+  "@themeSelected": {
+    "description": "Label indicating which theme is currently selected"
+  },
+
+  "errorNameLength": "Name must be 2–10 characters.",
+  "@errorNameLength": {
+    "description": "Validation error shown when name is too short or too long"
+  },
+
+  "titleAlphabet": "Alphabet",
+  "@titleAlphabet": {
+    "description": "Title on the alphabet screens"
+  },
+
+  "stepDiscover": "1 Discover",
+  "@stepDiscover": {
+    "description": "Label for Discover learning step tab"
+  },
+
+  "stepPractice": "2 Practice",
+  "@stepPractice": {
+    "description": "Label for Practice learning step tab"
+  },
+
+  "stepPlay": "3 Play",
+  "@stepPlay": {
+    "description": "Label for Play learning step tab"
+  },
+
+  "btnNextLevel": "Next level",
+  "@btnNextLevel": {
+    "description": "Button to advance to next level/session"
+  },
+
+  "btnPlayAgain": "Play again",
+  "@btnPlayAgain": {
+    "description": "Button to replay completed session"
+  },
+
+  "btnSaveProgress": "Save Progress",
+  "@btnSaveProgress": {
+    "description": "Button to save student learning progress"
+  },
+
+  "btnSaveAndContinue": "Save & Continue",
+  "@btnSaveAndContinue": {
+    "description": "Button to save progress and proceed"
+  },
+
+  "congratsTitle": "Great job, {name}!",
+  "@congratsTitle": {
+    "description": "Congratulations screen title with child name",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Mia"
+      }
+    }
+  },
+
+  "starsEarnedBadge": "+10 Stars Earned!",
+  "@starsEarnedBadge": {
+    "description": "Star reward badge on congratulations screen"
+  },
+
+  "sessionCompleteUnlocked": "Session {completed} done. Session {next} is unlocked!",
+  "@sessionCompleteUnlocked": {
+    "description": "Subtitle announcing unlocked session",
+    "placeholders": {
+      "completed": {
+        "type": "String",
+        "example": "1"
+      },
+      "next": {
+        "type": "String",
+        "example": "2"
+      }
+    }
+  },
+
+  "allSessionsComplete": "Level 4 done. All alphabet sessions complete!",
+  "@allSessionsComplete": {
+    "description": "Message when all 4 sessions are finished"
+  },
+
+  "traceLetterPrompt": "Trace {letter}. {letter} for {word}!",
+  "@traceLetterPrompt": {
+    "description": "Instruction prompt below tracing pattern",
+    "placeholders": {
+      "letter": {
+        "type": "String",
+        "example": "B"
+      },
+      "word": {
+        "type": "String",
+        "example": "Ball"
+      }
+    }
+  },
+
+  "practiceHelperPrompt": "Trace the dotted line with your finger!",
+  "@practiceHelperPrompt": {
+    "description": "Speech bubble helper prompt on practice screen"
+  },
+
+  "tracingSuccess": "Great Job!",
+  "@tracingSuccess": {
+    "description": "Feedback message when letter tracing reaches 99% or above"
+  },
+
+  "tracingTryAgain": "Try Again!",
+  "@tracingTryAgain": {
+    "description": "Feedback message when letter tracing is below 99%"
+  },
+
+  "whichStartsWith": "Which starts with {letter}?",
+  "@whichStartsWith": {
+    "description": "Quiz question on play screen",
+    "placeholders": {
+      "letter": {
+        "type": "String",
+        "example": "C"
+      }
+    }
+  },
+
+  "letterForWord": "{letter} for {word}",
+  "@letterForWord": {
+    "description": "Letter phrase in discover screen",
+    "placeholders": {
+      "letter": {
+        "type": "String",
+        "example": "A"
+      },
+      "word": {
+        "type": "String",
+        "example": "Apple"
+      }
+    }
+  },
+
+  "session1Title": "Capital Letters (A–L)",
+  "@session1Title": {
+    "description": "Title for session 1"
+  },
+
+  "session1Subtitle": "First 12 capital letters",
+  "@session1Subtitle": {
+    "description": "Subtitle for session 1"
+  },
+
+  "session2Title": "Capital Letters (M–Z)",
+  "@session2Title": {
+    "description": "Title for session 2"
+  },
+
+  "session2Subtitle": "Remaining 14 capital letters",
+  "@session2Subtitle": {
+    "description": "Subtitle for session 2"
+  },
+
+  "session3Title": "Small Letters (a–l)",
+  "@session3Title": {
+    "description": "Title for session 3"
+  },
+
+  "session3Subtitle": "First 12 small letters",
+  "@session3Subtitle": {
+    "description": "Subtitle for session 3"
+  },
+
+  "session4Title": "Small Letters (m–z)",
+  "@session4Title": {
+    "description": "Title for session 4"
+  },
+
+  "session4Subtitle": "Remaining 14 small letters",
+  "@session4Subtitle": {
+    "description": "Subtitle for session 4"
+  },
+
+  "sessionStatusCompleted": "Completed",
+  "@sessionStatusCompleted": {
+    "description": "Badge indicating session is completed"
+  },
+
+  "sessionStatusInProgress": "In Progress",
+  "@sessionStatusInProgress": {
+    "description": "Badge indicating session is in progress"
+  },
+
+  "sessionStatusLocked": "Locked",
+  "@sessionStatusLocked": {
+    "description": "Badge indicating session is locked"
+  },
+
+  "sessionStatusStart": "Start",
+  "@sessionStatusStart": {
+    "description": "Action button to start session"
+  },
+
+  "notifySessionSaved": "Progress saved! Keep up the good work!",
+  "@notifySessionSaved": {
+    "description": "Notification when alphabet progress is saved"
+  },
+
+  "totalStarsCount": "{count} Stars",
+  "@totalStarsCount": {
+    "description": "Display count of stars",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
+
+  "btnReplayAudio": "Replay Audio",
+  "@btnReplayAudio": {
+    "description": "Accessibility tooltip for audio replay button"
+  },
+
+  "alphabetSessionsHeading": "Alphabet Sessions",
+  "@alphabetSessionsHeading": {
+    "description": "Heading on the alphabet sessions hub screen"
+  },
+
+  "btnMute": "Mute sound",
+  "@btnMute": {
+    "description": "Accessibility label for mute button"
+  },
+
+  "btnUnmute": "Unmute sound",
+  "@btnUnmute": {
+    "description": "Accessibility label for unmute button"
+  },
+
+  "numbersHubTitle": "Numbers 1-100",
+  "@numbersHubTitle": {
+    "description": "Title on the numbers hub screen"
+  },
+
+  "numbersHubSubtitle": "Pick a level. Stars unlock the next one!",
+  "@numbersHubSubtitle": {
+    "description": "Subtitle on the numbers hub screen"
+  },
+
+  "meetTheNumber": "Meet the number",
+  "@meetTheNumber": {
+    "description": "Header for discover number step"
+  },
+
+  "tapNumberToHearAgain": "Tap the number to hear it again",
+  "@tapNumberToHearAgain": {
+    "description": "Helper text on discover number step"
+  },
+
+  "traceTheNumber": "Trace the number",
+  "@traceTheNumber": {
+    "description": "Header for practice tracing step"
+  },
+
+  "followDotsWithFinger": "Follow the dots with your finger!",
+  "@followDotsWithFinger": {
+    "description": "Helper speech bubble on tracing step"
+  },
+
+  "btnShowMe": "Show me",
+  "@btnShowMe": {
+    "description": "Button to demonstrate tracing pattern"
+  },
+
+  "findTheNumber": "Find the number",
+  "@findTheNumber": {
+    "description": "Header for play quiz step"
+  },
+
+  "whichNumberIsThis": "Which number is this?",
+  "@whichNumberIsThis": {
+    "description": "Question on play quiz step"
+  },
+
+  "countAgainYouCanDoIt": "Count them again. You can do it!",
+  "@countAgainYouCanDoIt": {
+    "description": "Encouraging speech bubble on play quiz step"
+  },
+
+  "numbersCongratsTitle": "Congratulations!",
+  "@numbersCongratsTitle": {
+    "description": "Title on congratulations screen"
+  },
+
+  "numbersCongratsSubtitle": "You completed session {session}!",
+  "@numbersCongratsSubtitle": {
+    "description": "Subtitle on congratulations screen",
+    "placeholders": {
+      "session": {
+        "type": "String",
+        "example": "1-10"
+      }
+    }
+  },
+
+  "numbersStarsEarned": "+10 Stars Earned!",
+  "@numbersStarsEarned": {
+    "description": "Stars badge text on congratulations screen"
+  },
+
+  "titleNumbersRevision": "Count the numbers",
+  "@titleNumbersRevision": {
+    "description": "Title of the numbers revision screen"
+  },
+
+  "instructionNumbersRevision": "Tap the numbers in order!",
+  "@instructionNumbersRevision": {
+    "description": "Instruction on the numbers revision screen"
+  },
+
+  "successNumbersRevision": "Great counting!",
+  "@successNumbersRevision": {
+    "description": "Shown when every number on the revision screen has been counted"
+  },
+
+  "tooltipCountAgain": "Count again",
+  "@tooltipCountAgain": {
+    "description": "Tooltip for the button that restarts counting on the revision screen"
+  },
+
+  "btnReviseNumbers": "Revise numbers",
+  "@btnReviseNumbers": {
+    "description": "Accessibility label for the revise button on a completed numbers session"
+  },
+
+  "btnClear": "Clear",
+  "@btnClear": {
+    "description": "Label and tooltip for the reset or clear tracing button"
+  },
+
+  "colorMagic": "Color Magic",
+  "@colorMagic": {
+    "description": "Title on the paint step screen"
+  },
+
+  "discoverTheColor": "Discover the color",
+  "@discoverTheColor": {
+    "description": "Title on discover color step screen"
+  },
+
+  "paintTheObject": "Paint the {object} {color}!",
+  "@paintTheObject": {
+    "description": "Prompt instructing child to paint the object with a specific color",
+    "placeholders": {
+      "object": {
+        "type": "String",
+        "example": "apple"
+      },
+      "color": {
+        "type": "String",
+        "example": "red"
+      }
+    }
+  },
+
+  "tapColorThenObject": "Tap a color, then tap the {object}.",
+  "@tapColorThenObject": {
+    "description": "Helper instruction for painting the object",
+    "placeholders": {
+      "object": {
+        "type": "String",
+        "example": "apple"
+      }
+    }
+  },
+
+  "tapColorToHearAgain": "Tap the color to hear it again",
+  "@tapColorToHearAgain": {
+    "description": "Helper text on discover color step"
+  },
+
+  "colorsCongratsSubtitle": "You learned all 7 colors!",
+  "@colorsCongratsSubtitle": {
+    "description": "Subtitle on colors congratulations screen"
+  },
+
+  "colorRed": "Red",
+  "@colorRed": { "description": "Color name" },
+  "colorYellow": "Yellow",
+  "@colorYellow": { "description": "Color name" },
+  "colorGreen": "Green",
+  "@colorGreen": { "description": "Color name" },
+  "colorBlue": "Blue",
+  "@colorBlue": { "description": "Color name" },
+  "colorOrange": "Orange",
+  "@colorOrange": { "description": "Color name" },
+  "colorPurple": "Purple",
+  "@colorPurple": { "description": "Color name" },
+  "colorPink": "Pink",
+  "@colorPink": { "description": "Color name" },
+  "colorWhite": "White",
+  "@colorWhite": { "description": "Color name for UKG" },
+  "colorBlack": "Black",
+  "@colorBlack": { "description": "Color name for UKG" },
+  "colorBrown": "Brown",
+  "@colorBrown": { "description": "Color name for UKG" },
+  "colorGray": "Gray",
+  "@colorGray": { "description": "Color name for UKG" },
+  "colorSkyBlue": "Sky Blue",
+  "@colorSkyBlue": { "description": "Color name for UKG" },
+  "colorGolden": "Golden",
+  "@colorGolden": { "description": "Color name for UKG" },
+
+  "objectApple": "apple",
+  "@objectApple": { "description": "Object name" },
+  "objectBanana": "banana",
+  "@objectBanana": { "description": "Object name" },
+  "objectLeaf": "leaf",
+  "@objectLeaf": { "description": "Object name" },
+  "objectBalloon": "balloon",
+  "@objectBalloon": { "description": "Object name" },
+  "objectCarrot": "carrot",
+  "@objectCarrot": { "description": "Object name" },
+  "objectGrapes": "grapes",
+  "@objectGrapes": { "description": "Object name" },
+  "objectFlower": "flower",
+  "@objectFlower": { "description": "Object name" },
+  "objectCloud": "cloud",
+  "@objectCloud": { "description": "Object name for UKG" },
+  "objectStar": "star",
+  "@objectStar": { "description": "Object name for UKG" },
+  "objectTree": "tree",
+  "@objectTree": { "description": "Object name for UKG" },
+  "objectMoon": "moon",
+  "@objectMoon": { "description": "Object name for UKG" },
+  "objectKite": "kite",
+  "@objectKite": { "description": "Object name for UKG" },
+  "objectSun": "sun",
+  "@objectSun": { "description": "Object name for UKG" },
+
+  "shapesHubTitle": "Shapes Fun",
+  "@shapesHubTitle": {
+    "description": "Title on Shapes Hub screen"
+  },
+  "shapesHubSubtitle": "Explore shapes! 3 steps to master each one.",
+  "@shapesHubSubtitle": {
+    "description": "Subtitle on Shapes Hub screen"
+  },
+  "shapesDiscoverTitle": "Discover Shape",
+  "@shapesDiscoverTitle": {
+    "description": "Title for Discover Shape step"
+  },
+  "thisIsA": "This is a {shapeName}!",
+  "@thisIsA": {
+    "description": "Announcement of the shape",
+    "placeholders": {
+      "shapeName": {
+        "type": "String",
+        "example": "Circle"
+      }
+    }
+  },
+  "shapeExampleDesc": "Like a {exampleName}!",
+  "@shapeExampleDesc": {
+    "description": "Real world example phrase",
+    "placeholders": {
+      "exampleName": {
+        "type": "String",
+        "example": "Ball"
+      }
+    }
+  },
+  "tapShapeToHear": "Tap the shape to hear its name!",
+  "@tapShapeToHear": {
+    "description": "Helper instruction on discover step"
+  },
+  "shapesPracticeTitle": "Practice Shape",
+  "@shapesPracticeTitle": {
+    "description": "Title for Practice Shape step"
+  },
+  "shapesTraceInstruction": "Trace the dotted shape!",
+  "@shapesTraceInstruction": {
+    "description": "Instruction for tracing shape"
+  },
+  "shapesMatchingTitle": "Shape Matching",
+  "@shapesMatchingTitle": {
+    "description": "Title for Matching step"
+  },
+  "shapesMatchInstruction": "Find the {shapeName}!",
+  "@shapesMatchInstruction": {
+    "description": "Instruction for matching shape",
+    "placeholders": {
+      "shapeName": {
+        "type": "String",
+        "example": "Circle"
+      }
+    }
+  },
+  "shapesMatchCorrect": "Super! That's the {shapeName}!",
+  "@shapesMatchCorrect": {
+    "description": "Feedback message when matching shape is correct",
+    "placeholders": {
+      "shapeName": {
+        "type": "String",
+        "example": "Circle"
+      }
+    }
+  },
+  "shapesCongratsTitle": "Shapes Champion!",
+  "@shapesCongratsTitle": {
+    "description": "Title on Shapes congratulations screen"
+  },
+  "shapesCongratsSubtitle": "You completed this session and earned 10 stars!",
+  "@shapesCongratsSubtitle": {
+    "description": "Subtitle on Shapes congratulations screen"
+  },
+  "btnNextSession": "Next Session",
+  "@btnNextSession": {
+    "description": "Button to advance to next session"
+  },
+
+  "shapeCircle": "Circle",
+  "@shapeCircle": { "description": "Shape name" },
+  "shapeSquare": "Square",
+  "@shapeSquare": { "description": "Shape name" },
+  "shapeTriangle": "Triangle",
+  "@shapeTriangle": { "description": "Shape name" },
+  "shapeRectangle": "Rectangle",
+  "@shapeRectangle": { "description": "Shape name" },
+  "shapeOval": "Oval",
+  "@shapeOval": { "description": "Shape name" },
+  "shapeStar": "Star",
+  "@shapeStar": { "description": "Shape name" },
+  "shapeHeart": "Heart",
+  "@shapeHeart": { "description": "Shape name" },
+  "shapeDiamond": "Diamond",
+  "@shapeDiamond": { "description": "Shape name" },
+  "shapePentagon": "Pentagon",
+  "@shapePentagon": { "description": "Shape name" },
+  "shapeHexagon": "Hexagon",
+  "@shapeHexagon": { "description": "Shape name" },
+  "shapeCrescent": "Crescent",
+  "@shapeCrescent": { "description": "Shape name" },
+  "shapeSemicircle": "Semicircle",
+  "@shapeSemicircle": { "description": "Shape name" },
+
+  "exampleClock": "Clock",
+  "@exampleClock": { "description": "Real world item name" },
+  "exampleBall": "Ball",
+  "@exampleBall": { "description": "Real world item name" },
+  "exampleGiftBox": "Gift Box",
+  "@exampleGiftBox": { "description": "Real world item name" },
+  "examplePizza": "Pizza Slice",
+  "@examplePizza": { "description": "Real world item name" },
+  "exampleDoor": "Door",
+  "@exampleDoor": { "description": "Real world item name" },
+  "exampleEgg": "Egg",
+  "@exampleEgg": { "description": "Real world item name" },
+  "exampleStarfish": "Starfish",
+  "@exampleStarfish": { "description": "Real world item name" },
+  "exampleBalloon": "Balloon",
+  "@exampleBalloon": { "description": "Real world item name" },
+  "exampleKite": "Kite",
+  "@exampleKite": { "description": "Real world item name" },
+  "exampleBirdhouse": "Birdhouse",
+  "@exampleBirdhouse": { "description": "Real world item name" },
+  "exampleHoneycomb": "Honeycomb",
+  "@exampleHoneycomb": { "description": "Real world item name" },
+  "exampleMoon": "Moon",
+  "@exampleMoon": { "description": "Real world item name" },
+  "exampleWatermelon": "Watermelon Slice",
+  "@exampleWatermelon": { "description": "Real world item name" },
+
+  "shapeFilledLabel": "Solid",
+  "@shapeFilledLabel": {
+    "description": "Label for filled solid shape representation"
+  },
+  "shapeOutlineLabel": "Outline",
+  "@shapeOutlineLabel": {
+    "description": "Label for outline unfilled shape representation"
+  },
+
+  "titlePuzzlePlayground": "Puzzle\nPlayground",
+  "@titlePuzzlePlayground": {
+    "description": "Screen title for the puzzle sessions screen"
+  },
+  "instructionMatchShadows": "Match each picture to its shadow!",
+  "@instructionMatchShadows": {
+    "description": "Instruction message for matching shadows puzzle"
+  },
+  "headingShadows": "Shadows",
+  "@headingShadows": {
+    "description": "Heading for shadow target slots"
+  },
+  "headingPictures": "Pictures",
+  "@headingPictures": {
+    "description": "Heading for draggable/selectable pictures"
+  },
+  "labelPuzzleSession": "Puzzle {number}",
+  "@labelPuzzleSession": {
+    "description": "Label for puzzle session pill",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "example": "1"
+      }
+    }
+  },
+  "feedbackPuzzleMatched": "Awesome! You matched the shadow!",
+  "@feedbackPuzzleMatched": {
+    "description": "Positive feedback when a shadow match is correct"
+  },
+  "feedbackPuzzleTryAgain": "Oops, try matching another shadow!",
+  "@feedbackPuzzleTryAgain": {
+    "description": "Gentle guidance when dropped on wrong shadow"
+  },
+  "feedbackPuzzleComplete": "Great job! All shadows matched!",
+  "@feedbackPuzzleComplete": {
+    "description": "Feedback when current puzzle session is completed"
+  },
+  "puzzleCongratsTitle": "Puzzle Master!",
+  "@puzzleCongratsTitle": {
+    "description": "Title on puzzle congratulations screen"
+  },
+  "puzzleCongratsSubtitle": "You solved all 4 puzzles and earned 10 stars!",
+  "@puzzleCongratsSubtitle": {
+    "description": "Subtitle on puzzle congratulations screen"
+  },
+  "titleAnimals": "Animals",
+  "@titleAnimals": {
+    "description": "Title on the animals hub screen"
+  },
+  "animalsHubSubtitle": "Meet your friendly animal friends!",
+  "@animalsHubSubtitle": {
+    "description": "Subtitle on the animals hub screen"
+  },
+  "animalsSession1Title": "Session 1",
+  "@animalsSession1Title": {
+    "description": "Title for session 1 of animals"
+  },
+  "animalsSession1Subtitle": "Elephant, Cat, Tiger & Friends",
+  "@animalsSession1Subtitle": {
+    "description": "Subtitle for session 1 of animals"
+  },
+  "animalsSession2Title": "Session 2",
+  "@animalsSession2Title": {
+    "description": "Title for session 2 of animals"
+  },
+  "animalsSession2Subtitle": "Rabbit, Parrot, Fish & Friends",
+  "@animalsSession2Subtitle": {
+    "description": "Subtitle for session 2 of animals"
+  },
+  "animalsItemProgress": "{current} of {total}",
+  "@animalsItemProgress": {
+    "description": "Current item position in learning session",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "example": "1"
+      },
+      "total": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
+  "btnPlaySound": "Play Sound",
+  "@btnPlaySound": {
+    "description": "Button to play the animal sound effect"
+  },
+  "animalCongratsTitle": "Animal Explorer!",
+  "@animalCongratsTitle": {
+    "description": "Title on animals congratulations screen"
+  },
+  "animalCongratsSubtitle": "You learned all 10 animals in this session and earned 5 stars!",
+  "@animalCongratsSubtitle": {
+    "description": "Subtitle on animals congratulations screen"
+  },
+  "animalElephant": "Elephant",
+  "@animalElephant": {
+    "description": "Name for Elephant"
+  },
+  "animalCat": "Cat",
+  "@animalCat": {
+    "description": "Name for Cat"
+  },
+  "animalTiger": "Tiger",
+  "@animalTiger": {
+    "description": "Name for Tiger"
+  },
+  "animalLion": "Lion",
+  "@animalLion": {
+    "description": "Name for Lion"
+  },
+  "animalCow": "Cow",
+  "@animalCow": {
+    "description": "Name for Cow"
+  },
+  "animalGoat": "Goat",
+  "@animalGoat": {
+    "description": "Name for Goat"
+  },
+  "animalMonkey": "Monkey",
+  "@animalMonkey": {
+    "description": "Name for Monkey"
+  },
+  "animalDog": "Dog",
+  "@animalDog": {
+    "description": "Name for Dog"
+  },
+  "animalHen": "Hen",
+  "@animalHen": {
+    "description": "Name for Hen"
+  },
+  "animalHorse": "Horse",
+  "@animalHorse": {
+    "description": "Name for Horse"
+  },
+  "animalRabbit": "Rabbit",
+  "@animalRabbit": {
+    "description": "Name for Rabbit"
+  },
+  "animalParrot": "Parrot",
+  "@animalParrot": {
+    "description": "Name for Parrot"
+  },
+  "animalFish": "Fish",
+  "@animalFish": {
+    "description": "Name for Fish"
+  },
+  "animalGiraffe": "Giraffe",
+  "@animalGiraffe": {
+    "description": "Name for Giraffe"
+  },
+  "animalZebra": "Zebra",
+  "@animalZebra": {
+    "description": "Name for Zebra"
+  },
+  "animalDeer": "Deer",
+  "@animalDeer": {
+    "description": "Name for Deer"
+  },
+  "animalPeacock": "Peacock",
+  "@animalPeacock": {
+    "description": "Name for Peacock"
+  },
+  "animalFrog": "Frog",
+  "@animalFrog": {
+    "description": "Name for Frog"
+  },
+  "animalCamel": "Camel",
+  "@animalCamel": {
+    "description": "Name for Camel"
+  },
+  "animalBear": "Bear",
+  "@animalBear": {
+    "description": "Name for Bear"
+  },
+
+  "mascotGreetingHome": "Hello {name}! What do you want to learn today?",
+  "@mascotGreetingHome": {
+    "description": "Mascot greeting on home screen",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "mascotGreetingAnimals": "Let's meet some amazing animals!",
+  "@mascotGreetingAnimals": {
+    "description": "Mascot greeting when entering the Animals section"
+  },
+  "mascotGreetingAlphabet": "Let's learn the A B C s!",
+  "@mascotGreetingAlphabet": {
+    "description": "Mascot greeting when entering the Alphabet section"
+  },
+  "mascotGreetingNumbers": "Time for numbers! Count with me!",
+  "@mascotGreetingNumbers": {
+    "description": "Mascot greeting when entering the Numbers section"
+  },
+  "mascotGreetingColors": "Let's discover beautiful colors!",
+  "@mascotGreetingColors": {
+    "description": "Mascot greeting when entering the Colors section"
+  },
+  "mascotGreetingShapes": "Wow, you found the shapes! Let's go!",
+  "@mascotGreetingShapes": {
+    "description": "Mascot greeting when entering the Shapes section"
+  },
+  "mascotGreetingPuzzles": "Puzzle time! You love puzzles!",
+  "@mascotGreetingPuzzles": {
+    "description": "Mascot greeting when entering the Puzzles section"
+  },
+  "mascotCelebrate": "Amazing! You did it! You are a superstar!",
+  "@mascotCelebrate": {
+    "description": "Mascot celebration when session completes"
+  },
+  "mascotEncourage": "You can do it! Try again!",
+  "@mascotEncourage": {
+    "description": "Mascot encouragement on wrong answer"
+  },
+
+  "feedbackCorrect1": "Yes! That is right! You are so smart!",
+  "@feedbackCorrect1": {
+    "description": "First correct answer feedback phrase"
+  },
+  "feedbackCorrect2": "Woohoo! Amazing answer!",
+  "@feedbackCorrect2": {
+    "description": "Second correct answer feedback phrase"
+  },
+  "feedbackCorrect3": "Brilliant! Give yourself a clap!",
+  "@feedbackCorrect3": {
+    "description": "Third correct answer feedback phrase"
+  },
+  "feedbackCorrect4": "Perfect! You are a genius!",
+  "@feedbackCorrect4": {
+    "description": "Fourth correct answer feedback phrase"
+  },
+  "feedbackCorrect5": "Incredible! Fantastic job!",
+  "@feedbackCorrect5": {
+    "description": "Fifth correct answer feedback phrase"
+  },
+  "feedbackWrong1": "Almost! Have another look!",
+  "@feedbackWrong1": {
+    "description": "First wrong answer feedback phrase"
+  },
+  "feedbackWrong2": "Hmm, let us try again — you can do it!",
+  "@feedbackWrong2": {
+    "description": "Second wrong answer feedback phrase"
+  },
+  "feedbackWrong3": "Do not worry, try once more!",
+  "@feedbackWrong3": {
+    "description": "Third wrong answer feedback phrase"
+  },
+
+  "achievementAnimalExplorer": "Animal Explorer",
+  "@achievementAnimalExplorer": {
+    "description": "Badge name for completing Animals Session 1"
+  },
+  "achievementAnimalMaster": "Animal Master",
+  "@achievementAnimalMaster": {
+    "description": "Badge name for completing Animals Session 2"
+  },
+  "achievementAlphabetStar": "Alphabet Star",
+  "@achievementAlphabetStar": {
+    "description": "Badge name for completing any Alphabet session"
+  },
+  "achievementNumberNinja": "Number Ninja",
+  "@achievementNumberNinja": {
+    "description": "Badge name for completing Numbers"
+  },
+  "achievementColorArtist": "Color Artist",
+  "@achievementColorArtist": {
+    "description": "Badge name for completing Colors"
+  },
+  "achievementShapeFinder": "Shape Finder",
+  "@achievementShapeFinder": {
+    "description": "Badge name for completing Shapes"
+  },
+  "achievementPuzzleChampion": "Puzzle Champion",
+  "@achievementPuzzleChampion": {
+    "description": "Badge name for completing Puzzles"
+  },
+  "achievementStarCollector": "Star Collector",
+  "@achievementStarCollector": {
+    "description": "Badge name for earning 50 total stars"
+  },
+  "achievementOnFire": "On Fire!",
+  "@achievementOnFire": {
+    "description": "Badge name for 3 sessions in one day"
+  },
+  "trophyRoomTitle": "My Trophy Room",
+  "@trophyRoomTitle": {
+    "description": "Title for the trophy room screen"
+  },
+  "trophyRoomSubtitle": "Look at all your amazing badges!",
+  "@trophyRoomSubtitle": {
+    "description": "Subtitle for the trophy room screen"
+  },
+  "badgeLockedHint": "Keep learning to unlock!",
+  "@badgeLockedHint": {
+    "description": "Hint shown under a locked badge"
+  },
+
+  "streakDays": "{count, plural, =1{1 Day Streak!} other{{count} Days Streak!}}",
+  "@streakDays": {
+    "description": "Streak counter label",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "streakNewRecord": "New streak record!",
+  "@streakNewRecord": {
+    "description": "Label shown when a new streak record is set"
+  },
+
+  "levelLittleLearner": "Little Learner",
+  "@levelLittleLearner": {
+    "description": "Level 1 title (0-15 stars)"
+  },
+  "levelRisingStar": "Rising Star",
+  "@levelRisingStar": {
+    "description": "Level 2 title (16-35 stars)"
+  },
+  "levelExplorer": "Explorer",
+  "@levelExplorer": {
+    "description": "Level 3 title (36-60 stars)"
+  },
+  "levelHero": "Learning Hero",
+  "@levelHero": {
+    "description": "Level 4 title (61-100 stars)"
+  },
+  "levelChampion": "ZuvioKids Champion",
+  "@levelChampion": {
+    "description": "Level 5 title (100+ stars)"
+  },
+  "levelUp": "Level Up!",
+  "@levelUp": {
+    "description": "Message shown when levelling up"
+  },
+  "levelLabel": "Level: {level}",
+  "@levelLabel": {
+    "description": "Label showing current level name",
+    "placeholders": {
+      "level": { "type": "String" }
+    }
+  },
+
+  "dailyAdventureTitle": "Today's Adventure",
+  "@dailyAdventureTitle": {
+    "description": "Title for the daily adventure card on home screen"
+  },
+  "dailyAdventureSubtitle": "Complete today's activities to earn bonus stars!",
+  "@dailyAdventureSubtitle": {
+    "description": "Subtitle for the daily adventure card"
+  },
+  "dailyAdventureComplete": "All done! Amazing work today!",
+  "@dailyAdventureComplete": {
+    "description": "Message when daily adventure is fully completed"
+  },
+
+  "welcomeBack": "Welcome back, {name}! Ready to learn?",
+  "@welcomeBack": {
+    "description": "Welcome back message when child returns after a day",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+
+  "animalsQuizTitle": "Which animal makes this sound?",
+  "@animalsQuizTitle": {
+    "description": "Title prompt for the animals sound quiz"
+  },
+  "animalsQuizHint": "Listen and tap the animal!",
+  "@animalsQuizHint": {
+    "description": "Hint for the animals sound quiz"
+  },
+  "animalsQuizPlaySound": "Play Sound Again",
+  "@animalsQuizPlaySound": {
+    "description": "Button to replay the animal sound in quiz"
+  },
+  "btnAiMagic": "✨ AI Magic",
+  "@btnAiMagic": {
+    "description": "Button label for the AI Magic feature in Animals session"
+  },
+  "aiMagicLoading": "Generating magic...",
+  "@aiMagicLoading": {
+    "description": "Message shown while AI magic is loading"
+  },
+  "aiMagicError": "Magic is resting. Try again!",
+  "@aiMagicError": {
+    "description": "Message shown when AI magic fails"
+  },
+  "colorsCongratsSubtitleUkg": "You learned all 13 colors!",
+  "@colorsCongratsSubtitleUkg": {
+    "description": "Subtitle on colors congratulations screen for UKG"
+  }
+}

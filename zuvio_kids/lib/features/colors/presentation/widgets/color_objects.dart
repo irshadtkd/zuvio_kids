@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:zuvio_kids/core/constants/app_colors.dart';
 
 /// Interactive paintable objects for Colors Learning:
-/// Apple, Banana, Leaf, Balloon, Carrot, Grapes, Flower.
+/// Apple, Banana, Leaf, Balloon, Carrot, Grapes, Flower,
+/// Cloud, Star, Tree, Moon, Kite, Sun (UKG additional objects).
 /// Layer: Presentation Widget
 class PaintableObjectWidget extends StatelessWidget {
   const PaintableObjectWidget({
@@ -92,6 +93,24 @@ class _PaintableObjectPainter extends CustomPainter {
         break;
       case 'grapes':
         _drawGrapes(canvas, refSize);
+        break;
+      case 'cloud':
+        _drawCloud(canvas, refSize);
+        break;
+      case 'star':
+        _drawStar(canvas, refSize);
+        break;
+      case 'tree':
+        _drawTree(canvas, refSize);
+        break;
+      case 'moon':
+        _drawMoon(canvas, refSize);
+        break;
+      case 'kite':
+        _drawKite(canvas, refSize);
+        break;
+      case 'sun':
+        _drawSun(canvas, refSize);
         break;
       case 'flower':
       default:
@@ -370,6 +389,246 @@ class _PaintableObjectPainter extends CustomPainter {
       ..color = AppColors.starYellow
       ..style = PaintingStyle.fill;
     canvas.drawCircle(Offset(cx, cy), 20, centerPaint);
+  }
+
+  // ── 8. Cloud (UKG - White) ────────────────────────────────────────────────
+  void _drawCloud(Canvas canvas, Size size) {
+    final cx = size.width / 2;
+    final cy = size.height / 2;
+
+    final fillPaint = Paint()
+      ..color = fillColor
+      ..style = PaintingStyle.fill;
+
+    // Cloud uses a visible outline so white cloud is visible on white background
+    final borderPaint = Paint()
+      ..color = isColored ? const Color(0xFFB0BEC5) : const Color(0xFF94A3B8)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3.0;
+
+    // Draw cloud as overlapping circles
+    final circles = [
+      Offset(cx - 40, cy + 8),
+      Offset(cx - 15, cy - 14),
+      Offset(cx + 20, cy - 12),
+      Offset(cx + 45, cy + 8),
+      Offset(cx, cy + 16),
+    ];
+    final radii = [28.0, 34.0, 32.0, 26.0, 26.0];
+
+    for (int i = 0; i < circles.length; i++) {
+      canvas.drawCircle(circles[i], radii[i], fillPaint);
+    }
+    for (int i = 0; i < circles.length; i++) {
+      canvas.drawCircle(circles[i], radii[i], borderPaint);
+    }
+  }
+
+  // ── 9. Star (UKG - Black) ─────────────────────────────────────────────────
+  void _drawStar(Canvas canvas, Size size) {
+    final cx = size.width / 2;
+    final cy = size.height / 2;
+    const outerRadius = 68.0;
+    const innerRadius = 28.0;
+    const numPoints = 5;
+
+    final fillPaint = Paint()
+      ..color = fillColor
+      ..style = PaintingStyle.fill;
+
+    final borderPaint = Paint()
+      ..color = isColored ? Colors.transparent : const Color(0xFF94A3B8)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3.5;
+
+    final starPath = Path();
+    for (int i = 0; i < numPoints * 2; i++) {
+      final angle = (i * math.pi / numPoints) - math.pi / 2;
+      final radius = i.isEven ? outerRadius : innerRadius;
+      final x = cx + math.cos(angle) * radius;
+      final y = cy + math.sin(angle) * radius;
+      if (i == 0) {
+        starPath.moveTo(x, y);
+      } else {
+        starPath.lineTo(x, y);
+      }
+    }
+    starPath.close();
+
+    canvas.drawPath(starPath, fillPaint);
+    if (!isColored) {
+      canvas.drawPath(starPath, borderPaint);
+    }
+  }
+
+  // ── 10. Tree (UKG - Brown) ────────────────────────────────────────────────
+  void _drawTree(Canvas canvas, Size size) {
+    final cx = size.width / 2;
+    final cy = size.height / 2;
+
+    // Green foliage on top
+    final foliagePaint = Paint()
+      ..color = const Color(0xFF4CAF50)
+      ..style = PaintingStyle.fill;
+
+    final foliageBorder = Paint()
+      ..color = const Color(0xFF388E3C)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.5;
+
+    final circles = [
+      Offset(cx - 30, cy - 35),
+      Offset(cx + 30, cy - 35),
+      Offset(cx, cy - 55),
+    ];
+    for (final c in circles) {
+      canvas.drawCircle(c, 32, foliagePaint);
+      canvas.drawCircle(c, 32, foliageBorder);
+    }
+
+    // Paintable Trunk (colored brown by child)
+    final fillPaint = Paint()
+      ..color = fillColor
+      ..style = PaintingStyle.fill;
+
+    final borderPaint = Paint()
+      ..color = isColored ? Colors.transparent : const Color(0xFF94A3B8)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3.5;
+
+    final trunkPath = Path()
+      ..moveTo(cx - 16, cy - 20)
+      ..lineTo(cx + 16, cy - 20)
+      ..lineTo(cx + 26, cy + 65)
+      ..quadraticBezierTo(cx, cy + 60, cx - 26, cy + 65)
+      ..close();
+
+    canvas.drawPath(trunkPath, fillPaint);
+    if (!isColored) {
+      canvas.drawPath(trunkPath, borderPaint);
+    }
+  }
+
+  // ── 11. Moon (UKG - Gray) ─────────────────────────────────────────────────
+  void _drawMoon(Canvas canvas, Size size) {
+    final cx = size.width / 2;
+    final cy = size.height / 2;
+
+    final fillPaint = Paint()
+      ..color = fillColor
+      ..style = PaintingStyle.fill;
+
+    final borderPaint = Paint()
+      ..color = isColored ? Colors.transparent : const Color(0xFF94A3B8)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3.5;
+
+    // Crescent moon shape
+    final moonPath = Path()
+      ..addOval(Rect.fromCenter(center: Offset(cx, cy), width: 130, height: 130));
+
+    final cutPath = Path()
+      ..addOval(Rect.fromCenter(
+        center: Offset(cx + 36, cy - 16),
+        width: 115,
+        height: 115,
+      ));
+
+    final crescent = Path.combine(PathOperation.difference, moonPath, cutPath);
+
+    canvas.drawPath(crescent, fillPaint);
+    if (!isColored) {
+      canvas.drawPath(crescent, borderPaint);
+    }
+  }
+
+  // ── 12. Kite (UKG - Sky Blue) ─────────────────────────────────────────────
+  void _drawKite(Canvas canvas, Size size) {
+    final cx = size.width / 2;
+    final cy = size.height / 2 - 10;
+
+    final fillPaint = Paint()
+      ..color = fillColor
+      ..style = PaintingStyle.fill;
+
+    final borderPaint = Paint()
+      ..color = isColored ? Colors.transparent : const Color(0xFF94A3B8)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3.5;
+
+    // Diamond kite
+    final kitePath = Path()
+      ..moveTo(cx, cy - 65)
+      ..lineTo(cx + 55, cy)
+      ..lineTo(cx, cy + 55)
+      ..lineTo(cx - 55, cy)
+      ..close();
+
+    canvas.drawPath(kitePath, fillPaint);
+    if (!isColored) {
+      canvas.drawPath(kitePath, borderPaint);
+    }
+
+    // Spars
+    final sparPaint = Paint()
+      ..color = const Color(0xFF64748B)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.0;
+    canvas.drawLine(Offset(cx, cy - 65), Offset(cx, cy + 55), sparPaint);
+    canvas.drawLine(Offset(cx - 55, cy), Offset(cx + 55, cy), sparPaint);
+
+    // Tail
+    final tailPaint = Paint()
+      ..color = const Color(0xFF94A3B8)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.5
+      ..strokeCap = StrokeCap.round;
+
+    final tailPath = Path()
+      ..moveTo(cx, cy + 55)
+      ..quadraticBezierTo(cx + 25, cy + 85, cx - 10, cy + 105)
+      ..quadraticBezierTo(cx + 20, cy + 125, cx, cy + 145);
+    canvas.drawPath(tailPath, tailPaint);
+  }
+
+  // ── 13. Sun (UKG - Golden) ────────────────────────────────────────────────
+  void _drawSun(Canvas canvas, Size size) {
+    final cx = size.width / 2;
+    final cy = size.height / 2;
+
+    final fillPaint = Paint()
+      ..color = fillColor
+      ..style = PaintingStyle.fill;
+
+    final borderPaint = Paint()
+      ..color = isColored ? Colors.transparent : const Color(0xFF94A3B8)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3.5;
+
+    // Sun Rays
+    const numRays = 12;
+    const rayStart = 48.0;
+    const rayEnd = 72.0;
+    final rayPaint = Paint()
+      ..color = isColored ? fillColor : const Color(0xFFB0BEC5)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 5.0
+      ..strokeCap = StrokeCap.round;
+
+    for (int i = 0; i < numRays; i++) {
+      final angle = (i * 2 * math.pi) / numRays;
+      canvas.drawLine(
+        Offset(cx + math.cos(angle) * rayStart, cy + math.sin(angle) * rayStart),
+        Offset(cx + math.cos(angle) * rayEnd, cy + math.sin(angle) * rayEnd),
+        rayPaint,
+      );
+    }
+
+    // Center disk
+    canvas.drawCircle(Offset(cx, cy), 42, fillPaint);
+    if (!isColored) {
+      canvas.drawCircle(Offset(cx, cy), 42, borderPaint);
+    }
   }
 
   @override

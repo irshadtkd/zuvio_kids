@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:zuvio_kids/core/constants/app_strings.dart';
+import 'package:zuvio_kids/core/constants/common_keys.dart';
 import 'package:zuvio_kids/core/l10n/app_localizations.dart';
 import 'package:zuvio_kids/core/utils/kid_sound_service.dart';
 import 'package:zuvio_kids/core/widgets/kid_button.dart';
@@ -116,7 +116,7 @@ void main() {
       expect(sessions.length, 4);
 
       // Session 1: Capital A–L (12 letters)
-      expect(sessions[0].id, AppStrings.sessionCapital1);
+      expect(sessions[0].id, CommonKeys.sessionCapital1);
       expect(sessions[0].sessionNumber, 1);
       expect(sessions[0].isCapital, isTrue);
       expect(sessions[0].letterRange, 'A–L');
@@ -126,7 +126,7 @@ void main() {
       expect(sessions[0].currentLetterIndex, 0); // Always starts from first letter
 
       // Session 2: Capital M–Z (14 letters) - locked initially
-      expect(sessions[1].id, AppStrings.sessionCapital2);
+      expect(sessions[1].id, CommonKeys.sessionCapital2);
       expect(sessions[1].sessionNumber, 2);
       expect(sessions[1].isCapital, isTrue);
       expect(sessions[1].letterRange, 'M–Z');
@@ -135,7 +135,7 @@ void main() {
       expect(sessions[1].currentLetterIndex, 0);
 
       // Session 3: Small a–l (12 letters) - locked
-      expect(sessions[2].id, AppStrings.sessionSmall3);
+      expect(sessions[2].id, CommonKeys.sessionSmall3);
       expect(sessions[2].sessionNumber, 3);
       expect(sessions[2].isCapital, isFalse);
       expect(sessions[2].letterRange, 'a–l');
@@ -144,7 +144,7 @@ void main() {
       expect(sessions[2].currentLetterIndex, 0);
 
       // Session 4: Small m–z (14 letters) - locked
-      expect(sessions[3].id, AppStrings.sessionSmall4);
+      expect(sessions[3].id, CommonKeys.sessionSmall4);
       expect(sessions[3].sessionNumber, 4);
       expect(sessions[3].isCapital, isFalse);
       expect(sessions[3].letterRange, 'm–z');
@@ -160,12 +160,12 @@ void main() {
       // Complete session 1
       final completeResult = await repository.completeSession(
         studentName: 'Mia',
-        sessionId: AppStrings.sessionCapital1,
+        sessionId: CommonKeys.sessionCapital1,
       );
       expect(completeResult.isRight(), isTrue);
       final progress = completeResult.getOrElse((_) => throw Exception());
       expect(progress.totalStars, 10);
-      expect(progress.isSessionCompleted(AppStrings.sessionCapital1), isTrue);
+      expect(progress.isSessionCompleted(CommonKeys.sessionCapital1), isTrue);
 
       // Verify session 2 is now unlocked and session 1 remains completed
       final sessionsResult = await repository.getSessions('Mia');
@@ -182,34 +182,34 @@ void main() {
       // Complete session 1 -> 10 stars
       await repository.completeSession(
         studentName: 'Mia',
-        sessionId: AppStrings.sessionCapital1,
+        sessionId: CommonKeys.sessionCapital1,
       );
 
       // Complete session 1 AGAIN -> still 10 stars (no duplicates)
       final duplicateResult = await repository.completeSession(
         studentName: 'Mia',
-        sessionId: AppStrings.sessionCapital1,
+        sessionId: CommonKeys.sessionCapital1,
       );
       expect(duplicateResult.getOrElse((_) => throw Exception()).totalStars, 10);
 
       // Complete session 2 -> 20 stars
       final s2 = await repository.completeSession(
         studentName: 'Mia',
-        sessionId: AppStrings.sessionCapital2,
+        sessionId: CommonKeys.sessionCapital2,
       );
       expect(s2.getOrElse((_) => throw Exception()).totalStars, 20);
 
       // Complete session 3 -> 30 stars
       final s3 = await repository.completeSession(
         studentName: 'Mia',
-        sessionId: AppStrings.sessionSmall3,
+        sessionId: CommonKeys.sessionSmall3,
       );
       expect(s3.getOrElse((_) => throw Exception()).totalStars, 30);
 
       // Complete session 4 -> 40 stars
       final s4 = await repository.completeSession(
         studentName: 'Mia',
-        sessionId: AppStrings.sessionSmall4,
+        sessionId: CommonKeys.sessionSmall4,
       );
       expect(s4.getOrElse((_) => throw Exception()).totalStars, 40);
     });
@@ -232,7 +232,7 @@ void main() {
       // Save completion for Mia
       await repository.completeSession(
         studentName: 'Mia',
-        sessionId: AppStrings.sessionCapital1,
+        sessionId: CommonKeys.sessionCapital1,
       );
 
       // Verify saved

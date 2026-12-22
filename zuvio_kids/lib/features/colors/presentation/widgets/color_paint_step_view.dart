@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:zuvio_kids/core/constants/app_colors.dart';
 import 'package:zuvio_kids/core/constants/app_sizes.dart';
-import 'package:zuvio_kids/core/constants/app_strings.dart';
+import 'package:zuvio_kids/core/constants/common_keys.dart';
 import 'package:zuvio_kids/core/l10n/app_localizations.dart';
 import 'package:zuvio_kids/core/theme/app_text_styles.dart';
 import 'package:zuvio_kids/core/widgets/kid_button.dart';
@@ -34,7 +34,7 @@ class ColorPaintStepView extends StatelessWidget {
     required this.onPaintObject,
     required this.onResetPaint,
     required this.onNext,
-    this.friendAvatar = AppStrings.defaultFriend,
+    this.friendAvatar = CommonKeys.defaultFriend,
   });
 
   final ColorItemEntity colorItem;
@@ -62,8 +62,21 @@ class ColorPaintStepView extends StatelessWidget {
       case 'grapes':
         return l10n.objectGrapes;
       case 'flower':
-      default:
         return l10n.objectFlower;
+      case 'cloud':
+        return l10n.objectCloud;
+      case 'star':
+        return l10n.objectStar;
+      case 'tree':
+        return l10n.objectTree;
+      case 'moon':
+        return l10n.objectMoon;
+      case 'kite':
+        return l10n.objectKite;
+      case 'sun':
+        return l10n.objectSun;
+      default:
+        return name;
     }
   }
 
@@ -82,8 +95,21 @@ class ColorPaintStepView extends StatelessWidget {
       case 'purple':
         return l10n.colorPurple;
       case 'pink':
-      default:
         return l10n.colorPink;
+      case 'white':
+        return l10n.colorWhite;
+      case 'black':
+        return l10n.colorBlack;
+      case 'brown':
+        return l10n.colorBrown;
+      case 'gray':
+        return l10n.colorGray;
+      case 'sky_blue':
+        return l10n.colorSkyBlue;
+      case 'golden':
+        return l10n.colorGolden;
+      default:
+        return colorItem.name;
     }
   }
 

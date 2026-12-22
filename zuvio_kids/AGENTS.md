@@ -14,7 +14,7 @@ exactly one layer and must only depend on layers below it.
 ```
 lib/
 ├── core/                     # Shared cross-cutting concerns
-│   ├── constants/            # AppStrings, AppColors, AppSizes, AppRoutes
+│   ├── constants/            # AppStrings, CommonKeys, AppColors, AppSizes, AppRoutes
 │   ├── errors/               # Failure, AppException, ErrorHandler
 │   ├── extensions/           # Dart/Flutter extension methods
 │   ├── theme/                # AppTheme, AppTextStyles
@@ -101,8 +101,10 @@ lib/
 
 ## 5. Centralised Constants & Theming
 
-- **`AppStrings`** — Non-localised internal constants (route names, asset paths,
-  preference keys). Never used for UI-facing strings.
+- **`AppStrings`** — Non-localised user-facing text only (e.g. the app name).
+  Localised UI strings still belong in the ARB files.
+- **`CommonKeys`** — Configuration keys and internal identifiers (API config,
+  preference keys, asset paths, session/friend/class IDs). Never user-facing text.
 - **`AppColors`** — All colour definitions. No raw `Color(0x...)` literals in
   widgets.
 - **`AppSizes`** — Spacing, border-radius, icon sizes. No magic numbers in

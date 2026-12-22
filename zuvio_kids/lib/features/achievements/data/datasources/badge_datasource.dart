@@ -1,4 +1,5 @@
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:zuvio_kids/core/constants/common_keys.dart';
 import 'package:zuvio_kids/core/utils/app_logger.dart';
 import 'package:zuvio_kids/features/achievements/domain/entities/badge_entity.dart';
 
@@ -6,8 +7,6 @@ import 'package:zuvio_kids/features/achievements/domain/entities/badge_entity.da
 /// Stores a comma-separated list of unlocked badge IDs in SharedPreferences.
 /// Layer: Data Datasource
 class BadgeDatasource {
-  static const String _prefKey = 'pref_unlocked_badges';
-
   static const List<BadgeEntity> allBadges = [
     BadgeEntity(
       id: 'animal_explorer',
@@ -69,7 +68,7 @@ class BadgeDatasource {
   Future<List<BadgeEntity>> loadBadges() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      final raw = prefs.getString(_prefKey) ?? '';
+      final raw = prefs.getString(CommonKeys.prefUnlockedBadges) ?? '';
       final unlocked = raw.isEmpty ? <String>{} : raw.split(',').toSet();
       return allBadges
           .map((b) => b.copyWith(isUnlocked: unlocked.contains(b.id)))
@@ -84,11 +83,11 @@ class BadgeDatasource {
   Future<bool> unlockBadge(String id) async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      final raw = prefs.getString(_prefKey) ?? '';
+      final raw = prefs.getString(CommonKeys.prefUnlockedBadges) ?? '';
       final unlocked = raw.isEmpty ? <String>{} : raw.split(',').toSet();
       if (unlocked.contains(id)) return false;
       unlocked.add(id);
-      await prefs.setString(_prefKey, unlocked.join(','));
+      await prefs.setString(CommonKeys.prefUnlockedBadges, unlocked.join(','));
       return true;
     } catch (e, st) {
       AppLogger.error('BadgeDatasource: failed to unlock badge $id', e, st);
@@ -100,7 +99,7 @@ class BadgeDatasource {
   Future<void> clearAll() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      await prefs.remove(_prefKey);
+      await prefs.remove(CommonKeys.prefUnlockedBadges);
     } catch (e) {
       AppLogger.error('BadgeDatasource: failed to clear badges', e);
     }

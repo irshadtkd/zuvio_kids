@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:zuvio_kids/core/constants/app_strings.dart';
+import 'package:zuvio_kids/core/constants/common_keys.dart';
 import 'package:zuvio_kids/core/theme/app_theme_mode.dart';
 import 'package:zuvio_kids/core/utils/app_logger.dart';
 
@@ -20,7 +20,7 @@ class AppThemeNotifier extends AsyncNotifier<AppThemeMode> {
   Future<AppThemeMode> _loadSavedTheme() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      final savedName = prefs.getString(AppStrings.prefThemeMode);
+      final savedName = prefs.getString(CommonKeys.prefThemeMode);
       if (savedName != null) {
         return AppThemeMode.values.firstWhere(
           (m) => m.name == savedName,
@@ -38,7 +38,7 @@ class AppThemeNotifier extends AsyncNotifier<AppThemeMode> {
     state = AsyncData(mode);
     try {
       final prefs = await SharedPreferences.getInstance();
-      await prefs.setString(AppStrings.prefThemeMode, mode.name);
+      await prefs.setString(CommonKeys.prefThemeMode, mode.name);
     } catch (e, st) {
       AppLogger.error('AppThemeNotifier: failed to persist theme', e, st);
     }
@@ -49,7 +49,7 @@ class AppThemeNotifier extends AsyncNotifier<AppThemeMode> {
     state = const AsyncData(AppThemeMode.sunnySky);
     try {
       final prefs = await SharedPreferences.getInstance();
-      await prefs.remove(AppStrings.prefThemeMode);
+      await prefs.remove(CommonKeys.prefThemeMode);
     } catch (e, st) {
       AppLogger.error('AppThemeNotifier: failed to clear theme on logout', e, st);
     }

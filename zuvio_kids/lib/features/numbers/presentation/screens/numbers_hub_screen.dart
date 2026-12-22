@@ -137,6 +137,15 @@ class NumbersHubScreen extends ConsumerWidget {
                             AppRoutes.numbersLearning,
                           );
                         },
+                        onRevise: () {
+                          ref
+                              .read(numbersNotifierProvider.notifier)
+                              .startRevision(session.id);
+                          Navigator.pushNamed(
+                            context,
+                            AppRoutes.numbersRevision,
+                          );
+                        },
                       );
                     },
                   ),

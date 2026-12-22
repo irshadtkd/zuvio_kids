@@ -1,4 +1,4 @@
-import 'package:zuvio_kids/core/constants/app_strings.dart';
+import 'package:zuvio_kids/core/constants/common_keys.dart';
 import '../../domain/entities/user_profile_entity.dart';
 
 /// Data transfer object for UserProfileEntity with JSON serialization.
@@ -15,7 +15,7 @@ class UserProfileModel extends UserProfileEntity {
       UserProfileModel(
         name: json['name'] as String? ?? '',
         studentClass: json['studentClass'] as String? ?? '',
-        friendAvatar: json['friendAvatar'] as String? ?? AppStrings.defaultFriend,
+        friendAvatar: json['friendAvatar'] as String? ?? CommonKeys.defaultFriend,
         isOnboardingCompleted:
             json['isOnboardingCompleted'] as bool? ?? false,
       );

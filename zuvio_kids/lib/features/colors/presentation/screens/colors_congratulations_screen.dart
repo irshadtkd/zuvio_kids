@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zuvio_kids/core/constants/app_colors.dart';
 import 'package:zuvio_kids/core/constants/app_routes.dart';
 import 'package:zuvio_kids/core/constants/app_strings.dart';
+import 'package:zuvio_kids/core/constants/common_keys.dart';
 import 'package:zuvio_kids/core/l10n/app_localizations.dart';
 import 'package:zuvio_kids/core/theme/app_text_styles.dart';
 import 'package:zuvio_kids/core/theme/app_theme_palette.dart';
@@ -48,7 +49,7 @@ class _ColorsCongratulationsScreenState
       final onboardingState = ref.read(onboardingNotifierProvider).valueOrNull;
       final friend = onboardingState?.friendAvatar.isNotEmpty == true
           ? onboardingState!.friendAvatar
-          : AppStrings.defaultFriend;
+          : CommonKeys.defaultFriend;
       KidSoundService.instance.playCelebrationSounds(friend);
       ref.read(achievementsNotifierProvider.notifier).unlock('color_artist');
     });
@@ -87,7 +88,7 @@ class _ColorsCongratulationsScreenState
 
     final friendAvatar = onboardingState?.friendAvatar.isNotEmpty == true
         ? onboardingState!.friendAvatar
-        : AppStrings.defaultFriend;
+        : CommonKeys.defaultFriend;
 
     return Scaffold(
       backgroundColor: context.themePalette.scaffoldBackground,
@@ -177,7 +178,9 @@ class _ColorsCongratulationsScreenState
                   const SizedBox(height: 12),
 
                   Text(
-                    l10n.colorsCongratsSubtitle,
+                    (colorsState?.session.colors.length ?? 7) > 7
+                        ? l10n.colorsCongratsSubtitleUkg
+                        : l10n.colorsCongratsSubtitle,
                     textAlign: TextAlign.center,
                     style: AppTextStyles.base.copyWith(
                       fontSize: 18,

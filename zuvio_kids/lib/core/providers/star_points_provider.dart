@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:zuvio_kids/core/constants/app_strings.dart';
+import 'package:zuvio_kids/core/constants/common_keys.dart';
 import 'package:zuvio_kids/core/utils/app_logger.dart';
 
 /// Cross-feature Riverpod AsyncNotifier managing the user's total accumulated star points.
@@ -18,13 +18,13 @@ class StarPointsNotifier extends AsyncNotifier<int> {
   Future<int> _loadStarPoints() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      if (prefs.containsKey(AppStrings.prefTotalStarPoints)) {
-        return prefs.getInt(AppStrings.prefTotalStarPoints) ?? 0;
+      if (prefs.containsKey(CommonKeys.prefTotalStarPoints)) {
+        return prefs.getInt(CommonKeys.prefTotalStarPoints) ?? 0;
       }
       // Initial migration: calculate baseline from existing module storage if present
       final baseline = _calculateInitialFromLegacyPrefs(prefs);
       if (baseline > 0) {
-        await prefs.setInt(AppStrings.prefTotalStarPoints, baseline);
+        await prefs.setInt(CommonKeys.prefTotalStarPoints, baseline);
       }
       return baseline;
     } catch (e, st) {
@@ -36,11 +36,11 @@ class StarPointsNotifier extends AsyncNotifier<int> {
   int _calculateInitialFromLegacyPrefs(SharedPreferences prefs) {
     int total = 0;
     for (final key in prefs.getKeys()) {
-      if (key.startsWith(AppStrings.prefAlphabetCompletedSessions) ||
-          key.startsWith(AppStrings.prefNumbersCompletedSessions) ||
-          key.startsWith(AppStrings.prefColorsCompleted) ||
-          key.startsWith(AppStrings.prefShapesCompletedSessions) ||
-          key.startsWith(AppStrings.prefAnimalsCompletedSessions)) {
+      if (key.startsWith(CommonKeys.prefAlphabetCompletedSessions) ||
+          key.startsWith(CommonKeys.prefNumbersCompletedSessions) ||
+          key.startsWith(CommonKeys.prefColorsCompleted) ||
+          key.startsWith(CommonKeys.prefShapesCompletedSessions) ||
+          key.startsWith(CommonKeys.prefAnimalsCompletedSessions)) {
         final raw = prefs.getString(key);
         if (raw != null && raw.contains('"totalStars":')) {
           final match = RegExp(r'"totalStars":\s*(\d+)').firstMatch(raw);
@@ -60,7 +60,7 @@ class StarPointsNotifier extends AsyncNotifier<int> {
     state = AsyncData(updated);
     try {
       final prefs = await SharedPreferences.getInstance();
-      await prefs.setInt(AppStrings.prefTotalStarPoints, updated);
+      await prefs.setInt(CommonKeys.prefTotalStarPoints, updated);
     } catch (e, st) {
       AppLogger.error('StarPointsNotifier: failed to save star points', e, st);
     }
@@ -71,7 +71,7 @@ class StarPointsNotifier extends AsyncNotifier<int> {
     state = const AsyncData(0);
     try {
       final prefs = await SharedPreferences.getInstance();
-      await prefs.remove(AppStrings.prefTotalStarPoints);
+      await prefs.remove(CommonKeys.prefTotalStarPoints);
     } catch (e, st) {
       AppLogger.error('StarPointsNotifier: failed to clear star points', e, st);
     }

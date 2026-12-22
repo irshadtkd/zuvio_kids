@@ -4,6 +4,7 @@ import 'package:zuvio_kids/core/constants/app_colors.dart';
 import 'package:zuvio_kids/core/constants/app_routes.dart';
 import 'package:zuvio_kids/core/constants/app_sizes.dart';
 import 'package:zuvio_kids/core/constants/app_strings.dart';
+import 'package:zuvio_kids/core/constants/common_keys.dart';
 import 'package:zuvio_kids/core/l10n/app_localizations.dart';
 import 'package:zuvio_kids/core/theme/app_text_styles.dart';
 import 'package:zuvio_kids/core/utils/kid_sound_service.dart';
@@ -133,12 +134,12 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   0 => _buildNameStep(l10n),
                   1 => _buildClassStep(
                     l10n,
-                    state?.studentClass ?? AppStrings.defaultClass,
+                    state?.studentClass ?? CommonKeys.defaultClass,
                     notifier,
                   ),
                   _ => _buildFriendStep(
                     l10n,
-                    state?.friendAvatar ?? AppStrings.defaultFriend,
+                    state?.friendAvatar ?? CommonKeys.defaultFriend,
                     notifier,
                   ),
                 },
@@ -282,19 +283,19 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   ) {
     final classes = [
       (
-        id: AppStrings.idClassPreKg,
+        id: CommonKeys.idClassPreKg,
         title: l10n.classPreKg,
         ages: l10n.agesPreKg,
         color: AppColors.cardYellow,
       ),
       (
-        id: AppStrings.idClassLkg,
+        id: CommonKeys.idClassLkg,
         title: l10n.classLkg,
         ages: l10n.agesLkg,
         color: AppColors.cardPink,
       ),
       (
-        id: AppStrings.idClassUkg,
+        id: CommonKeys.idClassUkg,
         title: l10n.classUkg,
         ages: l10n.agesUkg,
         color: AppColors.cardGreen,
@@ -328,32 +329,32 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   ) {
     final friends = [
       (
-        id: AppStrings.idFriendPanda,
+        id: CommonKeys.idFriendPanda,
         name: l10n.friendPanda,
         color: Colors.white,
       ),
       (
-        id: AppStrings.idFriendBunny,
+        id: CommonKeys.idFriendBunny,
         name: l10n.friendBunny,
         color: AppColors.cardPeach,
       ),
       (
-        id: AppStrings.idFriendLion,
+        id: CommonKeys.idFriendLion,
         name: l10n.friendLion,
         color: AppColors.cardYellow,
       ),
       (
-        id: AppStrings.idFriendFrog,
+        id: CommonKeys.idFriendFrog,
         name: l10n.friendFrog,
         color: AppColors.cardGreen,
       ),
       (
-        id: AppStrings.idFriendCat,
+        id: CommonKeys.idFriendCat,
         name: l10n.friendCat,
         color: AppColors.cardCat,
       ),
       (
-        id: AppStrings.idFriendDog,
+        id: CommonKeys.idFriendDog,
         name: l10n.friendDog,
         color: AppColors.cardPurple,
       ),

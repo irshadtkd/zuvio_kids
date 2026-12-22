@@ -28,6 +28,7 @@ class _ColorsLearningScreenState extends ConsumerState<ColorsLearningScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
+      ref.read(colorsNotifierProvider.notifier).syncWithCurrentClass();
       final state = ref.read(colorsNotifierProvider).valueOrNull;
       if (state != null && state.isSessionCompleted) {
         ref.read(colorsNotifierProvider.notifier).playAgain();
@@ -91,10 +92,13 @@ class _ColorsLearningScreenState extends ConsumerState<ColorsLearningScreen> {
                   onBack: () => Navigator.pop(context),
                 ),
 
-                // ── Progress Pills for the 7 Colors ────────────────────────
-                NumbersStepPills(
-                  totalItems: state.session.colors.length,
-                  currentIndex: state.currentColorIndex,
+                // ── Progress Pills for the Colors ────────────────────────
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: NumbersStepPills(
+                    totalItems: state.session.colors.length,
+                    currentIndex: state.currentColorIndex,
+                  ),
                 ),
 
                 // ── Step View Body ─────────────────────────────────────────

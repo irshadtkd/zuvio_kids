@@ -1,5 +1,5 @@
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:zuvio_kids/core/constants/app_strings.dart';
+import 'package:zuvio_kids/core/constants/common_keys.dart';
 import 'package:zuvio_kids/core/errors/app_exception.dart';
 import 'package:zuvio_kids/core/utils/app_logger.dart';
 import '../models/color_progress_model.dart';
@@ -12,7 +12,7 @@ class ColorLocalDataSourceImpl implements ColorLocalDataSource {
 
   String _getKey(String studentName) {
     final clean = studentName.trim().toLowerCase();
-    return '${AppStrings.prefColorsCompleted}$clean';
+    return '${CommonKeys.prefColorsCompleted}$clean';
   }
 
   @override
@@ -55,8 +55,8 @@ class ColorLocalDataSourceImpl implements ColorLocalDataSource {
       final prefs = await SharedPreferences.getInstance();
       final allKeys = prefs.getKeys();
       final colorKeys = allKeys.where((key) =>
-          key.startsWith(AppStrings.prefColorsCompleted) ||
-          key.startsWith(AppStrings.prefColorsStars));
+          key.startsWith(CommonKeys.prefColorsCompleted) ||
+          key.startsWith(CommonKeys.prefColorsStars));
 
       for (final key in colorKeys.toList()) {
         await prefs.remove(key);

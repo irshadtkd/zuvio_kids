@@ -1,6 +1,6 @@
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:zuvio_kids/core/constants/app_strings.dart';
+import 'package:zuvio_kids/core/constants/common_keys.dart';
 import 'package:zuvio_kids/features/animals/data/datasources/animal_data.dart';
 import 'package:zuvio_kids/features/animals/data/datasources/animals_local_datasource.dart';
 import 'package:zuvio_kids/features/animals/data/models/animal_session_model.dart';
@@ -24,10 +24,10 @@ class _MockAnimalsLocalDataSource implements AnimalsLocalDataSource {
 
   @override
   Future<void> saveSessionCompleted(String sessionId, int stars) async {
-    if (sessionId == AppStrings.sessionAnimals1) {
+    if (sessionId == CommonKeys.sessionAnimals1) {
       s1Completed = true;
       s1Stars = stars;
-    } else if (sessionId == AppStrings.sessionAnimals2) {
+    } else if (sessionId == CommonKeys.sessionAnimals2) {
       s2Completed = true;
       s2Stars = stars;
     }
@@ -101,7 +101,7 @@ void main() {
 
         // Verify Audio WAV file exists
         final audioPath =
-            '${AppStrings.assetsAudio}animals/${animal.soundAssetId}.wav';
+            '${CommonKeys.assetsAudio}animals/${animal.soundAssetId}.wav';
         final audioFile = File(audioPath);
         expect(
           audioFile.existsSync(),
@@ -129,7 +129,7 @@ void main() {
 
       // Complete Session 1
       final saveResult = await repository.saveSessionCompleted(
-        AppStrings.sessionAnimals1,
+        CommonKeys.sessionAnimals1,
         5,
       );
       expect(saveResult.isRight(), isTrue);

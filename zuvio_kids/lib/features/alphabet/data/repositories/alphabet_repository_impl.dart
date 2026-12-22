@@ -1,5 +1,5 @@
 import 'package:fpdart/fpdart.dart';
-import 'package:zuvio_kids/core/constants/app_strings.dart';
+import 'package:zuvio_kids/core/constants/common_keys.dart';
 import 'package:zuvio_kids/core/errors/app_exception.dart';
 import 'package:zuvio_kids/core/errors/failure.dart';
 import 'package:zuvio_kids/core/utils/app_logger.dart';
@@ -29,9 +29,9 @@ class AlphabetRepositoryImpl implements AlphabetRepository {
       final smLetters = AlphabetLetterData.smallLetters;
 
       // Session 1: A–L (first 12 capital) — Incomplete sessions always start from index 0
-      final session1Completed = completed.contains(AppStrings.sessionCapital1);
+      final session1Completed = completed.contains(CommonKeys.sessionCapital1);
       final session1 = AlphabetSessionEntity(
-        id: AppStrings.sessionCapital1,
+        id: CommonKeys.sessionCapital1,
         sessionNumber: 1,
         isCapital: true,
         letterRange: 'A–L',
@@ -42,9 +42,9 @@ class AlphabetRepositoryImpl implements AlphabetRepository {
       );
 
       // Session 2: M–Z (remaining 14 capital)
-      final session2Completed = completed.contains(AppStrings.sessionCapital2);
+      final session2Completed = completed.contains(CommonKeys.sessionCapital2);
       final session2 = AlphabetSessionEntity(
-        id: AppStrings.sessionCapital2,
+        id: CommonKeys.sessionCapital2,
         sessionNumber: 2,
         isCapital: true,
         letterRange: 'M–Z',
@@ -55,9 +55,9 @@ class AlphabetRepositoryImpl implements AlphabetRepository {
       );
 
       // Session 3: a–l (first 12 small)
-      final session3Completed = completed.contains(AppStrings.sessionSmall3);
+      final session3Completed = completed.contains(CommonKeys.sessionSmall3);
       final session3 = AlphabetSessionEntity(
-        id: AppStrings.sessionSmall3,
+        id: CommonKeys.sessionSmall3,
         sessionNumber: 3,
         isCapital: false,
         letterRange: 'a–l',
@@ -68,9 +68,9 @@ class AlphabetRepositoryImpl implements AlphabetRepository {
       );
 
       // Session 4: m–z (remaining 14 small)
-      final session4Completed = completed.contains(AppStrings.sessionSmall4);
+      final session4Completed = completed.contains(CommonKeys.sessionSmall4);
       final session4 = AlphabetSessionEntity(
-        id: AppStrings.sessionSmall4,
+        id: CommonKeys.sessionSmall4,
         sessionNumber: 4,
         isCapital: false,
         letterRange: 'm–z',

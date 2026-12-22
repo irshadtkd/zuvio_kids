@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:zuvio_kids/core/constants/app_strings.dart';
+import 'package:zuvio_kids/core/constants/common_keys.dart';
 import 'package:zuvio_kids/features/onboarding/data/datasources/onboarding_local_datasource_impl.dart';
 import 'package:zuvio_kids/features/onboarding/data/models/user_profile_model.dart';
 import 'package:zuvio_kids/features/onboarding/data/repositories/onboarding_repository_impl.dart';
@@ -54,10 +54,10 @@ void main() {
 
     test('clearUserProfile removes all keys from SharedPreferences', () async {
       SharedPreferences.setMockInitialValues({
-        AppStrings.prefOnboardingDone: true,
-        AppStrings.prefUserName: 'Mia',
-        AppStrings.prefUserClass: 'LKG',
-        AppStrings.prefUserFriend: 'panda',
+        CommonKeys.prefOnboardingDone: true,
+        CommonKeys.prefUserName: 'Mia',
+        CommonKeys.prefUserClass: 'LKG',
+        CommonKeys.prefUserFriend: 'panda',
       });
 
       const dataSource = OnboardingLocalDataSourceImpl();

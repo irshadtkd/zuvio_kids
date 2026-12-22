@@ -1,5 +1,5 @@
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:zuvio_kids/core/constants/app_strings.dart';
+import 'package:zuvio_kids/core/constants/common_keys.dart';
 import 'package:zuvio_kids/core/errors/app_exception.dart';
 import 'package:zuvio_kids/core/utils/app_logger.dart';
 import '../models/number_progress_model.dart';
@@ -12,7 +12,7 @@ class NumberLocalDataSourceImpl implements NumberLocalDataSource {
 
   String _getKey(String studentName) {
     final clean = studentName.trim().toLowerCase();
-    return '${AppStrings.prefNumbersCompletedSessions}$clean';
+    return '${CommonKeys.prefNumbersCompletedSessions}$clean';
   }
 
   @override
@@ -55,8 +55,8 @@ class NumberLocalDataSourceImpl implements NumberLocalDataSource {
       final prefs = await SharedPreferences.getInstance();
       final allKeys = prefs.getKeys();
       final numberKeys = allKeys.where((key) =>
-          key.startsWith(AppStrings.prefNumbersCompletedSessions) ||
-          key.startsWith(AppStrings.prefNumbersStars));
+          key.startsWith(CommonKeys.prefNumbersCompletedSessions) ||
+          key.startsWith(CommonKeys.prefNumbersStars));
 
       for (final key in numberKeys.toList()) {
         await prefs.remove(key);

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zuvio_kids/core/constants/app_colors.dart';
 import 'package:zuvio_kids/core/constants/app_routes.dart';
-import 'package:zuvio_kids/core/constants/app_strings.dart';
+import 'package:zuvio_kids/core/constants/common_keys.dart';
 import 'package:zuvio_kids/core/l10n/app_localizations.dart';
 import 'package:zuvio_kids/core/utils/kid_sound_service.dart';
 import 'package:zuvio_kids/core/widgets/animated_kid_background.dart';
@@ -87,7 +87,7 @@ class _PuzzleSessionsScreenState extends ConsumerState<PuzzleSessionsScreen> {
 
     final friendAvatar = onboardingState?.friendAvatar.isNotEmpty == true
         ? onboardingState!.friendAvatar
-        : AppStrings.defaultFriend;
+        : CommonKeys.defaultFriend;
 
     return Scaffold(
       body: AnimatedKidBackground(

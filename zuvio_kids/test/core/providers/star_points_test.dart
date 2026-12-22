@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:zuvio_kids/core/constants/app_strings.dart';
+import 'package:zuvio_kids/core/constants/common_keys.dart';
 import 'package:zuvio_kids/core/providers/star_points_provider.dart';
 
 void main() {
@@ -29,7 +29,7 @@ void main() {
       expect(pointsAfterAward, 10);
 
       final prefs = await SharedPreferences.getInstance();
-      expect(prefs.getInt(AppStrings.prefTotalStarPoints), 10);
+      expect(prefs.getInt(CommonKeys.prefTotalStarPoints), 10);
     });
 
     test('accumulates star points across multiple session completions', () async {
@@ -44,12 +44,12 @@ void main() {
       expect(container.read(starPointsNotifierProvider).value, 30);
 
       final prefs = await SharedPreferences.getInstance();
-      expect(prefs.getInt(AppStrings.prefTotalStarPoints), 30);
+      expect(prefs.getInt(CommonKeys.prefTotalStarPoints), 30);
     });
 
     test('retains star points across app restarts', () async {
       SharedPreferences.setMockInitialValues({
-        AppStrings.prefTotalStarPoints: 50,
+        CommonKeys.prefTotalStarPoints: 50,
       });
 
       final container = ProviderContainer();
@@ -61,7 +61,7 @@ void main() {
 
     test('clears stored star points on clearPoints (logout)', () async {
       SharedPreferences.setMockInitialValues({
-        AppStrings.prefTotalStarPoints: 40,
+        CommonKeys.prefTotalStarPoints: 40,
       });
 
       final container = ProviderContainer();
@@ -73,7 +73,7 @@ void main() {
       expect(container.read(starPointsNotifierProvider).value, 0);
 
       final prefs = await SharedPreferences.getInstance();
-      expect(prefs.containsKey(AppStrings.prefTotalStarPoints), isFalse);
+      expect(prefs.containsKey(CommonKeys.prefTotalStarPoints), isFalse);
     });
   });
 }

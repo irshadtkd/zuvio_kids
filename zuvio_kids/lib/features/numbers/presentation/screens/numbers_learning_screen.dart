@@ -39,7 +39,7 @@ class _NumbersLearningScreenState extends ConsumerState<NumbersLearningScreen> {
         final isNowCompleted = next.valueOrNull?.isSessionCompleted ?? false;
 
         if (!wasCompleted && isNowCompleted && mounted) {
-          Navigator.pushReplacementNamed(context, AppRoutes.numbersCongrats);
+          Navigator.pushReplacementNamed(context, AppRoutes.numbersRevision);
         }
       },
     );

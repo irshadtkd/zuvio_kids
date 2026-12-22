@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zuvio_kids/core/constants/app_strings.dart';
+import 'package:zuvio_kids/core/constants/common_keys.dart';
 import 'package:zuvio_kids/features/onboarding/domain/entities/user_profile_entity.dart';
 import 'onboarding_provider.dart';
 import 'onboarding_state.dart';
@@ -17,10 +18,10 @@ class OnboardingNotifier extends AsyncNotifier<OnboardingState> {
             : AppStrings.defaultChildName,
         studentClass: profile?.studentClass.isNotEmpty == true
             ? profile!.studentClass
-            : AppStrings.defaultClass,
+            : CommonKeys.defaultClass,
         friendAvatar: profile?.friendAvatar.isNotEmpty == true
             ? profile!.friendAvatar
-            : AppStrings.defaultFriend,
+            : CommonKeys.defaultFriend,
         userProfile: profile,
       ),
     );
@@ -67,10 +68,10 @@ class OnboardingNotifier extends AsyncNotifier<OnboardingState> {
           ? AppStrings.defaultChildName
           : current.name.trim(),
       studentClass: current.studentClass.isEmpty
-          ? AppStrings.defaultClass
+          ? CommonKeys.defaultClass
           : current.studentClass,
       friendAvatar: current.friendAvatar.isEmpty
-          ? AppStrings.defaultFriend
+          ? CommonKeys.defaultFriend
           : current.friendAvatar,
       isOnboardingCompleted: true,
     );

@@ -1,5 +1,5 @@
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:zuvio_kids/core/constants/app_strings.dart';
+import 'package:zuvio_kids/core/constants/common_keys.dart';
 import 'puzzle_local_datasource.dart';
 
 /// SharedPreferences implementation of [PuzzleLocalDataSource].
@@ -10,7 +10,7 @@ class PuzzleLocalDataSourceImpl implements PuzzleLocalDataSource {
   @override
   Future<Set<String>> getCompletedSessionIds() async {
     final prefs = await SharedPreferences.getInstance();
-    final list = prefs.getStringList(AppStrings.prefPuzzleCompletedSessions);
+    final list = prefs.getStringList(CommonKeys.prefPuzzleCompletedSessions);
     return list?.toSet() ?? <String>{};
   }
 
@@ -18,11 +18,11 @@ class PuzzleLocalDataSourceImpl implements PuzzleLocalDataSource {
   Future<void> saveCompletedSessionId(String sessionId) async {
     final prefs = await SharedPreferences.getInstance();
     final current =
-        (prefs.getStringList(AppStrings.prefPuzzleCompletedSessions) ?? <String>[])
+        (prefs.getStringList(CommonKeys.prefPuzzleCompletedSessions) ?? <String>[])
             .toSet();
     current.add(sessionId);
     await prefs.setStringList(
-      AppStrings.prefPuzzleCompletedSessions,
+      CommonKeys.prefPuzzleCompletedSessions,
       current.toList(),
     );
   }
@@ -30,14 +30,14 @@ class PuzzleLocalDataSourceImpl implements PuzzleLocalDataSource {
   @override
   Future<void> clearCompletedSessions() async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.remove(AppStrings.prefPuzzleCompletedSessions);
+    await prefs.remove(CommonKeys.prefPuzzleCompletedSessions);
   }
 
   @override
   Future<Set<String>> getCompletedVariationKeys() async {
     final prefs = await SharedPreferences.getInstance();
     final list =
-        prefs.getStringList(AppStrings.prefPuzzleCompletedVariations);
+        prefs.getStringList(CommonKeys.prefPuzzleCompletedVariations);
     return list?.toSet() ?? <String>{};
   }
 
@@ -45,12 +45,12 @@ class PuzzleLocalDataSourceImpl implements PuzzleLocalDataSource {
   Future<void> saveCompletedVariationKey(String key) async {
     final prefs = await SharedPreferences.getInstance();
     final current =
-        (prefs.getStringList(AppStrings.prefPuzzleCompletedVariations) ??
+        (prefs.getStringList(CommonKeys.prefPuzzleCompletedVariations) ??
                 <String>[])
             .toSet();
     current.add(key);
     await prefs.setStringList(
-      AppStrings.prefPuzzleCompletedVariations,
+      CommonKeys.prefPuzzleCompletedVariations,
       current.toList(),
     );
   }
@@ -59,12 +59,12 @@ class PuzzleLocalDataSourceImpl implements PuzzleLocalDataSource {
   Future<void> resetVariationHistoryForCategory(String category) async {
     final prefs = await SharedPreferences.getInstance();
     final current =
-        prefs.getStringList(AppStrings.prefPuzzleCompletedVariations) ??
+        prefs.getStringList(CommonKeys.prefPuzzleCompletedVariations) ??
             <String>[];
     final prefix = '$category:';
     final filtered = current.where((k) => !k.startsWith(prefix)).toList();
     await prefs.setStringList(
-      AppStrings.prefPuzzleCompletedVariations,
+      CommonKeys.prefPuzzleCompletedVariations,
       filtered,
     );
   }
@@ -72,6 +72,6 @@ class PuzzleLocalDataSourceImpl implements PuzzleLocalDataSource {
   @override
   Future<void> clearVariationHistory() async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.remove(AppStrings.prefPuzzleCompletedVariations);
+    await prefs.remove(CommonKeys.prefPuzzleCompletedVariations);
   }
 }

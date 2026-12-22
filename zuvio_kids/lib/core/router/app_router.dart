@@ -15,6 +15,7 @@ import 'package:zuvio_kids/features/home/presentation/screens/home_screen.dart';
 import 'package:zuvio_kids/features/numbers/presentation/screens/numbers_congratulations_screen.dart';
 import 'package:zuvio_kids/features/numbers/presentation/screens/numbers_hub_screen.dart';
 import 'package:zuvio_kids/features/numbers/presentation/screens/numbers_learning_screen.dart';
+import 'package:zuvio_kids/features/numbers/presentation/screens/numbers_revision_screen.dart';
 import 'package:zuvio_kids/features/onboarding/presentation/screens/onboarding_screen.dart';
 import 'package:zuvio_kids/features/onboarding/presentation/screens/splash_screen.dart';
 import 'package:zuvio_kids/features/onboarding/presentation/screens/welcome_screen.dart';
@@ -72,6 +73,11 @@ abstract final class AppRouter {
       case AppRoutes.numbersLearning:
         return MaterialPageRoute(
           builder: (_) => const NumbersLearningScreen(),
+          settings: settings,
+        );
+      case AppRoutes.numbersRevision:
+        return MaterialPageRoute(
+          builder: (_) => const NumbersRevisionScreen(),
           settings: settings,
         );
       case AppRoutes.numbersCongrats:

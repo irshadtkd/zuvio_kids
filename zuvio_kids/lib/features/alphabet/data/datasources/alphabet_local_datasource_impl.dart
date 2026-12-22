@@ -1,5 +1,5 @@
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:zuvio_kids/core/constants/app_strings.dart';
+import 'package:zuvio_kids/core/constants/common_keys.dart';
 import 'package:zuvio_kids/core/errors/app_exception.dart';
 import 'package:zuvio_kids/core/utils/app_logger.dart';
 import '../models/alphabet_progress_model.dart';
@@ -12,7 +12,7 @@ class AlphabetLocalDataSourceImpl implements AlphabetLocalDataSource {
 
   String _getKey(String studentName) {
     final clean = studentName.trim().toLowerCase();
-    return '${AppStrings.prefAlphabetCompletedSessions}$clean';
+    return '${CommonKeys.prefAlphabetCompletedSessions}$clean';
   }
 
   @override
@@ -55,9 +55,9 @@ class AlphabetLocalDataSourceImpl implements AlphabetLocalDataSource {
       final prefs = await SharedPreferences.getInstance();
       final allKeys = prefs.getKeys();
       final alphabetKeys = allKeys.where((key) =>
-          key.startsWith(AppStrings.prefAlphabetCompletedSessions) ||
-          key.startsWith(AppStrings.prefAlphabetStars) ||
-          key.startsWith(AppStrings.prefAlphabetCurrentLetter));
+          key.startsWith(CommonKeys.prefAlphabetCompletedSessions) ||
+          key.startsWith(CommonKeys.prefAlphabetStars) ||
+          key.startsWith(CommonKeys.prefAlphabetCurrentLetter));
 
       for (final key in alphabetKeys.toList()) {
         await prefs.remove(key);

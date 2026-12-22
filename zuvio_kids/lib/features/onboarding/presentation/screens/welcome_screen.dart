@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:zuvio_kids/core/constants/app_colors.dart';
 import 'package:zuvio_kids/core/constants/app_routes.dart';
-import 'package:zuvio_kids/core/constants/app_strings.dart';
+import 'package:zuvio_kids/core/constants/common_keys.dart';
 import 'package:zuvio_kids/core/l10n/app_localizations.dart';
 //import 'package:zuvio_kids/core/theme/app_text_styles.dart';
 import '../widgets/animal_avatar.dart';
@@ -59,7 +59,7 @@ class WelcomeScreen extends StatelessWidget {
               const Spacer(flex: 3),
               // Panda Mascot
               const AnimalAvatar(
-                avatarType: AppStrings.idFriendPanda,
+                avatarType: CommonKeys.idFriendPanda,
                 size: 210,
               ),
               const SizedBox(height: 36),

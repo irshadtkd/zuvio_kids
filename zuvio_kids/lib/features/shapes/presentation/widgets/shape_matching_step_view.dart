@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:zuvio_kids/core/constants/app_colors.dart';
 import 'package:zuvio_kids/core/constants/app_sizes.dart';
-import 'package:zuvio_kids/core/constants/app_strings.dart';
+import 'package:zuvio_kids/core/constants/common_keys.dart';
 import 'package:zuvio_kids/core/l10n/app_localizations.dart';
 import 'package:zuvio_kids/core/theme/app_text_styles.dart';
 import 'package:zuvio_kids/core/utils/kid_sound_service.dart';
@@ -26,7 +26,7 @@ class ShapeMatchingStepView extends StatefulWidget {
     required this.isCorrect,
     required this.onOptionSelected,
     required this.onNext,
-    this.friendAvatar = AppStrings.defaultFriend,
+    this.friendAvatar = CommonKeys.defaultFriend,
   });
 
   final ShapeEntity shape;

@@ -1,5 +1,5 @@
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:zuvio_kids/core/constants/app_strings.dart';
+import 'package:zuvio_kids/core/constants/common_keys.dart';
 import 'package:zuvio_kids/core/errors/app_exception.dart';
 import 'package:zuvio_kids/core/utils/app_logger.dart';
 import '../models/shape_progress_model.dart';
@@ -12,7 +12,7 @@ class ShapeLocalDataSourceImpl implements ShapeLocalDataSource {
 
   String _getKey(String studentName) {
     final clean = studentName.trim().toLowerCase();
-    return '${AppStrings.prefShapesCompletedSessions}$clean';
+    return '${CommonKeys.prefShapesCompletedSessions}$clean';
   }
 
   @override
@@ -56,9 +56,9 @@ class ShapeLocalDataSourceImpl implements ShapeLocalDataSource {
       final allKeys = prefs.getKeys();
       final shapeKeys = allKeys.where(
         (key) =>
-            key.startsWith(AppStrings.prefShapesCompletedSessions) ||
-            key.startsWith(AppStrings.prefShapesUnlockedSessions) ||
-            key.startsWith(AppStrings.prefShapesStars),
+            key.startsWith(CommonKeys.prefShapesCompletedSessions) ||
+            key.startsWith(CommonKeys.prefShapesUnlockedSessions) ||
+            key.startsWith(CommonKeys.prefShapesStars),
       );
       for (final key in shapeKeys) {
         await prefs.remove(key);

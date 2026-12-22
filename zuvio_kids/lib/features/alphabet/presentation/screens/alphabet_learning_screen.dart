@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zuvio_kids/core/constants/app_routes.dart';
-import 'package:zuvio_kids/core/constants/app_strings.dart';
+import 'package:zuvio_kids/core/constants/common_keys.dart';
 import 'package:zuvio_kids/core/l10n/app_localizations.dart';
 import 'package:zuvio_kids/core/theme/app_theme_palette.dart';
 import 'package:zuvio_kids/core/utils/kid_sound_service.dart';
@@ -63,7 +63,7 @@ class _AlphabetLearningScreenState
     final currentStep = alphabetState?.currentStep ?? 0;
     final friendAvatar = onboardingState?.friendAvatar.isNotEmpty == true
         ? onboardingState!.friendAvatar
-        : AppStrings.defaultFriend;
+        : CommonKeys.defaultFriend;
 
     final notifier = ref.read(alphabetNotifierProvider.notifier);
 

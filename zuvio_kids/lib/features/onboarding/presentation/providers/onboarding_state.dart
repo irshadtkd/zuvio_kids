@@ -1,12 +1,13 @@
 import 'package:zuvio_kids/core/constants/app_strings.dart';
+import 'package:zuvio_kids/core/constants/common_keys.dart';
 import 'package:zuvio_kids/features/onboarding/domain/entities/user_profile_entity.dart';
 
 /// State of the onboarding flow and current child user draft.
 class OnboardingState {
   const OnboardingState({
     this.name = AppStrings.defaultChildName,
-    this.studentClass = AppStrings.defaultClass,
-    this.friendAvatar = AppStrings.defaultFriend,
+    this.studentClass = CommonKeys.defaultClass,
+    this.friendAvatar = CommonKeys.defaultFriend,
     this.currentStep = 0,
     this.isLoading = false,
     this.userProfile,

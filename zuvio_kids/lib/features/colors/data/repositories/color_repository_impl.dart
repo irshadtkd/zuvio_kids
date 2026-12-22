@@ -1,4 +1,6 @@
 import 'package:fpdart/fpdart.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:zuvio_kids/core/constants/common_keys.dart';
 import 'package:zuvio_kids/core/errors/app_exception.dart';
 import 'package:zuvio_kids/core/errors/failure.dart';
 import 'package:zuvio_kids/core/utils/app_logger.dart';
@@ -18,13 +20,32 @@ class ColorRepositoryImpl implements ColorRepository {
 
   @override
   Future<Either<Failure, ColorSessionEntity>> getSession(
-    String studentName,
-  ) async {
+    String studentName, {
+    String studentClass = '',
+  }) async {
     try {
       final progress = await _localDataSource.getProgress(studentName);
       final isCompleted = progress?.isCompleted ?? false;
 
-      final session = ColorData.defaultSession.copyWith(
+      // UKG students get the extended 13-color session.
+      // PreKG and LKG keep the exact existing 7-color session.
+      var resolvedClass = studentClass;
+      if (resolvedClass.isEmpty) {
+        try {
+          final prefs = await SharedPreferences.getInstance();
+          resolvedClass = prefs.getString(CommonKeys.prefUserClass) ??
+              prefs.getString(CommonKeys.prefStudentLevel) ??
+              '';
+        } catch (_) {}
+      }
+
+      final cleanClass = resolvedClass.trim().toUpperCase();
+      final isUkg = cleanClass == CommonKeys.idClassUkg.toUpperCase() ||
+          cleanClass.contains('UKG');
+      final baseSession =
+          isUkg ? ColorData.ukgSession : ColorData.defaultSession;
+
+      final session = baseSession.copyWith(
         isCompleted: isCompleted,
         starsEarned: isCompleted ? 10 : 0,
         currentColorIndex: 0,

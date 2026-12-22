@@ -181,9 +181,37 @@ class NumbersNotifier extends AsyncNotifier<NumbersState> {
           sessions: updatedSessions,
           totalStars: progress.totalStars,
           isSessionCompleted: true,
+          revisedCount: 0,
         ));
       },
     );
+  }
+
+  /// Opens a completed session on the revision screen, ready to count from
+  /// its first number.
+  void startRevision(String sessionId) {
+    selectSession(sessionId);
+    resetRevision();
+  }
+
+  /// Counts the number at [index] if it is the next one in order.
+  void onRevisionNumberTapped(int index) {
+    final current = state.valueOrNull;
+    if (current == null ||
+        current.isRevisionComplete ||
+        index != current.revisedCount) {
+      return;
+    }
+
+    state = AsyncData(current.copyWith(revisedCount: index + 1));
+  }
+
+  /// Clears the revision count so the child can count again.
+  void resetRevision() {
+    final current = state.valueOrNull;
+    if (current == null) return;
+
+    state = AsyncData(current.copyWith(revisedCount: 0));
   }
 
   /// Replays the current session from the first number (index 0).
