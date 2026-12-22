@@ -11,6 +11,7 @@ import 'package:zuvio_kids/core/widgets/kid_back_button.dart';
 import 'package:zuvio_kids/core/widgets/kid_confetti_overlay.dart';
 import 'package:zuvio_kids/features/achievements/presentation/providers/achievements_provider.dart';
 import 'package:zuvio_kids/features/achievements/presentation/widgets/badge_card.dart';
+import 'package:zuvio_kids/features/listening/presentation/widgets/sticker_album_button.dart';
 
 /// Trophy Room screen showing all achievement badges.
 /// Accessible from the Home screen header.
@@ -99,6 +100,8 @@ class _TrophyRoomScreenState extends ConsumerState<TrophyRoomScreen>
                             ],
                           ),
                       ),
+                        const SizedBox(width: AppSizes.gapS),
+                        const StickerAlbumButton(),
                       ],
                     ),
                     const SizedBox(height: 24),

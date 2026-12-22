@@ -5,6 +5,7 @@ import 'package:zuvio_kids/core/constants/common_keys.dart';
 import 'package:zuvio_kids/core/providers/mascot_provider.dart';
 import 'package:zuvio_kids/core/utils/feedback_voice_bank.dart';
 import 'package:zuvio_kids/core/utils/kid_sound_service.dart';
+import 'package:zuvio_kids/core/widgets/kid_talking.dart';
 import 'package:zuvio_kids/core/widgets/mascot_speech_bubble.dart';
 import 'package:zuvio_kids/features/onboarding/presentation/providers/onboarding_provider.dart';
 import 'package:zuvio_kids/features/onboarding/presentation/widgets/animal_avatar.dart';
@@ -164,9 +165,11 @@ class _FloatingMascotState extends ConsumerState<FloatingMascot>
                 ],
               ),
               child: Center(
-                child: AnimalAvatar(
-                  avatarType: avatar,
-                  size: widget.size * 0.78,
+                child: KidTalking(
+                  child: AnimalAvatar(
+                    avatarType: avatar,
+                    size: widget.size * 0.78,
+                  ),
                 ),
               ),
             ),

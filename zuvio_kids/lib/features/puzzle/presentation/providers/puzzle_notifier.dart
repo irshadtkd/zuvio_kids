@@ -140,6 +140,7 @@ class PuzzleNotifier extends AsyncNotifier<PuzzleState> {
       return true;
     } else {
       // Mismatch
+      KidSoundService.instance.playEffect(KidEffect.wrong);
       state = AsyncData(current.copyWith(clearSelectedPicture: true));
       return false;
     }
@@ -147,6 +148,7 @@ class PuzzleNotifier extends AsyncNotifier<PuzzleState> {
 
   void _playMatchedItemSound(PuzzleItemEntity item) {
     final sound = KidSoundService.instance;
+    sound.playEffect(KidEffect.correct);
     switch (item.type) {
       case PuzzleItemType.alphabet:
         sound.speakLetter(item.name);

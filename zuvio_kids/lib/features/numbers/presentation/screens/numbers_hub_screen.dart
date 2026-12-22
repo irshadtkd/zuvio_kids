@@ -7,11 +7,14 @@ import 'package:zuvio_kids/core/errors/error_handler.dart';
 import 'package:zuvio_kids/core/extensions/responsive_extension.dart';
 import 'package:zuvio_kids/core/l10n/app_localizations.dart';
 import 'package:zuvio_kids/core/theme/app_text_styles.dart';
+import 'package:zuvio_kids/core/utils/kid_voice_lines.dart';
 import 'package:zuvio_kids/core/widgets/animated_kid_background.dart';
 import 'package:zuvio_kids/core/widgets/kid_back_button.dart';
 import 'package:zuvio_kids/core/widgets/kid_play_card.dart';
 import 'package:zuvio_kids/features/numbers/presentation/providers/numbers_provider.dart';
 import 'package:zuvio_kids/features/numbers/presentation/widgets/number_session_card.dart';
+import 'package:zuvio_kids/features/onboarding/presentation/providers/onboarding_provider.dart';
+import 'package:zuvio_kids/features/onboarding/presentation/widgets/kid_guide_banner.dart';
 
 /// Hub screen displaying all 10 Numbers sessions in a 2-column grid.
 /// Follows Screenshot 1 exactly.
@@ -75,13 +78,10 @@ class NumbersHubScreen extends ConsumerWidget {
                     horizontal: AppSizes.paddingL,
                     vertical: AppSizes.paddingS,
                   ),
-                  child: Text(
-                    l10n.numbersHubSubtitle,
-                    style: AppTextStyles.base.copyWith(
-                      fontSize: 17,
-                      fontWeight: FontWeight.w900,
-                      color: AppColors.navy,
-                    ),
+                  child: KidGuideBanner(
+                    friendAvatar: ref.watch(friendAvatarProvider),
+                    text: l10n.numbersHubSubtitle,
+                    voice: KidVoiceLines.numbersHub,
                   ),
                 ),
 

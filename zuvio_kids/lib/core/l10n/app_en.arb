@@ -1374,5 +1374,45 @@
   "colorsCongratsSubtitleUkg": "You learned all 13 colors!",
   "@colorsCongratsSubtitleUkg": {
     "description": "Subtitle on colors congratulations screen for UKG"
+  },
+  "listenPlayTitle": "Listen & Play",
+  "@listenPlayTitle": {
+    "description": "Title of the Listen & Play game"
+  },
+  "listenPlaySubtitle": "Listen, find, count and say!",
+  "@listenPlaySubtitle": {
+    "description": "Subtitle on the Listen & Play banner on Home"
+  },
+  "listeningTapHint": "Listen and tap!",
+  "@listeningTapHint": {
+    "description": "Hint when the child must tap what they hear"
+  },
+  "listeningCountHint": "Count them!",
+  "@listeningCountHint": {
+    "description": "Hint when the child must count animals"
+  },
+  "listeningSayHint": "Say it out loud!",
+  "@listeningSayHint": {
+    "description": "Hint when the child must repeat a word"
+  },
+  "listeningUnmuteHint": "Turn on the sound to play!",
+  "@listeningUnmuteHint": {
+    "description": "Hint shown while the sound is off"
+  },
+  "listeningNewSticker": "New sticker!",
+  "@listeningNewSticker": {
+    "description": "Shown when a game wins a new sticker"
+  },
+  "listeningStarsEarned": "+5 Stars!",
+  "@listeningStarsEarned": {
+    "description": "Stars given for finishing a Listen & Play game"
+  },
+  "stickersTitle": "My Stickers",
+  "@stickersTitle": {
+    "description": "Title of the sticker album"
+  },
+  "alphabetHubGuide": "Pick a card and learn letters!",
+  "@alphabetHubGuide": {
+    "description": "Guide text on the alphabet sessions screen"
   }
 }

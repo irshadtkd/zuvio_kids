@@ -9,10 +9,12 @@ import 'package:zuvio_kids/core/extensions/responsive_extension.dart';
 import 'package:zuvio_kids/core/l10n/app_localizations.dart';
 import 'package:zuvio_kids/core/theme/app_text_styles.dart';
 import 'package:zuvio_kids/core/utils/kid_sound_service.dart';
+import 'package:zuvio_kids/core/utils/kid_voice_lines.dart';
 import 'package:zuvio_kids/core/widgets/animated_kid_background.dart';
 import 'package:zuvio_kids/core/widgets/kid_bounce.dart';
 import 'package:zuvio_kids/core/widgets/kid_fit_grid.dart';
 import 'package:zuvio_kids/core/widgets/kid_pop_in.dart';
+import 'package:zuvio_kids/core/widgets/kid_speak_once.dart';
 import 'package:zuvio_kids/features/onboarding/presentation/providers/onboarding_provider.dart';
 import '../widgets/class_option_card.dart';
 import '../widgets/friend_option_card.dart';
@@ -127,12 +129,19 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 const SizedBox(height: 18),
   
                 // ── Speech Bubble with Panda ──────────────────────────
-                KidSpeechBubble(
-                  message: switch (currentStep) {
-                    0 => l10n.speechBubbleName,
-                    1 => l10n.speechBubbleClass,
-                    _ => l10n.speechBubbleFriend,
+                KidSpeakOnce(
+                  voice: switch (currentStep) {
+                    0 => KidVoiceLines.askName,
+                    1 => KidVoiceLines.askClass,
+                    _ => KidVoiceLines.askFriend,
                   },
+                  child: KidSpeechBubble(
+                    message: switch (currentStep) {
+                      0 => l10n.speechBubbleName,
+                      1 => l10n.speechBubbleClass,
+                      _ => l10n.speechBubbleFriend,
+                    },
+                  ),
                 ),
                 const SizedBox(height: 18),
   

@@ -958,4 +958,34 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get colorsCongratsSubtitleUkg => 'നിങ്ങൾ എല്ലാ 13 നിറങ്ങളും പഠിച്ചു!';
+
+  @override
+  String get listenPlayTitle => 'കേൾക്കാം കളിക്കാം';
+
+  @override
+  String get listenPlaySubtitle => 'കേട്ടു കണ്ടുപിടിക്കാം!';
+
+  @override
+  String get listeningTapHint => 'കേട്ട് തൊടൂ!';
+
+  @override
+  String get listeningCountHint => 'എണ്ണി നോക്കൂ!';
+
+  @override
+  String get listeningSayHint => 'ഉറക്കെ പറയൂ!';
+
+  @override
+  String get listeningUnmuteHint => 'കളിക്കാൻ ശബ്ദം ഓൺ ചെയ്യൂ!';
+
+  @override
+  String get listeningNewSticker => 'പുതിയ സ്റ്റിക്കർ!';
+
+  @override
+  String get listeningStarsEarned => '+5 നക്ഷത്രങ്ങൾ!';
+
+  @override
+  String get stickersTitle => 'എന്റെ സ്റ്റിക്കറുകൾ';
+
+  @override
+  String get alphabetHubGuide => 'ഒരു കാർഡ് തിരഞ്ഞെടുത്ത് അക്ഷരങ്ങൾ പഠിക്കാം!';
 }

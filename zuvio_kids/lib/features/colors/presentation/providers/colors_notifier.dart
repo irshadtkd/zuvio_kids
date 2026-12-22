@@ -4,6 +4,7 @@ import 'package:zuvio_kids/core/constants/app_strings.dart';
 import 'package:zuvio_kids/core/constants/common_keys.dart';
 import 'package:zuvio_kids/core/providers/star_points_provider.dart';
 import 'package:zuvio_kids/core/utils/app_logger.dart';
+import 'package:zuvio_kids/core/utils/feedback_voice_bank.dart';
 import 'package:zuvio_kids/core/utils/kid_sound_service.dart';
 import 'package:zuvio_kids/features/colors/data/datasources/color_data.dart';
 import 'package:zuvio_kids/features/colors/presentation/providers/colors_state.dart';
@@ -96,13 +97,7 @@ class ColorsNotifier extends AsyncNotifier<ColorsState> {
       isPaintCorrect: isCorrect,
     ));
 
-    if (isCorrect) {
-      KidSoundService.instance.speak(
-        'Awesome! You painted it ${current.currentColor.name}!',
-      );
-    } else {
-      KidSoundService.instance.speak('Try again!');
-    }
+    _speakPaintResult(current.currentColor.name, isCorrect: isCorrect);
   }
 
   /// Applies the selected color onto the object and evaluates correctness.
@@ -120,12 +115,21 @@ class ColorsNotifier extends AsyncNotifier<ColorsState> {
       isPaintCorrect: isCorrect,
     ));
 
+    _speakPaintResult(current.currentColor.name, isCorrect: isCorrect);
+  }
+
+  void _speakPaintResult(String colorName, {required bool isCorrect}) {
+    final sound = KidSoundService.instance;
     if (isCorrect) {
-      KidSoundService.instance.speak(
-        'Awesome! You painted it ${current.currentColor.name}!',
-      );
+      sound
+        ..playEffect(KidEffect.correct)
+        ..speak(
+          '${FeedbackVoiceBank.randomCheer()} You painted it $colorName!',
+        );
     } else {
-      KidSoundService.instance.speak('Try again!');
+      sound
+        ..playEffect(KidEffect.wrong)
+        ..speak(FeedbackVoiceBank.randomEncourage());
     }
   }
 

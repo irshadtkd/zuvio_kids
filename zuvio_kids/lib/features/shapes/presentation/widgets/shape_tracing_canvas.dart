@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:zuvio_kids/core/constants/app_colors.dart';
 import 'package:zuvio_kids/core/l10n/app_localizations.dart';
 import 'package:zuvio_kids/core/theme/app_text_styles.dart';
+import 'package:zuvio_kids/core/utils/feedback_voice_bank.dart';
 import 'package:zuvio_kids/core/utils/kid_sound_service.dart';
 import 'package:zuvio_kids/features/shapes/domain/entities/shape_entity.dart';
 
@@ -229,13 +230,15 @@ class ShapeTracingCanvasState extends State<ShapeTracingCanvas>
         _hasTriggeredCompletion = true;
         _feedbackStatus = ShapeTracingFeedbackStatus.success;
       });
-      KidSoundService.instance.speak('Awesome tracing!');
+      KidSoundService.instance.playEffect(KidEffect.correct);
+      KidSoundService.instance.speak(FeedbackVoiceBank.randomCorrect());
       widget.onComplete();
     } else {
       setState(() {
         _feedbackStatus = ShapeTracingFeedbackStatus.failure;
       });
-      KidSoundService.instance.speak('Try again!');
+      KidSoundService.instance.playEffect(KidEffect.wrong);
+      KidSoundService.instance.speak(FeedbackVoiceBank.randomEncourage());
 
       _resetTimer?.cancel();
       _resetTimer = Timer(const Duration(milliseconds: 1600), () {

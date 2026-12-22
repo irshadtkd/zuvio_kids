@@ -1855,6 +1855,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You learned all 13 colors!'**
   String get colorsCongratsSubtitleUkg;
+
+  /// Title of the Listen & Play game
+  ///
+  /// In en, this message translates to:
+  /// **'Listen & Play'**
+  String get listenPlayTitle;
+
+  /// Subtitle on the Listen & Play banner on Home
+  ///
+  /// In en, this message translates to:
+  /// **'Listen, find, count and say!'**
+  String get listenPlaySubtitle;
+
+  /// Hint when the child must tap what they hear
+  ///
+  /// In en, this message translates to:
+  /// **'Listen and tap!'**
+  String get listeningTapHint;
+
+  /// Hint when the child must count animals
+  ///
+  /// In en, this message translates to:
+  /// **'Count them!'**
+  String get listeningCountHint;
+
+  /// Hint when the child must repeat a word
+  ///
+  /// In en, this message translates to:
+  /// **'Say it out loud!'**
+  String get listeningSayHint;
+
+  /// Hint shown while the sound is off
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on the sound to play!'**
+  String get listeningUnmuteHint;
+
+  /// Shown when a game wins a new sticker
+  ///
+  /// In en, this message translates to:
+  /// **'New sticker!'**
+  String get listeningNewSticker;
+
+  /// Stars given for finishing a Listen & Play game
+  ///
+  /// In en, this message translates to:
+  /// **'+5 Stars!'**
+  String get listeningStarsEarned;
+
+  /// Title of the sticker album
+  ///
+  /// In en, this message translates to:
+  /// **'My Stickers'**
+  String get stickersTitle;
+
+  /// Guide text on the alphabet sessions screen
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a card and learn letters!'**
+  String get alphabetHubGuide;
 }
 
 class _AppLocalizationsDelegate

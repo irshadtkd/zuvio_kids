@@ -1,8 +1,29 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:zuvio_kids/core/constants/common_keys.dart';
 import 'package:zuvio_kids/core/utils/app_logger.dart';
+
+/// Short sound effects that react to what the child does.
+enum KidEffect {
+  /// A button or card was tapped.
+  pop('effect_pop.wav'),
+
+  /// A right answer.
+  correct('effect_correct.wav'),
+
+  /// A soft, friendly "try again".
+  wrong('effect_wrong.wav'),
+
+  /// A finished game.
+  win('effect_win.wav');
+
+  const KidEffect(this.fileName);
+
+  final String fileName;
+}
 
 /// Centralised sound helper used by kid screens.
 ///
@@ -11,6 +32,8 @@ import 'package:zuvio_kids/core/utils/app_logger.dart';
 ///                        TTS onomatopoeia if the asset is missing or playback
 ///                        fails.
 /// * [playAnimalSoundThenName] — Play the animal sound, then say its name.
+/// * [speakThenAnimalSound] — Say something, then play an animal sound.
+/// * [playEffect]       — Play a short sound effect over anything else.
 /// * [stop]             — Stop any currently playing TTS or audio.
 ///
 /// Uses a singleton so both TTS and the audio player are initialised once.
@@ -26,6 +49,12 @@ class KidSoundService {
   // ── Audio players ─────────────────────────────────────────────────────────
   final AudioPlayer _player = AudioPlayer();
   final AudioPlayer _clappingPlayer = AudioPlayer();
+
+  /// One player per effect, so a tap sounds instantly after its first use.
+  final Map<KidEffect, AudioPlayer> _effectPlayers = {};
+
+  /// Turned off by `test/flutter_test_config.dart`.
+  static bool effectsEnabled = true;
 
   // ── Onomatopoeia fallback map (used when WAV asset is unavailable) ────────
   static const Map<String, String> _animalOnomatopoeia = {
@@ -62,6 +91,23 @@ class KidSoundService {
   /// playback can tell it was replaced and must stay quiet.
   int _playbackId = 0;
 
+  /// Completes when the current playback is replaced or stopped. Some devices
+  /// never report that interrupted speech has ended, so nothing may wait on
+  /// the speech engine alone.
+  Completer<void> _interrupted = Completer<void>();
+
+  /// Marks everything that is playing as replaced and returns the new id.
+  int _startPlayback() {
+    _interrupted.complete();
+    _interrupted = Completer<void>();
+    return ++_playbackId;
+  }
+
+  final ValueNotifier<bool> _isSpeaking = ValueNotifier(false);
+
+  /// True while the voice is talking, so friends on screen can move along.
+  ValueListenable<bool> get isSpeaking => _isSpeaking;
+
   // ── Mute State ────────────────────────────────────────────────────────────
   bool _isMuted = false;
   bool get isMuted => _isMuted;
@@ -88,7 +134,7 @@ class KidSoundService {
   /// Respects the mute/unmute setting.
   Future<void> speak(String text) async {
     if (_isMuted) return;
-    await _speakNow(text, ++_playbackId);
+    await _speakNow(text, _startPlayback());
   }
 
   Future<void> _speakNow(String text, int playbackId) async {
@@ -96,9 +142,14 @@ class KidSoundService {
     if (playbackId != _playbackId) return;
     try {
       await _tts.stop();
-      await _tts.speak(text);
+      if (playbackId != _playbackId) return;
+      _isSpeaking.value = true;
+      await Future.any<dynamic>([_tts.speak(text), _interrupted.future]);
     } catch (e) {
       AppLogger.error('KidSoundService: speak failed', e);
+    } finally {
+      // If something newer took over, the flag now belongs to that
+      if (playbackId == _playbackId) _isSpeaking.value = false;
     }
   }
 
@@ -162,7 +213,7 @@ class KidSoundService {
   /// Falls back to TTS onomatopoeia if playback fails.
   Future<void> playAnimalSound(String animalId) async {
     if (_isMuted) return;
-    await _playAnimalClip(animalId, ++_playbackId);
+    await _playAnimalClip(animalId, _startPlayback());
   }
 
   /// Plays the sound for [animalId], then says [name] (e.g. "Cat").
@@ -170,12 +221,42 @@ class KidSoundService {
   /// muted, before it is reached.
   Future<void> playAnimalSoundThenName(String animalId, String name) async {
     if (_isMuted) return;
-    final playbackId = ++_playbackId;
+    final playbackId = _startPlayback();
     await _playAnimalClip(animalId, playbackId);
     if (playbackId != _playbackId) return;
     await Future<void>.delayed(_nameDelay);
     if (playbackId != _playbackId) return;
     await _speakNow(name, playbackId);
+  }
+
+  /// Says [text], then plays the sound for [animalId]. The sound is skipped
+  /// if anything else plays, or everything is stopped, before it is reached.
+  Future<void> speakThenAnimalSound(String text, String animalId) async {
+    if (_isMuted) return;
+    final playbackId = _startPlayback();
+    await _speakNow(text, playbackId);
+    if (playbackId != _playbackId) return;
+    await _playAnimalClip(animalId, playbackId);
+  }
+
+  /// Plays a short [effect] on top of any voice or animal sound.
+  Future<void> playEffect(KidEffect effect) async {
+    if (_isMuted || !effectsEnabled) return;
+    try {
+      var player = _effectPlayers[effect];
+      if (player == null) {
+        // Effects must not take over the audio session from the voice
+        player = AudioPlayer(handleAudioSessionActivation: false);
+        _effectPlayers[effect] = player;
+        await player.setVolume(0.6);
+        await player.setAsset('${CommonKeys.assetsAudio}${effect.fileName}');
+      }
+      await player.pause();
+      await player.seek(Duration.zero);
+      await player.play();
+    } catch (e) {
+      AppLogger.error('KidSoundService: playEffect failed for $effect', e);
+    }
   }
 
   Future<void> _playAnimalClip(String animalId, int playbackId) async {
@@ -184,6 +265,7 @@ class KidSoundService {
     debugPrint('KidSoundService: playAnimalSound for "$id" at "$assetPath"');
     try {
       await _tts.stop(); // Silence any ongoing TTS
+      if (playbackId == _playbackId) _isSpeaking.value = false;
       await _player.stop();
       if (playbackId != _playbackId) return;
       await _player.setAsset(assetPath);
@@ -206,7 +288,6 @@ class KidSoundService {
   /// Plays the celebratory clapping sound.
   Future<void> playClappingSound() async {
     if (_isMuted) return;
-    _playbackId++;
     try {
       await _clappingPlayer.stop();
       await _clappingPlayer.setAsset(CommonKeys.assetClappingSound);
@@ -221,7 +302,7 @@ class KidSoundService {
   /// Runs both audio players concurrently so neither delays or interrupts the other.
   Future<void> playCelebrationSounds(String animalId) async {
     if (_isMuted) return;
-    final playbackId = ++_playbackId;
+    final playbackId = _startPlayback();
     final id = animalId.toLowerCase();
     final animalAssetPath = '${CommonKeys.assetsAudio}animals/$id.wav';
 
@@ -229,6 +310,7 @@ class KidSoundService {
       try {
         await _tts.stop();
       } catch (_) {}
+      if (playbackId == _playbackId) _isSpeaking.value = false;
 
       try {
         await Future.wait([
@@ -275,14 +357,18 @@ class KidSoundService {
 
   /// Stops any currently playing TTS or audio.
   Future<void> stop() async {
-    _playbackId++;
+    final playbackId = _startPlayback();
     try {
-      await _tts.stop();
-      await _player.stop();
-      await _clappingPlayer.stop();
+      // Started together, so a sound that begins right after is not cut off
+      await Future.wait<void>([
+        _tts.stop(),
+        _player.stop(),
+        _clappingPlayer.stop(),
+      ]);
     } catch (e) {
       AppLogger.error('KidSoundService: stop failed', e);
     }
+    if (playbackId == _playbackId) _isSpeaking.value = false;
   }
 
   /// Disposes audio players. Call when the app is shutting down.
@@ -290,6 +376,9 @@ class KidSoundService {
     try {
       await _player.dispose();
       await _clappingPlayer.dispose();
+      for (final player in _effectPlayers.values) {
+        await player.dispose();
+      }
     } catch (e) {
       AppLogger.error('KidSoundService: dispose failed', e);
     }

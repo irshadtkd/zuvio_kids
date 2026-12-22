@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:zuvio_kids/core/constants/app_colors.dart';
 import 'package:zuvio_kids/core/l10n/app_localizations.dart';
 import 'package:zuvio_kids/core/theme/app_text_styles.dart';
+import 'package:zuvio_kids/core/utils/feedback_voice_bank.dart';
 import 'package:zuvio_kids/core/utils/kid_sound_service.dart';
 import 'package:zuvio_kids/features/alphabet/data/datasources/alphabet_letter_data.dart';
 
@@ -278,7 +279,8 @@ class TracingCanvasState extends State<TracingCanvas> {
       _accuracy = math.max(finalAccuracy, 0.97);
     });
 
-    KidSoundService.instance.speak('Awesome!');
+    KidSoundService.instance.playEffect(KidEffect.correct);
+    KidSoundService.instance.speak(FeedbackVoiceBank.randomCorrect());
     widget.onComplete();
   }
 
@@ -291,7 +293,8 @@ class TracingCanvasState extends State<TracingCanvas> {
       _accuracy = finalAccuracy;
     });
 
-    KidSoundService.instance.speak('Try again!');
+    KidSoundService.instance.playEffect(KidEffect.wrong);
+    KidSoundService.instance.speak(FeedbackVoiceBank.randomEncourage());
 
     // Show red cross for 1.5 seconds, then clear canvas for retry
     _resetTimer = Timer(const Duration(milliseconds: 1500), () {

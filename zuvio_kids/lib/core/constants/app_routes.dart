@@ -25,4 +25,6 @@ abstract final class AppRoutes {
   static const String animalsCongrats = '/animals/congrats';
   static const String animalsQuiz = '/animals/quiz';
   static const String trophyRoom = '/trophy-room';
+  static const String listening = '/listening';
+  static const String stickers = '/stickers';
 }

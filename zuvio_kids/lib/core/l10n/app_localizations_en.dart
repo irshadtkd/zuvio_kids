@@ -948,4 +948,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get colorsCongratsSubtitleUkg => 'You learned all 13 colors!';
+
+  @override
+  String get listenPlayTitle => 'Listen & Play';
+
+  @override
+  String get listenPlaySubtitle => 'Listen, find, count and say!';
+
+  @override
+  String get listeningTapHint => 'Listen and tap!';
+
+  @override
+  String get listeningCountHint => 'Count them!';
+
+  @override
+  String get listeningSayHint => 'Say it out loud!';
+
+  @override
+  String get listeningUnmuteHint => 'Turn on the sound to play!';
+
+  @override
+  String get listeningNewSticker => 'New sticker!';
+
+  @override
+  String get listeningStarsEarned => '+5 Stars!';
+
+  @override
+  String get stickersTitle => 'My Stickers';
+
+  @override
+  String get alphabetHubGuide => 'Pick a card and learn letters!';
 }

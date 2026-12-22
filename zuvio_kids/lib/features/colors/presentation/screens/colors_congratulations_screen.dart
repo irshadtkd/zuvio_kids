@@ -11,7 +11,7 @@ import 'package:zuvio_kids/core/utils/kid_sound_service.dart';
 import 'package:zuvio_kids/core/widgets/animated_kid_background.dart';
 import 'package:zuvio_kids/core/widgets/kid_button.dart';
 import 'package:zuvio_kids/core/widgets/kid_confetti_overlay.dart';
-import 'package:zuvio_kids/core/widgets/kid_idle.dart';
+import 'package:zuvio_kids/core/widgets/kid_talking.dart';
 import 'package:zuvio_kids/features/achievements/presentation/providers/achievements_provider.dart';
 import 'package:zuvio_kids/features/colors/presentation/providers/colors_provider.dart';
 import 'package:zuvio_kids/features/onboarding/presentation/providers/onboarding_provider.dart';
@@ -134,7 +134,7 @@ class _ColorsCongratulationsScreenState
                 ),
   
                 // ── Big Cartoon Friend Avatar ─────────────────────────────────
-                KidIdle(
+                KidTalking(
                 child: AnimalAvatar(
                     avatarType: friendAvatar,
                     size: 140,

@@ -16,6 +16,7 @@ import 'package:zuvio_kids/core/theme/app_theme_palette.dart';
 import 'package:zuvio_kids/core/utils/kid_sound_service.dart';
 import 'package:zuvio_kids/core/widgets/floating_mascot.dart';
 import 'package:zuvio_kids/core/widgets/kid_bounce.dart';
+import 'package:zuvio_kids/core/widgets/kid_buddy.dart';
 import 'package:zuvio_kids/core/widgets/kid_fit_grid.dart';
 import 'package:zuvio_kids/core/widgets/kid_idle.dart';
 import 'package:zuvio_kids/core/widgets/level_badge.dart';
@@ -27,6 +28,8 @@ import 'package:zuvio_kids/features/home/presentation/widgets/animated_backgroun
 import 'package:zuvio_kids/features/home/presentation/widgets/category_card.dart';
 import 'package:zuvio_kids/features/home/presentation/widgets/star_badge.dart';
 import 'package:zuvio_kids/features/home/presentation/widgets/theme_selection_dialog.dart';
+import 'package:zuvio_kids/features/listening/presentation/providers/listening_provider.dart';
+import 'package:zuvio_kids/features/listening/presentation/widgets/listen_play_banner.dart';
 import 'package:zuvio_kids/features/numbers/presentation/providers/numbers_provider.dart';
 import 'package:zuvio_kids/features/onboarding/presentation/providers/onboarding_provider.dart';
 import 'package:zuvio_kids/features/onboarding/presentation/widgets/animal_avatar.dart';
@@ -157,6 +160,7 @@ class HomeScreen extends ConsumerWidget {
     await ref.read(onboardingNotifierProvider.notifier).resetProfile();
     await ref.read(appThemeNotifierProvider.notifier).resetToDefault();
     await ref.read(streakNotifierProvider.notifier).clear();
+    await ref.read(stickersNotifierProvider.notifier).clear();
     if (!context.mounted) return;
     Navigator.pushNamedAndRemoveUntil(
       context,
@@ -256,8 +260,8 @@ class HomeScreen extends ConsumerWidget {
                     child: GestureDetector(
                       onTap: () => _openTrophyRoom(context),
                       child: Container(
-                        width: 40,
-                        height: 40,
+                        width: 48,
+                        height: 48,
                         decoration: BoxDecoration(
                           color: Colors.white,
                           shape: BoxShape.circle,
@@ -272,7 +276,7 @@ class HomeScreen extends ConsumerWidget {
                         child: const Center(
                           child: KidIdle(
                           turn: 0.15,
-                          child: Text('🏆', style: TextStyle(fontSize: 20)),
+                          child: Text('🏆', style: TextStyle(fontSize: 24)),
                         ),
                         ),
                       ),
@@ -294,7 +298,17 @@ class HomeScreen extends ConsumerWidget {
                   if (streak > 0) StreakBadge(streak: streak),
                 ],
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: 12),
+
+              // ── Listen & Play ─────────────────────────────────────────
+              ListenPlayBanner(
+                friendAvatar: avatar,
+                onTap: () {
+                  ref.read(listeningNotifierProvider.notifier).start();
+                  Navigator.pushNamed(context, AppRoutes.listening);
+                },
+              ),
+              const SizedBox(height: 18),
 
               // ── 2×3 Learning Category Grid ────────────────────────────
               Expanded(
@@ -306,11 +320,13 @@ class HomeScreen extends ConsumerWidget {
                   ),
                   spacing: 16,
                   maxAspectHeight: 1.05,
-                  minTileHeight: 152,
+                  minTileHeight: 120,
                   children: [
                     CategoryCard(
                       title: l10n.categoryAlphabet,
                       backgroundColor: themePalette.cardAlphabet,
+                      buddyColor: AppColors.numberCoral,
+                      buddyStyle: KidBuddyStyle.roundEars,
                       visual: const AlphabetVisual(),
                       onTap: () => Navigator.pushNamed(context, AppRoutes.alphabetHub),
                     ),
@@ -318,6 +334,8 @@ class HomeScreen extends ConsumerWidget {
                       title: l10n.categoryNumbers,
                       backgroundColor: themePalette.cardNumbers,
                       entranceDelayMs: 90,
+                      buddyColor: AppColors.primary,
+                      buddyStyle: KidBuddyStyle.antennae,
                       visual: const NumbersVisual(),
                       onTap: () => Navigator.pushNamed(context, AppRoutes.numbersHub),
                     ),
@@ -325,6 +343,8 @@ class HomeScreen extends ConsumerWidget {
                       title: l10n.categoryShapes,
                       backgroundColor: themePalette.cardShapes,
                       entranceDelayMs: 180,
+                      buddyColor: AppColors.kidGreen,
+                      buddyStyle: KidBuddyStyle.horns,
                       visual: const ShapesVisual(),
                       onTap: () => Navigator.pushNamed(context, AppRoutes.shapesHub),
                     ),
@@ -332,6 +352,8 @@ class HomeScreen extends ConsumerWidget {
                       title: l10n.categoryColors,
                       backgroundColor: themePalette.cardColors,
                       entranceDelayMs: 270,
+                      buddyColor: AppColors.spacePrimary,
+                      buddyStyle: KidBuddyStyle.hairTuft,
                       visual: const ColorsVisual(),
                       onTap: () {
                         ref.read(colorsNotifierProvider.notifier).playAgain();
@@ -342,6 +364,8 @@ class HomeScreen extends ConsumerWidget {
                       title: l10n.categoryAnimals,
                       backgroundColor: themePalette.cardAnimals,
                       entranceDelayMs: 360,
+                      buddyColor: AppColors.accent,
+                      buddyStyle: KidBuddyStyle.pointyEars,
                       visual: const AnimalsVisual(),
                       onTap: () => Navigator.pushNamed(context, AppRoutes.animalsHub),
                     ),
@@ -349,6 +373,8 @@ class HomeScreen extends ConsumerWidget {
                       title: l10n.categoryPuzzles,
                       backgroundColor: themePalette.cardPuzzles,
                       entranceDelayMs: 450,
+                      buddyColor: AppColors.oceanPrimary,
+                      buddyStyle: KidBuddyStyle.sprout,
                       visual: const PuzzlesVisual(),
                       onTap: () {
                         ref.read(puzzleNotifierProvider.notifier).generateNewSet();

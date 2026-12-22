@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:zuvio_kids/core/theme/app_theme.dart';
 import 'package:zuvio_kids/core/theme/app_theme_mode.dart';
 import 'package:zuvio_kids/core/theme/app_theme_palette.dart';
+import 'package:zuvio_kids/core/utils/kid_sound_service.dart';
 import 'package:zuvio_kids/core/widgets/animated_kid_background.dart';
 import 'package:zuvio_kids/core/widgets/kid_answer_reaction.dart';
 import 'package:zuvio_kids/core/widgets/kid_play_card.dart';
@@ -17,6 +18,8 @@ Widget _app(Widget child, {AppThemeMode mode = AppThemeMode.sunnySky}) {
 }
 
 void main() {
+  setUp(() => KidSoundService.instance.setMuted(true));
+
   for (final mode in AppThemeMode.values) {
     testWidgets('${mode.name} has a palette and paints its scenery',
         (tester) async {

@@ -31,3 +31,7 @@ CC0 sounds are free for commercial use with no credit needed.
 | fish.wav | Bubbles 001.wav (freesound.org sound 539823) | ristooooo1 | CC0 |
 
 panda.wav is still a placeholder: no free real recording was found.
+
+## Button and game effects
+
+`assets/audio/effect_*.wav` were made for ZuvioKids. No credit needed.

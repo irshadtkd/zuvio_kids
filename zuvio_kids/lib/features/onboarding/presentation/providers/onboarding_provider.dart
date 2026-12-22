@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:zuvio_kids/core/constants/common_keys.dart';
 import 'package:zuvio_kids/features/onboarding/data/datasources/onboarding_local_datasource.dart';
 import 'package:zuvio_kids/features/onboarding/data/datasources/onboarding_local_datasource_impl.dart';
 import 'package:zuvio_kids/features/onboarding/data/repositories/onboarding_repository_impl.dart';
@@ -39,3 +40,10 @@ final onboardingNotifierProvider =
     AsyncNotifierProvider<OnboardingNotifier, OnboardingState>(
   OnboardingNotifier.new,
 );
+
+/// The friend the child picked, or the default one before that is known.
+final friendAvatarProvider = Provider<String>((ref) {
+  final friend =
+      ref.watch(onboardingNotifierProvider).valueOrNull?.friendAvatar ?? '';
+  return friend.isNotEmpty ? friend : CommonKeys.defaultFriend;
+});

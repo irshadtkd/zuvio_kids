@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:zuvio_kids/core/constants/app_colors.dart';
 import 'package:zuvio_kids/core/l10n/app_localizations.dart';
 import 'package:zuvio_kids/core/theme/app_text_styles.dart';
+import 'package:zuvio_kids/core/utils/feedback_voice_bank.dart';
 import 'package:zuvio_kids/core/utils/kid_sound_service.dart';
 import 'package:zuvio_kids/features/numbers/data/datasources/number_data.dart';
 
@@ -231,13 +232,15 @@ class NumberTracingCanvasState extends State<NumberTracingCanvas>
         _hasTriggeredCompletion = true;
         _feedbackStatus = NumberTracingFeedbackStatus.success;
       });
-      KidSoundService.instance.speak('Awesome!');
+      KidSoundService.instance.playEffect(KidEffect.correct);
+      KidSoundService.instance.speak(FeedbackVoiceBank.randomCorrect());
       widget.onComplete();
     } else {
       setState(() {
         _feedbackStatus = NumberTracingFeedbackStatus.failure;
       });
-      KidSoundService.instance.speak('Try again!');
+      KidSoundService.instance.playEffect(KidEffect.wrong);
+      KidSoundService.instance.speak(FeedbackVoiceBank.randomEncourage());
 
       _resetTimer?.cancel();
       _resetTimer = Timer(const Duration(milliseconds: 1600), () {

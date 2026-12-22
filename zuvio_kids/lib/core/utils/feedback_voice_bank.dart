@@ -33,6 +33,18 @@ abstract final class FeedbackVoiceBank {
     'Look at you go! You are a real champion!',
   ];
 
+  static const List<String> _cheers = [
+    'Yes!',
+    'Hooray!',
+    'Well done!',
+    'Super!',
+    'Woohoo!',
+    'You did it!',
+  ];
+
+  /// Returns a random short cheer to start a longer sentence with.
+  static String randomCheer() => _cheers[_rng.nextInt(_cheers.length)];
+
   /// Returns a random encouraging correct-answer phrase.
   static String randomCorrect() =>
       _correctPhrases[_rng.nextInt(_correctPhrases.length)];

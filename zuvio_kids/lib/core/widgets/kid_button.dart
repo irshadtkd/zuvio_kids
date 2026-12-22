@@ -4,6 +4,7 @@ import 'package:zuvio_kids/core/constants/app_colors.dart';
 import 'package:zuvio_kids/core/constants/app_sizes.dart';
 import 'package:zuvio_kids/core/theme/app_text_styles.dart';
 import 'package:zuvio_kids/core/theme/app_theme_palette.dart';
+import 'package:zuvio_kids/core/utils/kid_sound_service.dart';
 import 'package:zuvio_kids/core/widgets/kid_idle.dart';
 
 /// Chunky 3D-styled pill action button for kids ("Start ➔", "Next ➔", "Done! ➔").
@@ -64,6 +65,7 @@ class _KidButtonState extends State<KidButton> {
             ? (_) {
                 setState(() => _isPressed = false);
                 HapticFeedback.lightImpact();
+                KidSoundService.instance.playEffect(KidEffect.pop);
                 widget.onPressed?.call();
               }
             : null,

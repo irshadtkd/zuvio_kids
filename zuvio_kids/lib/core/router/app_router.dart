@@ -12,6 +12,8 @@ import 'package:zuvio_kids/features/animals/presentation/screens/animals_quiz_sc
 import 'package:zuvio_kids/features/colors/presentation/screens/colors_congratulations_screen.dart';
 import 'package:zuvio_kids/features/colors/presentation/screens/colors_learning_screen.dart';
 import 'package:zuvio_kids/features/home/presentation/screens/home_screen.dart';
+import 'package:zuvio_kids/features/listening/presentation/screens/listening_game_screen.dart';
+import 'package:zuvio_kids/features/listening/presentation/screens/sticker_album_screen.dart';
 import 'package:zuvio_kids/features/numbers/presentation/screens/numbers_congratulations_screen.dart';
 import 'package:zuvio_kids/features/numbers/presentation/screens/numbers_hub_screen.dart';
 import 'package:zuvio_kids/features/numbers/presentation/screens/numbers_learning_screen.dart';
@@ -140,6 +142,16 @@ abstract final class AppRouter {
           builder: (ctx) => AnimalsQuizScreen(
             onQuizComplete: () => Navigator.pop(ctx),
           ),
+          settings: settings,
+        );
+      case AppRoutes.listening:
+        return MaterialPageRoute(
+          builder: (_) => const ListeningGameScreen(),
+          settings: settings,
+        );
+      case AppRoutes.stickers:
+        return MaterialPageRoute(
+          builder: (_) => const StickerAlbumScreen(),
           settings: settings,
         );
       case AppRoutes.trophyRoom:

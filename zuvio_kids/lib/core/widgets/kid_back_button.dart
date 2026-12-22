@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:zuvio_kids/core/constants/app_colors.dart';
 import 'package:zuvio_kids/core/l10n/app_localizations.dart';
 import 'package:zuvio_kids/core/theme/app_theme_palette.dart';
+import 'package:zuvio_kids/core/utils/kid_sound_service.dart';
 import 'package:zuvio_kids/core/widgets/kid_bounce.dart';
 
 /// Chunky round back button used on every screen.
@@ -13,6 +14,13 @@ class KidBackButton extends StatelessWidget {
 
   final VoidCallback onTap;
 
+  void _goBack() {
+    // Whatever was being said belongs to the screen we are leaving
+    KidSoundService.instance.stop();
+    KidSoundService.instance.playEffect(KidEffect.pop);
+    onTap();
+  }
+
   @override
   Widget build(BuildContext context) {
     final palette = context.themePalette;
@@ -22,7 +30,7 @@ class KidBackButton extends StatelessWidget {
       label: AppLocalizations.of(context)?.btnBack,
       child: KidBounce(
         child: GestureDetector(
-          onTap: onTap,
+          onTap: _goBack,
           child: Container(
             width: _size,
             height: _size,

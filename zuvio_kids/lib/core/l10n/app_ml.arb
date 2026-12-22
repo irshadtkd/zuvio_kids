@@ -1374,5 +1374,45 @@
   "colorsCongratsSubtitleUkg": "നിങ്ങൾ എല്ലാ 13 നിറങ്ങളും പഠിച്ചു!",
   "@colorsCongratsSubtitleUkg": {
     "description": "Subtitle on colors congratulations screen for UKG"
+  },
+  "listenPlayTitle": "കേൾക്കാം കളിക്കാം",
+  "@listenPlayTitle": {
+    "description": "Title of the Listen & Play game"
+  },
+  "listenPlaySubtitle": "കേട്ടു കണ്ടുപിടിക്കാം!",
+  "@listenPlaySubtitle": {
+    "description": "Subtitle on the Listen & Play banner on Home"
+  },
+  "listeningTapHint": "കേട്ട് തൊടൂ!",
+  "@listeningTapHint": {
+    "description": "Hint when the child must tap what they hear"
+  },
+  "listeningCountHint": "എണ്ണി നോക്കൂ!",
+  "@listeningCountHint": {
+    "description": "Hint when the child must count animals"
+  },
+  "listeningSayHint": "ഉറക്കെ പറയൂ!",
+  "@listeningSayHint": {
+    "description": "Hint when the child must repeat a word"
+  },
+  "listeningUnmuteHint": "കളിക്കാൻ ശബ്ദം ഓൺ ചെയ്യൂ!",
+  "@listeningUnmuteHint": {
+    "description": "Hint shown while the sound is off"
+  },
+  "listeningNewSticker": "പുതിയ സ്റ്റിക്കർ!",
+  "@listeningNewSticker": {
+    "description": "Shown when a game wins a new sticker"
+  },
+  "listeningStarsEarned": "+5 നക്ഷത്രങ്ങൾ!",
+  "@listeningStarsEarned": {
+    "description": "Stars given for finishing a Listen & Play game"
+  },
+  "stickersTitle": "എന്റെ സ്റ്റിക്കറുകൾ",
+  "@stickersTitle": {
+    "description": "Title of the sticker album"
+  },
+  "alphabetHubGuide": "ഒരു കാർഡ് തിരഞ്ഞെടുത്ത് അക്ഷരങ്ങൾ പഠിക്കാം!",
+  "@alphabetHubGuide": {
+    "description": "Guide text on the alphabet sessions screen"
   }
 }

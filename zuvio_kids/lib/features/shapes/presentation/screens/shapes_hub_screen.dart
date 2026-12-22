@@ -7,9 +7,12 @@ import 'package:zuvio_kids/core/errors/error_handler.dart';
 import 'package:zuvio_kids/core/extensions/responsive_extension.dart';
 import 'package:zuvio_kids/core/l10n/app_localizations.dart';
 import 'package:zuvio_kids/core/theme/app_text_styles.dart';
+import 'package:zuvio_kids/core/utils/kid_voice_lines.dart';
 import 'package:zuvio_kids/core/widgets/animated_kid_background.dart';
 import 'package:zuvio_kids/core/widgets/kid_back_button.dart';
 import 'package:zuvio_kids/core/widgets/kid_play_card.dart';
+import 'package:zuvio_kids/features/onboarding/presentation/providers/onboarding_provider.dart';
+import 'package:zuvio_kids/features/onboarding/presentation/widgets/kid_guide_banner.dart';
 import 'package:zuvio_kids/features/shapes/presentation/providers/shapes_provider.dart';
 import 'package:zuvio_kids/features/shapes/presentation/widgets/shape_session_card.dart';
 
@@ -74,13 +77,10 @@ class ShapesHubScreen extends ConsumerWidget {
                     horizontal: AppSizes.paddingL,
                     vertical: AppSizes.paddingS,
                   ),
-                  child: Text(
-                    l10n.shapesHubSubtitle,
-                    style: AppTextStyles.base.copyWith(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.navy,
-                    ),
+                  child: KidGuideBanner(
+                    friendAvatar: ref.watch(friendAvatarProvider),
+                    text: l10n.shapesHubSubtitle,
+                    voice: KidVoiceLines.shapesHub,
                   ),
                 ),
 

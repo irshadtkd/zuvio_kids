@@ -3,8 +3,10 @@ import 'package:zuvio_kids/core/constants/app_colors.dart';
 import 'package:zuvio_kids/core/constants/app_routes.dart';
 import 'package:zuvio_kids/core/constants/common_keys.dart';
 import 'package:zuvio_kids/core/l10n/app_localizations.dart';
+import 'package:zuvio_kids/core/utils/kid_voice_lines.dart';
 import 'package:zuvio_kids/core/widgets/animated_kid_background.dart';
-import 'package:zuvio_kids/core/widgets/kid_idle.dart';
+import 'package:zuvio_kids/core/widgets/kid_speak_once.dart';
+import 'package:zuvio_kids/core/widgets/kid_talking.dart';
 //import 'package:zuvio_kids/core/theme/app_text_styles.dart';
 import '../widgets/animal_avatar.dart';
 import '../widgets/kid_button.dart';
@@ -61,7 +63,7 @@ class WelcomeScreen extends StatelessWidget {
               children: [
                 const Spacer(flex: 3),
                 // Panda Mascot
-                const KidIdle(
+                const KidTalking(
                 child: AnimalAvatar(
                     avatarType: CommonKeys.idFriendPanda,
                     size: 210,
@@ -69,9 +71,12 @@ class WelcomeScreen extends StatelessWidget {
               ),
                 const SizedBox(height: 36),
                 // Welcome Speech Bubble
-                KidWelcomeSpeechBubble(
-                  title: l10n.headingWelcomeFriend,
-                  message: l10n.msgWelcomePanda,
+                KidSpeakOnce(
+                  voice: KidVoiceLines.welcome,
+                  child: KidWelcomeSpeechBubble(
+                    title: l10n.headingWelcomeFriend,
+                    message: l10n.msgWelcomePanda,
+                  ),
                 ),
                 const Spacer(flex: 4),
                 // Start Button

@@ -6,7 +6,8 @@ import 'package:zuvio_kids/core/l10n/app_localizations.dart';
 import 'package:zuvio_kids/core/theme/app_text_styles.dart';
 import 'package:zuvio_kids/core/utils/kid_sound_service.dart';
 import 'package:zuvio_kids/core/widgets/kid_button.dart';
-import 'package:zuvio_kids/core/widgets/kid_idle.dart';
+import 'package:zuvio_kids/core/widgets/kid_nudge.dart';
+import 'package:zuvio_kids/core/widgets/kid_talking.dart';
 import 'package:zuvio_kids/core/widgets/kid_tracing_area.dart';
 import 'package:zuvio_kids/core/widgets/reset_button.dart';
 import 'package:zuvio_kids/features/numbers/domain/entities/number_entity.dart';
@@ -80,112 +81,116 @@ class _NumberPracticeStepViewState extends State<NumberPracticeStepView> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: AppSizes.paddingL),
-      child: Column(
-        children: [
-          const SizedBox(height: 12),
+    return KidNudge(
+      onIdle: _speakPrompt,
+      enabled: !widget.isTracingDone,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: AppSizes.paddingL),
+        child: Column(
+          children: [
+            const SizedBox(height: 12),
 
-          // Main White Card with Number Tracing Canvas
-          Expanded(
-            child: Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(AppSizes.paddingM),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(32),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.06),
-                    blurRadius: 16,
-                    offset: const Offset(0, 6),
-                  ),
-                ],
-              ),
-              child: KidTracingArea(
-                        child: NumberTracingCanvas(
-                  key: _canvasKey,
-                  number: widget.number.value,
-                  isCompleted: widget.isTracingDone,
-                  onComplete: widget.onTracingDone,
+            // Main White Card with Number Tracing Canvas
+            Expanded(
+              child: Container(
+                width: double.infinity,
+                padding: const EdgeInsets.all(AppSizes.paddingM),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(32),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.06),
+                      blurRadius: 16,
+                      offset: const Offset(0, 6),
+                    ),
+                  ],
                 ),
-                      ),
+                child: KidTracingArea(
+                          child: NumberTracingCanvas(
+                    key: _canvasKey,
+                    number: widget.number.value,
+                    isCompleted: widget.isTracingDone,
+                    onComplete: widget.onTracingDone,
+                  ),
+                        ),
+              ),
             ),
-          ),
 
-          const SizedBox(height: 16),
+            const SizedBox(height: 16),
 
-          // Helper Row: Avatar + Speech Bubble
-          Row(
-            children: [
-              KidIdle(
-                child: AnimalAvatar(
-                  avatarType: widget.friendAvatar,
-                  size: 54,
+            // Helper Row: Avatar + Speech Bubble
+            Row(
+              children: [
+                KidTalking(
+                  child: AnimalAvatar(
+                    avatarType: widget.friendAvatar,
+                    size: 54,
+                  ),
                 ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 18,
-                    vertical: 14,
-                  ),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(22),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.04),
-                        blurRadius: 8,
-                        offset: const Offset(0, 3),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 18,
+                      vertical: 14,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(22),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: 0.04),
+                          blurRadius: 8,
+                          offset: const Offset(0, 3),
+                        ),
+                      ],
+                    ),
+                    child: Text(
+                      l10n.followDotsWithFinger,
+                      style: AppTextStyles.base.copyWith(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w800,
+                        color: AppColors.navy,
                       ),
-                    ],
-                  ),
-                  child: Text(
-                    l10n.followDotsWithFinger,
-                    style: AppTextStyles.base.copyWith(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.navy,
                     ),
                   ),
                 ),
-              ),
-            ],
-          ),
+              ],
+            ),
 
-          const SizedBox(height: 16),
+            const SizedBox(height: 16),
 
-          // Action Buttons: Reset (bottom-left), "Show me" (yellow), "Next ➔" (green)
-          Row(
-            children: [
-              ResetButton(
-                tooltip: l10n.btnClear,
-                onPressed: _handleReset,
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: KidButton(
-                  label: l10n.btnShowMe,
-                  backgroundColor: AppColors.cardYellow,
-                  showArrow: false,
-                  onPressed: _handleShowMe,
+            // Action Buttons: Reset (bottom-left), "Show me" (yellow), "Next ➔" (green)
+            Row(
+              children: [
+                ResetButton(
+                  tooltip: l10n.btnClear,
+                  onPressed: _handleReset,
                 ),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: KidButton(
-                  label: l10n.btnNext,
-                  enabled: widget.isTracingDone,
-                  onPressed: widget.isTracingDone ? widget.onNext : null,
+                const SizedBox(width: 10),
+                Expanded(
+                  child: KidButton(
+                    label: l10n.btnShowMe,
+                    backgroundColor: AppColors.cardYellow,
+                    showArrow: false,
+                    onPressed: _handleShowMe,
+                  ),
                 ),
-              ),
-            ],
-          ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: KidButton(
+                    label: l10n.btnNext,
+                    enabled: widget.isTracingDone,
+                    onPressed: widget.isTracingDone ? widget.onNext : null,
+                  ),
+                ),
+              ],
+            ),
 
-          const SizedBox(height: 20),
-        ],
+            const SizedBox(height: 20),
+          ],
+        ),
       ),
     );
   }

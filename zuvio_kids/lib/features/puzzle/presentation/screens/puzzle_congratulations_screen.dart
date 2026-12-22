@@ -10,7 +10,7 @@ import 'package:zuvio_kids/core/utils/kid_sound_service.dart';
 import 'package:zuvio_kids/core/widgets/animated_kid_background.dart';
 import 'package:zuvio_kids/core/widgets/kid_button.dart';
 import 'package:zuvio_kids/core/widgets/kid_confetti_overlay.dart';
-import 'package:zuvio_kids/core/widgets/kid_idle.dart';
+import 'package:zuvio_kids/core/widgets/kid_talking.dart';
 import 'package:zuvio_kids/features/achievements/presentation/providers/achievements_provider.dart';
 import 'package:zuvio_kids/features/onboarding/presentation/providers/onboarding_provider.dart';
 import 'package:zuvio_kids/features/onboarding/presentation/widgets/animal_avatar.dart';
@@ -122,7 +122,7 @@ class _PuzzleCongratulationsScreenState
                       ],
                     ),
                     child: Center(
-                      child: KidIdle(
+                      child: KidTalking(
                 child: AnimalAvatar(
                           avatarType: friendAvatar,
                           size: 96,

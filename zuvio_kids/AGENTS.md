@@ -159,7 +159,15 @@ lib/
 - Use the shared motion widgets in `core/widgets/` rather than writing new
   animations: `AnimatedKidBackground` (themed scenery), `KidIdle` (endless bob),
   `KidPopIn` (entrance), `KidBounce` (squish on touch), `KidPlayCard` (session
-  cards), `KidAnswerReaction` (quiz answers), `KidProgressTrail`, `KidBackButton`.
+  cards), `KidAnswerReaction` (quiz answers), `KidProgressTrail`, `KidBackButton`,
+  `KidBuddy` (waving monster), `KidTalking` (friend that moves while the voice
+  speaks).
+- Children here can't read yet. Every new screen must say what to do: use
+  `KidGuideBanner` or `KidSpeakOnce` for instructions and `KidNudge` to repeat
+  them when a child goes quiet. Spoken sentences go in `KidVoiceLines`, in
+  English to match the voice.
+- Short sound effects: `KidSoundService.instance.playEffect(KidEffect.x)`.
+  `KidButton`, `KidBackButton` and `KidAnswerReaction` already play theirs.
 - Tablets and iPads: `KidScreenScaler` enlarges the whole app, so size widgets
   for a phone and use `context.kidLayout(...)` to change column counts. Use
   `KidFitGrid` when every tile should be visible without scrolling.

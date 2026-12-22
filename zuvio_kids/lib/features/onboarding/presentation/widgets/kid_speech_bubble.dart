@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:zuvio_kids/core/constants/app_colors.dart';
 import 'package:zuvio_kids/core/constants/common_keys.dart';
 import 'package:zuvio_kids/core/theme/app_text_styles.dart';
-import 'package:zuvio_kids/core/widgets/kid_idle.dart';
+import 'package:zuvio_kids/core/widgets/kid_talking.dart';
 import 'animal_avatar.dart';
 
 /// Kid-friendly speech bubble with the character avatar.
@@ -20,7 +20,7 @@ class KidSpeechBubble extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        KidIdle(
+        KidTalking(
                 child: AnimalAvatar(
             avatarType: avatar,
             size: 56,

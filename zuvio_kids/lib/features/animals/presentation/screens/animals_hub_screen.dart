@@ -6,11 +6,14 @@ import 'package:zuvio_kids/core/constants/app_sizes.dart';
 import 'package:zuvio_kids/core/errors/error_handler.dart';
 import 'package:zuvio_kids/core/l10n/app_localizations.dart';
 import 'package:zuvio_kids/core/theme/app_text_styles.dart';
+import 'package:zuvio_kids/core/utils/kid_voice_lines.dart';
 import 'package:zuvio_kids/core/widgets/animated_kid_background.dart';
 import 'package:zuvio_kids/core/widgets/kid_back_button.dart';
 import 'package:zuvio_kids/core/widgets/kid_bounce.dart';
 import 'package:zuvio_kids/core/widgets/kid_play_card.dart';
 import 'package:zuvio_kids/features/home/presentation/widgets/star_badge.dart';
+import 'package:zuvio_kids/features/onboarding/presentation/providers/onboarding_provider.dart';
+import 'package:zuvio_kids/features/onboarding/presentation/widgets/kid_guide_banner.dart';
 import '../providers/animals_provider.dart';
 import '../widgets/animal_session_card.dart';
 
@@ -74,13 +77,10 @@ class AnimalsHubScreen extends ConsumerWidget {
                   const SizedBox(height: 20),
 
                   // ── Subtitle ───────────────────────────────────────────────
-                  Text(
-                    l10n.animalsHubSubtitle,
-                    style: AppTextStyles.base.copyWith(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.navy,
-                    ),
+                  KidGuideBanner(
+                    friendAvatar: ref.watch(friendAvatarProvider),
+                    text: l10n.animalsHubSubtitle,
+                    voice: KidVoiceLines.animalsHub,
                   ),
                   const SizedBox(height: 20),
 

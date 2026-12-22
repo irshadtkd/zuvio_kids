@@ -2,14 +2,19 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:zuvio_kids/core/constants/app_colors.dart';
 import 'package:zuvio_kids/core/theme/app_text_styles.dart';
+import 'package:zuvio_kids/core/utils/kid_sound_service.dart';
+import 'package:zuvio_kids/core/widgets/kid_buddy.dart';
 
 /// Kid-friendly interactive category card on the home dashboard.
-/// Features: stagger entrance pop-in, gentle idle float, and tap spring.
+/// Features: a waving monster, stagger entrance pop-in, gentle idle float,
+/// and tap spring.
 class CategoryCard extends StatefulWidget {
   const CategoryCard({
     super.key,
     required this.title,
     required this.backgroundColor,
+    required this.buddyColor,
+    required this.buddyStyle,
     required this.visual,
     this.onTap,
     this.entranceDelayMs = 0,
@@ -17,6 +22,10 @@ class CategoryCard extends StatefulWidget {
 
   final String title;
   final Color backgroundColor;
+
+  /// Looks of the monster that holds [visual].
+  final Color buddyColor;
+  final KidBuddyStyle buddyStyle;
   final Widget visual;
   final VoidCallback? onTap;
   /// Milliseconds delay before the entrance animation starts (stagger effect).
@@ -106,6 +115,7 @@ class _CategoryCardState extends State<CategoryCard>
 
   void _handleTapUp(TapUpDetails _) {
     setState(() => _isPressed = false);
+    KidSoundService.instance.playEffect(KidEffect.pop);
     widget.onTap?.call();
   }
 
@@ -202,39 +212,33 @@ class _CategoryCardState extends State<CategoryCard>
                 ),
                 // Main card content
                 Padding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+                  padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
                   child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      // Circular glossy badge container for the graphic
-                      Container(
-                        width: 72,
-                        height: 72,
-                        decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.92),
-                          shape: BoxShape.circle,
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withValues(alpha: 0.06),
-                              blurRadius: 8,
-                              offset: const Offset(0, 3),
+                      // A friendly monster holding the picture on its tummy
+                      Expanded(
+                        child: LayoutBuilder(
+                          builder: (context, constraints) => Center(
+                            child: KidBuddy(
+                              color: widget.buddyColor,
+                              style: widget.buddyStyle,
+                              size: constraints.biggest.shortestSide,
+                              child: widget.visual,
                             ),
-                          ],
-                        ),
-                        child: Center(
-                          child: Transform.scale(scale: 1.25, child: widget.visual),
+                          ),
                         ),
                       ),
-                      const SizedBox(height: 10),
+                      const SizedBox(height: 4),
                       // Category Title with high contrast
-                      Text(
-                        widget.title,
-                        textAlign: TextAlign.center,
-                        style: AppTextStyles.categoryLabel.copyWith(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w900,
-                          color: AppColors.navy,
+                      FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          widget.title,
+                          style: AppTextStyles.categoryLabel.copyWith(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w900,
+                            color: AppColors.navy,
+                          ),
                         ),
                       ),
                     ],
