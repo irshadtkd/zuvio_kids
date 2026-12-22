@@ -5,6 +5,7 @@ import 'package:zuvio_kids/core/constants/common_keys.dart';
 import 'package:zuvio_kids/core/l10n/app_localizations.dart';
 import 'package:zuvio_kids/core/theme/app_text_styles.dart';
 import 'package:zuvio_kids/core/widgets/kid_button.dart';
+import 'package:zuvio_kids/core/widgets/kid_idle.dart';
 import 'package:zuvio_kids/core/widgets/reset_button.dart';
 import 'package:zuvio_kids/features/colors/domain/entities/color_item_entity.dart';
 import 'package:zuvio_kids/features/onboarding/presentation/widgets/animal_avatar.dart';
@@ -291,10 +292,12 @@ class ColorPaintStepView extends StatelessWidget {
                 Expanded(
                   child: Row(
                     children: [
-                      AnimalAvatar(
-                        avatarType: friendAvatar,
-                        size: 54,
-                      ),
+                      KidIdle(
+                child: AnimalAvatar(
+                          avatarType: friendAvatar,
+                          size: 54,
+                        ),
+              ),
                       const SizedBox(width: 10),
                       Expanded(
                         child: Container(

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:zuvio_kids/core/constants/app_colors.dart';
 import 'package:zuvio_kids/core/l10n/app_localizations.dart';
 import 'package:zuvio_kids/core/theme/app_text_styles.dart';
+import 'package:zuvio_kids/core/widgets/kid_idle.dart';
 import 'package:zuvio_kids/features/achievements/domain/entities/badge_entity.dart';
 
 /// A single achievement badge card for the Trophy Room.
@@ -64,27 +65,37 @@ class BadgeCard extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Stack(
-              alignment: Alignment.center,
-              children: [
-                Text(
-                  badge.emoji,
-                  style: TextStyle(
-                    fontSize: 42,
-                    color: badge.isUnlocked ? null : Colors.grey.shade400,
+            // Takes whatever height the name leaves, so small tiles fit
+            Expanded(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: KidIdle(
+                  enabled: badge.isUnlocked,
+                  turn: 0.1,
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      Text(
+                        badge.emoji,
+                        style: TextStyle(
+                          fontSize: 42,
+                          color: badge.isUnlocked ? null : Colors.grey.shade400,
+                        ),
+                      ),
+                      if (!badge.isUnlocked)
+                        const Positioned(
+                          right: 0,
+                          bottom: 0,
+                          child: Icon(
+                            Icons.lock_rounded,
+                            size: 18,
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
+                    ],
                   ),
                 ),
-                if (!badge.isUnlocked)
-                  const Positioned(
-                    right: 0,
-                    bottom: 0,
-                    child: Icon(
-                      Icons.lock_rounded,
-                      size: 18,
-                      color: AppColors.textSecondary,
-                    ),
-                  ),
-              ],
+              ),
             ),
             const SizedBox(height: 8),
             Text(

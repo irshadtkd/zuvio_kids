@@ -118,6 +118,56 @@ class AppThemePalette extends ThemeExtension<AppThemePalette> {
     ],
   );
 
+  /// Underwater Ocean Splash Theme.
+  static const AppThemePalette oceanSplash = AppThemePalette(
+    mode: AppThemeMode.oceanSplash,
+    scaffoldBackground: AppColors.oceanBg,
+    primary: AppColors.oceanPrimary,
+    primaryDark: AppColors.oceanPrimaryDark,
+    actionButton: AppColors.oceanButton,
+    actionButtonShadow: AppColors.oceanButtonShadow,
+    darkText: AppColors.oceanDark,
+    highlight: AppColors.cardYellow,
+    highlightShadow: Color(0xFFD69E1F),
+    cardAlphabet: AppColors.cardYellow,
+    cardNumbers: AppColors.cardPink,
+    cardShapes: AppColors.oceanCardTeal,
+    cardColors: AppColors.cardLavender,
+    cardAnimals: AppColors.cardPeach,
+    cardPuzzles: AppColors.oceanCardBlue,
+    sessionColors: [
+      AppColors.cardYellow,
+      AppColors.oceanCardTeal,
+      AppColors.cardPink,
+      AppColors.oceanCardBlue,
+    ],
+  );
+
+  /// Outer space Starry Space Theme.
+  static const AppThemePalette starrySpace = AppThemePalette(
+    mode: AppThemeMode.starrySpace,
+    scaffoldBackground: AppColors.spaceBg,
+    primary: AppColors.spacePrimary,
+    primaryDark: AppColors.spacePrimaryDark,
+    actionButton: AppColors.spaceButton,
+    actionButtonShadow: AppColors.spaceButtonShadow,
+    darkText: AppColors.spaceDark,
+    highlight: AppColors.candyYellow,
+    highlightShadow: Color(0xFFD69E1F),
+    cardAlphabet: AppColors.candyYellow,
+    cardNumbers: AppColors.candyCardPink,
+    cardShapes: AppColors.spaceCardMint,
+    cardColors: AppColors.candyCardPurple,
+    cardAnimals: AppColors.candyCardPeach,
+    cardPuzzles: AppColors.candyCardBlue,
+    sessionColors: [
+      AppColors.candyYellow,
+      AppColors.candyCardPink,
+      AppColors.spaceCardMint,
+      AppColors.candyCardPurple,
+    ],
+  );
+
   /// Returns the configured palette for a given [AppThemeMode].
   static AppThemePalette fromMode(AppThemeMode mode) {
     switch (mode) {
@@ -127,6 +177,10 @@ class AppThemePalette extends ThemeExtension<AppThemePalette> {
         return candyCarnival;
       case AppThemeMode.magicMeadow:
         return magicMeadow;
+      case AppThemeMode.oceanSplash:
+        return oceanSplash;
+      case AppThemeMode.starrySpace:
+        return starrySpace;
     }
   }
 

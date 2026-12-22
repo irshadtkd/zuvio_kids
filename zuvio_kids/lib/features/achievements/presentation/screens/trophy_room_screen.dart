@@ -5,6 +5,8 @@ import 'package:zuvio_kids/core/constants/app_sizes.dart';
 import 'package:zuvio_kids/core/l10n/app_localizations.dart';
 import 'package:zuvio_kids/core/theme/app_text_styles.dart';
 import 'package:zuvio_kids/core/theme/app_theme_palette.dart';
+import 'package:zuvio_kids/core/widgets/animated_kid_background.dart';
+import 'package:zuvio_kids/core/widgets/kid_back_button.dart';
 import 'package:zuvio_kids/core/widgets/kid_confetti_overlay.dart';
 import 'package:zuvio_kids/features/achievements/presentation/providers/achievements_provider.dart';
 import 'package:zuvio_kids/features/achievements/presentation/widgets/badge_card.dart';
@@ -57,157 +59,140 @@ class _TrophyRoomScreenState extends ConsumerState<TrophyRoomScreen>
 
     return Scaffold(
       backgroundColor: palette.scaffoldBackground,
-      body: Stack(
-        children: [
-          SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSizes.paddingL,
-                vertical: AppSizes.paddingM,
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Top bar
-                  Row(
-                    children: [
-                      GestureDetector(
-                        onTap: () => Navigator.pop(context),
-                        child: Container(
-                          width: 50,
-                          height: 50,
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            shape: BoxShape.circle,
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black.withValues(alpha: 0.08),
-                                blurRadius: 10,
-                                offset: const Offset(0, 3),
+      body: AnimatedKidBackground(
+        child: Stack(
+          children: [
+            SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSizes.paddingL,
+                  vertical: AppSizes.paddingM,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Top bar
+                    Row(
+                      children: [
+                        KidBackButton(onTap: () => Navigator.pop(context)),
+                        const SizedBox(width: 16),
+                        Expanded(
+                        child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                l10n.trophyRoomTitle,
+                                style: AppTextStyles.headerTitle.copyWith(
+                                  fontSize: 26,
+                                  fontWeight: FontWeight.w900,
+                                  color: AppColors.navy,
+                                ),
+                              ),
+                              Text(
+                                l10n.trophyRoomSubtitle,
+                                style: AppTextStyles.base.copyWith(
+                                  fontSize: 13,
+                                  color: AppColors.textSecondary,
+                                ),
                               ),
                             ],
                           ),
-                          child: const Icon(
-                            Icons.arrow_back_rounded,
-                            color: AppColors.navy,
-                          ),
-                        ),
                       ),
-                      const SizedBox(width: 16),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            l10n.trophyRoomTitle,
-                            style: AppTextStyles.headerTitle.copyWith(
-                              fontSize: 26,
-                              fontWeight: FontWeight.w900,
-                              color: AppColors.navy,
-                            ),
-                          ),
-                          Text(
-                            l10n.trophyRoomSubtitle,
-                            style: AppTextStyles.base.copyWith(
-                              fontSize: 13,
-                              color: AppColors.textSecondary,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 24),
-
-                  // Badge grid
-                  Expanded(
-                    child: asyncBadges.when(
-                      loading: () => const Center(
-                        child: CircularProgressIndicator(color: AppColors.navy),
-                      ),
-                      error: (err, stack) => const SizedBox.shrink(),
-                      data: (badges) {
-                        final unlocked = badges.where((b) => b.isUnlocked).length;
-                        return Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            // Progress count
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 16,
-                                vertical: 8,
-                              ),
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(20),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: Colors.black.withValues(alpha: 0.05),
-                                    blurRadius: 8,
-                                    offset: const Offset(0, 2),
-                                  ),
-                                ],
-                              ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  const Text('🏆', style: TextStyle(fontSize: 18)),
-                                  const SizedBox(width: 8),
-                                  Text(
-                                    '$unlocked / ${badges.length}',
-                                    style: AppTextStyles.base.copyWith(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w900,
-                                      color: AppColors.navy,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(height: 16),
-                            Expanded(
-                              child: GridView.builder(
-                                physics: const BouncingScrollPhysics(),
-                                gridDelegate:
-                                    const SliverGridDelegateWithFixedCrossAxisCount(
-                                  crossAxisCount: 3,
-                                  mainAxisSpacing: 12,
-                                  crossAxisSpacing: 12,
-                                  childAspectRatio: 0.9,
-                                ),
-                                itemCount: badges.length,
-                                itemBuilder: (context, index) {
-                                  return AnimatedBuilder(
-                                    animation: _entranceController,
-                                    builder: (context, child) {
-                                      final delay = (index * 0.08).clamp(0.0, 0.8);
-                                      final t = ((_entranceController.value - delay) /
-                                              (1.0 - delay))
-                                          .clamp(0.0, 1.0);
-                                      return Opacity(
-                                        opacity: t,
-                                        child: Transform.translate(
-                                          offset: Offset(0, 20 * (1.0 - t)),
-                                          child: child,
-                                        ),
-                                      );
-                                    },
-                                    child: BadgeCard(badge: badges[index]),
-                                  );
-                                },
-                              ),
-                            ),
-                          ],
-                        );
-                      },
+                      ],
                     ),
-                  ),
-                ],
+                    const SizedBox(height: 24),
+  
+                    // Badge grid
+                    Expanded(
+                      child: asyncBadges.when(
+                        loading: () => const Center(
+                          child: CircularProgressIndicator(color: AppColors.navy),
+                        ),
+                        error: (err, stack) => const SizedBox.shrink(),
+                        data: (badges) {
+                          final unlocked = badges.where((b) => b.isUnlocked).length;
+                          return Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              // Progress count
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 16,
+                                  vertical: 8,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(20),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.black.withValues(alpha: 0.05),
+                                      blurRadius: 8,
+                                      offset: const Offset(0, 2),
+                                    ),
+                                  ],
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    const Text('🏆', style: TextStyle(fontSize: 18)),
+                                    const SizedBox(width: 8),
+                                    Text(
+                                      '$unlocked / ${badges.length}',
+                                      style: AppTextStyles.base.copyWith(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w900,
+                                        color: AppColors.navy,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(height: 16),
+                              Expanded(
+                                child: GridView.builder(
+                                  physics: const BouncingScrollPhysics(),
+                                  gridDelegate:
+                                      const SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: 3,
+                                    mainAxisSpacing: 12,
+                                    crossAxisSpacing: 12,
+                                    childAspectRatio: 0.9,
+                                  ),
+                                  itemCount: badges.length,
+                                  itemBuilder: (context, index) {
+                                    return AnimatedBuilder(
+                                      animation: _entranceController,
+                                      builder: (context, child) {
+                                        final delay = (index * 0.08).clamp(0.0, 0.8);
+                                        final t = ((_entranceController.value - delay) /
+                                                (1.0 - delay))
+                                            .clamp(0.0, 1.0);
+                                        return Opacity(
+                                          opacity: t,
+                                          child: Transform.translate(
+                                            offset: Offset(0, 20 * (1.0 - t)),
+                                            child: child,
+                                          ),
+                                        );
+                                      },
+                                      child: BadgeCard(badge: badges[index]),
+                                    );
+                                  },
+                                ),
+                              ),
+                            ],
+                          );
+                        },
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
-          // Confetti
-          KidConfettiOverlay(key: _confettiKey),
-        ],
+            // Confetti
+            KidConfettiOverlay(key: _confettiKey),
+          ],
+        ),
       ),
     );
   }

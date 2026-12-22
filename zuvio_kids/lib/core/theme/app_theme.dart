@@ -3,6 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../constants/app_colors.dart';
 import 'app_theme_mode.dart';
 import 'app_theme_palette.dart';
+import 'kid_page_transitions.dart';
 
 /// Centralised theme factory for ZuvioKids.
 /// All theme customisations must go through this class.
@@ -59,6 +60,14 @@ abstract final class AppTheme {
         color: AppColors.divider,
         thickness: 1,
         space: 0,
+      ),
+      // Android gets the playful pop; other platforms keep their own
+      // transition, including the iOS swipe back.
+      pageTransitionsTheme: PageTransitionsTheme(
+        builders: {
+          ...const PageTransitionsTheme().builders,
+          TargetPlatform.android: const KidPageTransitionsBuilder(),
+        },
       ),
       extensions: [palette],
     );

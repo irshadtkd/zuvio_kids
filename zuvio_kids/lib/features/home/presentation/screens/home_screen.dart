@@ -14,6 +14,8 @@ import 'package:zuvio_kids/core/theme/app_theme_mode.dart';
 import 'package:zuvio_kids/core/theme/app_theme_palette.dart';
 import 'package:zuvio_kids/core/utils/kid_sound_service.dart';
 import 'package:zuvio_kids/core/widgets/floating_mascot.dart';
+import 'package:zuvio_kids/core/widgets/kid_bounce.dart';
+import 'package:zuvio_kids/core/widgets/kid_idle.dart';
 import 'package:zuvio_kids/core/widgets/level_badge.dart';
 import 'package:zuvio_kids/core/widgets/streak_badge.dart';
 import 'package:zuvio_kids/features/alphabet/presentation/providers/alphabet_provider.dart';
@@ -191,8 +193,6 @@ class HomeScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: themePalette.scaffoldBackground,
       body: AnimatedKidBackground(
-        primaryColor: themePalette.scaffoldBackground,
-        secondaryColor: Colors.white,
         child: SafeArea(
           child: Stack(
             children: [
@@ -250,24 +250,29 @@ class HomeScreen extends ConsumerWidget {
                   ),
                   const SizedBox(width: 8),
                   // Trophy room access
-                  GestureDetector(
-                    onTap: () => _openTrophyRoom(context),
-                    child: Container(
-                      width: 40,
-                      height: 40,
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        shape: BoxShape.circle,
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.08),
-                            blurRadius: 6,
-                            offset: const Offset(0, 2),
-                          ),
-                        ],
-                      ),
-                      child: const Center(
-                        child: Text('🏆', style: TextStyle(fontSize: 18)),
+                  KidBounce(
+                    child: GestureDetector(
+                      onTap: () => _openTrophyRoom(context),
+                      child: Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          shape: BoxShape.circle,
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withValues(alpha: 0.08),
+                              blurRadius: 6,
+                              offset: const Offset(0, 2),
+                            ),
+                          ],
+                        ),
+                        child: const Center(
+                          child: KidIdle(
+                          turn: 0.15,
+                          child: Text('🏆', style: TextStyle(fontSize: 20)),
+                        ),
+                        ),
                       ),
                     ),
                   ),
@@ -306,18 +311,21 @@ class HomeScreen extends ConsumerWidget {
                     CategoryCard(
                       title: l10n.categoryNumbers,
                       backgroundColor: themePalette.cardNumbers,
+                      entranceDelayMs: 90,
                       visual: const NumbersVisual(),
                       onTap: () => Navigator.pushNamed(context, AppRoutes.numbersHub),
                     ),
                     CategoryCard(
                       title: l10n.categoryShapes,
                       backgroundColor: themePalette.cardShapes,
+                      entranceDelayMs: 180,
                       visual: const ShapesVisual(),
                       onTap: () => Navigator.pushNamed(context, AppRoutes.shapesHub),
                     ),
                     CategoryCard(
                       title: l10n.categoryColors,
                       backgroundColor: themePalette.cardColors,
+                      entranceDelayMs: 270,
                       visual: const ColorsVisual(),
                       onTap: () {
                         ref.read(colorsNotifierProvider.notifier).playAgain();
@@ -327,12 +335,14 @@ class HomeScreen extends ConsumerWidget {
                     CategoryCard(
                       title: l10n.categoryAnimals,
                       backgroundColor: themePalette.cardAnimals,
+                      entranceDelayMs: 360,
                       visual: const AnimalsVisual(),
                       onTap: () => Navigator.pushNamed(context, AppRoutes.animalsHub),
                     ),
                     CategoryCard(
                       title: l10n.categoryPuzzles,
                       backgroundColor: themePalette.cardPuzzles,
+                      entranceDelayMs: 450,
                       visual: const PuzzlesVisual(),
                       onTap: () {
                         ref.read(puzzleNotifierProvider.notifier).generateNewSet();

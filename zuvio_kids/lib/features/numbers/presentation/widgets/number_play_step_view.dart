@@ -6,7 +6,10 @@ import 'package:zuvio_kids/core/constants/common_keys.dart';
 import 'package:zuvio_kids/core/l10n/app_localizations.dart';
 import 'package:zuvio_kids/core/theme/app_text_styles.dart';
 import 'package:zuvio_kids/core/utils/kid_sound_service.dart';
+import 'package:zuvio_kids/core/widgets/kid_answer_reaction.dart';
+import 'package:zuvio_kids/core/widgets/kid_bounce.dart';
 import 'package:zuvio_kids/core/widgets/kid_button.dart';
+import 'package:zuvio_kids/core/widgets/kid_idle.dart';
 import 'package:zuvio_kids/features/numbers/domain/entities/number_entity.dart';
 import 'package:zuvio_kids/features/onboarding/presentation/widgets/animal_avatar.dart';
 
@@ -161,35 +164,40 @@ class _NumberPlayStepViewState extends State<NumberPlayStepView> {
                     left: index == 0 ? 0 : 6,
                     right: index == _shuffledOptions.length - 1 ? 0 : 6,
                   ),
-                  child: GestureDetector(
-                    onTap: () => _handleOptionTap(optionValue),
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 200),
-                      height: 110,
-                      decoration: BoxDecoration(
-                        color: bgColor,
-                        borderRadius: BorderRadius.circular(24),
-                        border: Border.all(
-                          color: borderColor,
-                          width: isSelected ? 4.0 : 0.0,
-                        ),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.06),
-                            blurRadius: 8,
-                            offset: const Offset(0, 4),
+                  child: KidBounce(
+                    child: KidAnswerReaction(
+                      result: isSelected ? isThisOptionCorrect : null,
+                      child: GestureDetector(
+                      onTap: () => _handleOptionTap(optionValue),
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 200),
+                        height: 110,
+                        decoration: BoxDecoration(
+                          color: bgColor,
+                          borderRadius: BorderRadius.circular(24),
+                          border: Border.all(
+                            color: borderColor,
+                            width: isSelected ? 4.0 : 0.0,
                           ),
-                        ],
-                      ),
-                      alignment: Alignment.center,
-                      child: Text(
-                        '$optionValue',
-                        style: AppTextStyles.cardTitle.copyWith(
-                          fontSize: 48,
-                          fontWeight: FontWeight.w900,
-                          color: AppColors.navy,
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withValues(alpha: 0.06),
+                              blurRadius: 8,
+                              offset: const Offset(0, 4),
+                            ),
+                          ],
+                        ),
+                        alignment: Alignment.center,
+                        child: Text(
+                          '$optionValue',
+                          style: AppTextStyles.cardTitle.copyWith(
+                            fontSize: 48,
+                            fontWeight: FontWeight.w900,
+                            color: AppColors.navy,
+                          ),
                         ),
                       ),
+                    ),
                     ),
                   ),
                 ),
@@ -208,10 +216,12 @@ class _NumberPlayStepViewState extends State<NumberPlayStepView> {
           else
             Row(
               children: [
-                AnimalAvatar(
-                  avatarType: widget.friendAvatar,
-                  size: 54,
-                ),
+                KidIdle(
+                child: AnimalAvatar(
+                    avatarType: widget.friendAvatar,
+                    size: 54,
+                  ),
+              ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Container(

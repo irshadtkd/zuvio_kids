@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:zuvio_kids/core/constants/app_colors.dart';
 import 'package:zuvio_kids/core/theme/app_text_styles.dart';
 import 'package:zuvio_kids/core/theme/app_theme_palette.dart';
+import 'package:zuvio_kids/core/widgets/kid_idle.dart';
 
 /// Chunky 3D-styled pill action button for kids ("Start ➔", "Next ➔", "Done! ➔").
 /// Layer: Core Widgets
@@ -56,12 +58,14 @@ class _KidButtonState extends State<KidButton> {
       onTapUp: effectiveEnabled
           ? (_) {
               setState(() => _isPressed = false);
+              HapticFeedback.lightImpact();
               widget.onPressed?.call();
             }
           : null,
       onTapCancel: effectiveEnabled ? () => setState(() => _isPressed = false) : null,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 100),
+        transform: Matrix4.translationValues(0, _isPressed ? 4 : 0, 0),
         height: widget.height,
         width: double.infinity,
         decoration: BoxDecoration(
@@ -76,27 +80,49 @@ class _KidButtonState extends State<KidButton> {
         ),
         child: Container(
           decoration: BoxDecoration(
-            color: effectiveEnabled
-                ? effectiveBg
-                : effectiveBg.withValues(alpha: 0.5),
+            // Lighter at the top, like a shiny sweet
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Color.lerp(effectiveBg, Colors.white, 0.3)!
+                    .withValues(alpha: effectiveEnabled ? 1 : 0.5),
+                effectiveBg.withValues(alpha: effectiveEnabled ? 1 : 0.5),
+              ],
+            ),
+            border: Border.all(
+              color: Colors.white.withValues(alpha: 0.6),
+              width: 2.5,
+            ),
             borderRadius: BorderRadius.circular(widget.height / 2),
           ),
           alignment: Alignment.center,
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text(
-                widget.label,
-                style: AppTextStyles.buttonLabel.copyWith(
-                  color: effectiveTextColor,
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    widget.label,
+                    style: AppTextStyles.buttonLabel.copyWith(
+                      color: effectiveTextColor,
+                    ),
+                  ),
                 ),
               ),
               if (widget.showArrow) ...[
                 const SizedBox(width: 10),
-                Icon(
-                  Icons.arrow_forward_rounded,
-                  color: effectiveTextColor,
-                  size: 28,
+                KidIdle(
+                  enabled: effectiveEnabled,
+                  lift: 0,
+                  turn: 0.12,
+                  grow: 0.25,
+                  child: Icon(
+                    Icons.arrow_forward_rounded,
+                    color: effectiveTextColor,
+                    size: 28,
+                  ),
                 ),
               ],
             ],

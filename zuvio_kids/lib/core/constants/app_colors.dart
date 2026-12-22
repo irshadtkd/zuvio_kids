@@ -83,5 +83,38 @@ abstract final class AppColors {
   static const Color meadowCardViolet = Color(0xFFCCB0FF);
   static const Color meadowCardOrange = Color(0xFFFFAA47);
   static const Color meadowCardSky = Color(0xFF7CD7F7);
-}
 
+  // ── Ocean Splash Theme ────────────────────────────────────────────────────
+  static const Color oceanBg = Color(0xFFA8E6F2);
+  static const Color oceanPrimary = Color(0xFF0E94B8);
+  static const Color oceanPrimaryDark = Color(0xFF0A6E8A);
+  static const Color oceanButton = Color(0xFFFF8A5C);
+  static const Color oceanButtonShadow = Color(0xFFD9653A);
+  static const Color oceanDark = Color(0xFF0D2F3D);
+  static const Color oceanCardTeal = Color(0xFF7FE0D0);
+  static const Color oceanCardBlue = Color(0xFF8CCBFF);
+
+  // ── Starry Space Theme ────────────────────────────────────────────────────
+  static const Color spaceBg = Color(0xFFC9BEFF);
+  static const Color spacePrimary = Color(0xFF6C4CE0);
+  static const Color spacePrimaryDark = Color(0xFF4E33B5);
+  static const Color spaceButton = Color(0xFFFF7EB6);
+  static const Color spaceButtonShadow = Color(0xFFD6558F);
+  static const Color spaceDark = Color(0xFF221A45);
+  static const Color spaceCardMint = Color(0xFF9BF0D8);
+
+  // ── Background Scenery ────────────────────────────────────────────────────
+  static const Color sceneSun = Color(0xFFFFD54F);
+  static const Color sceneSunLight = Color(0xFFFFE68A);
+  static const Color sceneGrass = Color(0xFF86D67F);
+  static const Color sceneGrassLight = Color(0xFFB0E8A0);
+  static const Color sceneStem = Color(0xFF4FAE5A);
+  static const Color sceneWood = Color(0xFFB07A4A);
+  static const Color sceneIcing = Color(0xFFFFA9CB);
+  static const Color sceneIcingLight = Color(0xFFFFC7DD);
+  static const Color sceneSand = Color(0xFFFFE3A6);
+  static const Color sceneSeaweed = Color(0xFF3DBB8F);
+  static const Color sceneSeaweedLight = Color(0xFF79D9A8);
+  static const Color sceneMoon = Color(0xFFE9E4FF);
+  static const Color sceneCrater = Color(0xFFCFC5F5);
+}

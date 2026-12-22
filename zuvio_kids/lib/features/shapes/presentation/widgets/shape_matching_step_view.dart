@@ -5,7 +5,10 @@ import 'package:zuvio_kids/core/constants/common_keys.dart';
 import 'package:zuvio_kids/core/l10n/app_localizations.dart';
 import 'package:zuvio_kids/core/theme/app_text_styles.dart';
 import 'package:zuvio_kids/core/utils/kid_sound_service.dart';
+import 'package:zuvio_kids/core/widgets/kid_answer_reaction.dart';
+import 'package:zuvio_kids/core/widgets/kid_bounce.dart';
 import 'package:zuvio_kids/core/widgets/kid_button.dart';
+import 'package:zuvio_kids/core/widgets/kid_idle.dart';
 import 'package:zuvio_kids/features/onboarding/presentation/widgets/animal_avatar.dart';
 import 'package:zuvio_kids/features/shapes/data/datasources/shape_data.dart';
 import 'package:zuvio_kids/features/shapes/domain/entities/shape_entity.dart';
@@ -226,74 +229,79 @@ class ShapeMatchingStepViewState extends State<ShapeMatchingStepView> {
                 return Expanded(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 5),
-                    child: GestureDetector(
-                      onTap: () => _handleOptionTap(optId),
-                      child: AnimatedContainer(
-                        duration: const Duration(milliseconds: 200),
-                        decoration: BoxDecoration(
-                          color: cardBg,
-                          borderRadius: BorderRadius.circular(24),
-                          border: border,
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withValues(alpha: 0.06),
-                              blurRadius: 10,
-                              offset: const Offset(0, 4),
-                            ),
-                          ],
-                        ),
-                        child: Stack(
-                          alignment: Alignment.center,
-                          children: [
-                            Center(
-                              child: ShapeVisualWidget(
-                                shapeId: optId,
-                                size: 76,
-                                color: Color(optionShape.colorValue),
+                    child: KidBounce(
+                    child: KidAnswerReaction(
+                      result: isSelected ? widget.isCorrect : null,
+                      child: GestureDetector(
+                        onTap: () => _handleOptionTap(optId),
+                        child: AnimatedContainer(
+                          duration: const Duration(milliseconds: 200),
+                          decoration: BoxDecoration(
+                            color: cardBg,
+                            borderRadius: BorderRadius.circular(24),
+                            border: border,
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withValues(alpha: 0.06),
+                                blurRadius: 10,
+                                offset: const Offset(0, 4),
                               ),
-                            ),
-
-                            // Mini Status Indicator Badge
-                            if (isSelected && widget.isCorrect == true && isRight)
-                              Positioned(
-                                top: 8,
-                                right: 8,
-                                child: Container(
-                                  width: 24,
-                                  height: 24,
-                                  decoration: const BoxDecoration(
-                                    color: AppColors.kidGreen,
-                                    shape: BoxShape.circle,
-                                  ),
-                                  child: const Icon(
-                                    Icons.check_rounded,
-                                    color: Colors.white,
-                                    size: 16,
-                                  ),
-                                ),
-                              )
-                            else if (isSelected && widget.isCorrect == false)
-                              Positioned(
-                                top: 8,
-                                right: 8,
-                                child: Container(
-                                  width: 24,
-                                  height: 24,
-                                  decoration: const BoxDecoration(
-                                    color: Color(0xFFFF4B4B),
-                                    shape: BoxShape.circle,
-                                  ),
-                                  child: const Icon(
-                                    Icons.close_rounded,
-                                    color: Colors.white,
-                                    size: 16,
-                                  ),
+                            ],
+                          ),
+                          child: Stack(
+                            alignment: Alignment.center,
+                            children: [
+                              Center(
+                                child: ShapeVisualWidget(
+                                  shapeId: optId,
+                                  size: 76,
+                                  color: Color(optionShape.colorValue),
                                 ),
                               ),
-                          ],
+  
+                              // Mini Status Indicator Badge
+                              if (isSelected && widget.isCorrect == true && isRight)
+                                Positioned(
+                                  top: 8,
+                                  right: 8,
+                                  child: Container(
+                                    width: 24,
+                                    height: 24,
+                                    decoration: const BoxDecoration(
+                                      color: AppColors.kidGreen,
+                                      shape: BoxShape.circle,
+                                    ),
+                                    child: const Icon(
+                                      Icons.check_rounded,
+                                      color: Colors.white,
+                                      size: 16,
+                                    ),
+                                  ),
+                                )
+                              else if (isSelected && widget.isCorrect == false)
+                                Positioned(
+                                  top: 8,
+                                  right: 8,
+                                  child: Container(
+                                    width: 24,
+                                    height: 24,
+                                    decoration: const BoxDecoration(
+                                      color: Color(0xFFFF4B4B),
+                                      shape: BoxShape.circle,
+                                    ),
+                                    child: const Icon(
+                                      Icons.close_rounded,
+                                      color: Colors.white,
+                                      size: 16,
+                                    ),
+                                  ),
+                                ),
+                            ],
+                          ),
                         ),
                       ),
                     ),
+                  ),
                   ),
                 );
               }).toList(),
@@ -311,10 +319,12 @@ class ShapeMatchingStepViewState extends State<ShapeMatchingStepView> {
           else
             Row(
               children: [
-                AnimalAvatar(
-                  avatarType: widget.friendAvatar,
-                  size: 54,
-                ),
+                KidIdle(
+                child: AnimalAvatar(
+                    avatarType: widget.friendAvatar,
+                    size: 54,
+                  ),
+              ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Container(

@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:zuvio_kids/core/theme/app_theme_palette.dart';
+import 'package:zuvio_kids/core/widgets/kid_progress_trail.dart';
 
-/// Progress pill capsules row showing progress across the numbers in the active session.
-/// Matches Screenshots 2, 3, and 4.
+/// Trail of stars showing progress across the numbers in the active session.
 /// Layer: Presentation Widget
 class NumbersStepPills extends StatelessWidget {
   const NumbersStepPills({
@@ -16,33 +15,9 @@ class NumbersStepPills extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final palette = context.themePalette;
-
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: List.generate(totalItems, (index) {
-          final isCompletedOrCurrent = index <= currentIndex;
-
-          return Container(
-            width: 28,
-            height: 10,
-            margin: const EdgeInsets.symmetric(horizontal: 3),
-            decoration: BoxDecoration(
-              color: isCompletedOrCurrent ? palette.actionButton : Colors.white,
-              borderRadius: BorderRadius.circular(6),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.05),
-                  blurRadius: 2,
-                  offset: const Offset(0, 1),
-                ),
-              ],
-            ),
-          );
-        }),
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 4),
+      child: KidProgressTrail(total: totalItems, currentIndex: currentIndex),
     );
   }
 }

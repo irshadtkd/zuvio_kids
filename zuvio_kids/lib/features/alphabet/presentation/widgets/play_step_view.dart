@@ -4,6 +4,8 @@ import 'package:zuvio_kids/core/constants/app_colors.dart';
 import 'package:zuvio_kids/core/l10n/app_localizations.dart';
 import 'package:zuvio_kids/core/theme/app_text_styles.dart';
 import 'package:zuvio_kids/core/utils/kid_sound_service.dart';
+import 'package:zuvio_kids/core/widgets/kid_answer_reaction.dart';
+import 'package:zuvio_kids/core/widgets/kid_bounce.dart';
 import 'package:zuvio_kids/core/widgets/kid_button.dart';
 import 'package:zuvio_kids/features/alphabet/domain/entities/alphabet_letter_entity.dart';
 import 'alphabet_illustration.dart';
@@ -155,52 +157,57 @@ class PlayStepViewState extends State<PlayStepView> {
                     left: index == 0 ? 0 : 6,
                     right: index == options.length - 1 ? 0 : 6,
                   ),
-                  child: GestureDetector(
-                    onTap: () => _handleWordTap(word),
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 200),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 8,
-                        vertical: 14,
-                      ),
-                      decoration: BoxDecoration(
-                        color: bgColor,
-                        borderRadius: BorderRadius.circular(24),
-                        border: isChosen
-                            ? Border.all(
-                                color: isTargetLetterWord
-                                    ? AppColors.kidGreen
-                                    : Colors.red,
-                                width: 3.5,
-                              )
-                            : null,
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.06),
-                            blurRadius: 8,
-                            offset: const Offset(0, 4),
-                          ),
-                        ],
-                      ),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          // Vector Graphic / Illustration
-                          AlphabetIllustration(word: word, size: 56),
-                          const SizedBox(height: 8),
-
-                          // Word Label (e.g. "Cat" for capitals, "cat" for small letters)
-                          Text(
-                            displayWord,
-                            textAlign: TextAlign.center,
-                            style: AppTextStyles.base.copyWith(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w900,
-                              color: AppColors.navy,
+                  child: KidBounce(
+                    child: KidAnswerReaction(
+                      result: isChosen ? isTargetLetterWord : null,
+                      child: GestureDetector(
+                      onTap: () => _handleWordTap(word),
+                      child: AnimatedContainer(
+                        duration: const Duration(milliseconds: 200),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 14,
+                        ),
+                        decoration: BoxDecoration(
+                          color: bgColor,
+                          borderRadius: BorderRadius.circular(24),
+                          border: isChosen
+                              ? Border.all(
+                                  color: isTargetLetterWord
+                                      ? AppColors.kidGreen
+                                      : Colors.red,
+                                  width: 3.5,
+                                )
+                              : null,
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withValues(alpha: 0.06),
+                              blurRadius: 8,
+                              offset: const Offset(0, 4),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            // Vector Graphic / Illustration
+                            AlphabetIllustration(word: word, size: 56),
+                            const SizedBox(height: 8),
+  
+                            // Word Label (e.g. "Cat" for capitals, "cat" for small letters)
+                            Text(
+                              displayWord,
+                              textAlign: TextAlign.center,
+                              style: AppTextStyles.base.copyWith(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w900,
+                                color: AppColors.navy,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
+                    ),
                     ),
                   ),
                 ),

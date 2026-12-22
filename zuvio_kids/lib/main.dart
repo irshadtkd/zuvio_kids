@@ -8,6 +8,7 @@ import 'core/providers/app_theme_provider.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/app_theme_mode.dart';
+import 'core/widgets/kid_touch_sparkles.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -45,6 +46,10 @@ class ZuvioKidsApp extends ConsumerWidget {
       // ── Navigation ──────────────────────────────────────────────────
       initialRoute: '/',
       onGenerateRoute: AppRouter.onGenerateRoute,
+
+      // ── Stars wherever the child touches ───────────────────────────
+      builder: (context, child) =>
+          KidTouchSparkles(child: child ?? const SizedBox.shrink()),
     );
   }
 }

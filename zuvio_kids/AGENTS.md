@@ -156,6 +156,12 @@ lib/
   - Never depend on a Riverpod provider directly (pass data in; let the screen
     read the provider).
   - Be documented with a one-line comment describing its purpose.
+- Use the shared motion widgets in `core/widgets/` rather than writing new
+  animations: `AnimatedKidBackground` (themed scenery), `KidIdle` (endless bob),
+  `KidPopIn` (entrance), `KidBounce` (squish on touch), `KidPlayCard` (session
+  cards), `KidAnswerReaction` (quiz answers), `KidProgressTrail`, `KidBackButton`.
+- Endless animations must check `KidMotion.canLoop(context)` so they respect
+  reduced-motion settings and do not hang widget tests.
 
 ---
 

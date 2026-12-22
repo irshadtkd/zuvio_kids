@@ -8,4 +8,10 @@ enum AppThemeMode {
 
   /// Fresh & lively meadow theme: Mint green background, emerald primary, sunny accents.
   magicMeadow,
+
+  /// Underwater theme: Aqua background, ocean blue primary, coral buttons.
+  oceanSplash,
+
+  /// Outer space theme: Lavender background, violet primary, pink buttons.
+  starrySpace,
 }

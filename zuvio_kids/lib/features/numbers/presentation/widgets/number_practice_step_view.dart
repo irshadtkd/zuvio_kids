@@ -6,6 +6,7 @@ import 'package:zuvio_kids/core/l10n/app_localizations.dart';
 import 'package:zuvio_kids/core/theme/app_text_styles.dart';
 import 'package:zuvio_kids/core/utils/kid_sound_service.dart';
 import 'package:zuvio_kids/core/widgets/kid_button.dart';
+import 'package:zuvio_kids/core/widgets/kid_idle.dart';
 import 'package:zuvio_kids/core/widgets/reset_button.dart';
 import 'package:zuvio_kids/features/numbers/domain/entities/number_entity.dart';
 import 'package:zuvio_kids/features/onboarding/presentation/widgets/animal_avatar.dart';
@@ -114,9 +115,11 @@ class _NumberPracticeStepViewState extends State<NumberPracticeStepView> {
           // Helper Row: Avatar + Speech Bubble
           Row(
             children: [
-              AnimalAvatar(
-                avatarType: widget.friendAvatar,
-                size: 54,
+              KidIdle(
+                child: AnimalAvatar(
+                  avatarType: widget.friendAvatar,
+                  size: 54,
+                ),
               ),
               const SizedBox(width: 12),
               Expanded(

@@ -536,6 +536,30 @@ abstract class AppLocalizations {
   /// **'Fresh green playful meadow'**
   String get themeMagicMeadowDesc;
 
+  /// Name of the underwater theme
+  ///
+  /// In en, this message translates to:
+  /// **'Ocean Splash'**
+  String get themeOceanSplash;
+
+  /// Description of the underwater theme
+  ///
+  /// In en, this message translates to:
+  /// **'Swim with happy fish'**
+  String get themeOceanSplashDesc;
+
+  /// Name of the outer space theme
+  ///
+  /// In en, this message translates to:
+  /// **'Starry Space'**
+  String get themeStarrySpace;
+
+  /// Description of the outer space theme
+  ///
+  /// In en, this message translates to:
+  /// **'Fly a rocket to the stars'**
+  String get themeStarrySpaceDesc;
+
   /// Label indicating which theme is currently selected
   ///
   /// In en, this message translates to:

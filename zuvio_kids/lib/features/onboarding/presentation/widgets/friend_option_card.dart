@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:zuvio_kids/core/constants/app_colors.dart';
 import 'package:zuvio_kids/core/theme/app_text_styles.dart';
+import 'package:zuvio_kids/core/widgets/kid_idle.dart';
 import 'animal_avatar.dart';
 
 /// Card in the 2x3 grid for choosing a cartoon learning friend.
@@ -43,10 +44,13 @@ class FriendOptionCard extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            AnimalAvatar(
-              avatarType: avatarType,
-              size: 68,
-            ),
+            KidIdle(
+                enabled: isSelected,
+                child: AnimalAvatar(
+                avatarType: avatarType,
+                size: 68,
+              ),
+              ),
             const SizedBox(height: 8),
             Text(
               name,

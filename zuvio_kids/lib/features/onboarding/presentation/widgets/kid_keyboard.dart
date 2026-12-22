@@ -17,6 +17,14 @@ class KidKeyboard extends StatelessWidget {
   static const List<String> _row2 = ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L'];
   static const List<String> _row3 = ['Z', 'X', 'C', 'V', 'B', 'N', 'M'];
 
+  static const List<Color> _keyColors = [
+    AppColors.cardPink,
+    AppColors.cardYellow,
+    AppColors.cardGreen,
+    AppColors.cardBlue,
+    AppColors.cardLavender,
+  ];
+
   Widget _buildKey(String char) {
     return Expanded(
       child: Padding(
@@ -29,13 +37,12 @@ class KidKeyboard extends StatelessWidget {
             child: Container(
               height: 48,
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: _keyColors[char.codeUnitAt(0) % _keyColors.length],
                 borderRadius: BorderRadius.circular(10),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.06),
-                    blurRadius: 3,
-                    offset: const Offset(0, 2),
+                    color: Colors.black.withValues(alpha: 0.18),
+                    offset: const Offset(0, 3),
                   ),
                 ],
               ),

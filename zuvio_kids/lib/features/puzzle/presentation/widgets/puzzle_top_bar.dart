@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:zuvio_kids/core/constants/app_colors.dart';
 import 'package:zuvio_kids/core/l10n/app_localizations.dart';
 import 'package:zuvio_kids/core/utils/kid_sound_service.dart';
+import 'package:zuvio_kids/core/widgets/kid_back_button.dart';
+import 'package:zuvio_kids/core/widgets/kid_bounce.dart';
 
 /// Top bar matching the sample screen layout:
 /// - Circular white back button
@@ -28,29 +30,7 @@ class PuzzleTopBar extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           // Circular white back button
-          GestureDetector(
-            onTap: onBack,
-            child: Container(
-              width: 52,
-              height: 52,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.08),
-                    blurRadius: 10,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
-              ),
-              child: const Icon(
-                Icons.arrow_back_rounded,
-                color: AppColors.navy,
-                size: 26,
-              ),
-            ),
-          ),
+          KidBackButton(onTap: onBack),
 
           // Title: "Puzzle\nPlayground"
           Expanded(
@@ -71,28 +51,30 @@ class PuzzleTopBar extends StatelessWidget {
           ),
 
           // Circular yellow sound button
-          GestureDetector(
-            onTap: () {
-              KidSoundService.instance.speak(instructionToSpeak);
-            },
-            child: Container(
-              width: 52,
-              height: 52,
-              decoration: BoxDecoration(
-                color: const Color(0xFFFFBF00), // Rich sun yellow
-                shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(
-                    color: const Color(0xFFFFBF00).withValues(alpha: 0.35),
-                    blurRadius: 10,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
-              ),
-              child: const Icon(
-                Icons.volume_up_rounded,
-                color: AppColors.navy,
-                size: 26,
+          KidBounce(
+            child: GestureDetector(
+              onTap: () {
+                KidSoundService.instance.speak(instructionToSpeak);
+              },
+              child: Container(
+                width: 52,
+                height: 52,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFFBF00), // Rich sun yellow
+                  shape: BoxShape.circle,
+                  boxShadow: [
+                    BoxShadow(
+                      color: const Color(0xFFFFBF00).withValues(alpha: 0.35),
+                      blurRadius: 10,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
+                ),
+                child: const Icon(
+                  Icons.volume_up_rounded,
+                  color: AppColors.navy,
+                  size: 26,
+                ),
               ),
             ),
           ),

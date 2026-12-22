@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:zuvio_kids/core/constants/app_sizes.dart';
+import 'package:zuvio_kids/core/widgets/kid_bounce.dart';
+import 'package:zuvio_kids/core/widgets/kid_pop_in.dart';
 import 'package:zuvio_kids/features/numbers/domain/entities/number_entity.dart';
 import 'package:zuvio_kids/features/numbers/presentation/widgets/number_revision_tile.dart';
 
@@ -72,13 +74,18 @@ class NumberRevisionBoard extends StatelessWidget {
                   runSpacing: gap,
                   children: [
                     for (var i = 0; i < numbers.length; i++)
-                      NumberRevisionTile(
+                      KidPopIn(
                         key: ValueKey(numbers[i].value),
-                        value: numbers[i].value,
-                        size: tileSize,
-                        isFaded: i < countedCount && !isAllCounted,
-                        isNext: i == countedCount,
-                        onTap: () => onNumberTapped(i),
+                        index: i,
+                        child: KidBounce(
+                          child: NumberRevisionTile(
+                            value: numbers[i].value,
+                            size: tileSize,
+                            isFaded: i < countedCount && !isAllCounted,
+                            isNext: i == countedCount,
+                            onTap: () => onNumberTapped(i),
+                          ),
+                        ),
                       ),
                   ],
                 ),

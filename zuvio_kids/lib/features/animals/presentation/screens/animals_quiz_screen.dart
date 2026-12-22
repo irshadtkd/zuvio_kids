@@ -9,7 +9,11 @@ import 'package:zuvio_kids/core/theme/app_text_styles.dart';
 import 'package:zuvio_kids/core/theme/app_theme_palette.dart';
 import 'package:zuvio_kids/core/utils/feedback_voice_bank.dart';
 import 'package:zuvio_kids/core/utils/kid_sound_service.dart';
+import 'package:zuvio_kids/core/widgets/animated_kid_background.dart';
+import 'package:zuvio_kids/core/widgets/kid_answer_reaction.dart';
+import 'package:zuvio_kids/core/widgets/kid_bounce.dart';
 import 'package:zuvio_kids/core/widgets/kid_confetti_overlay.dart';
+import 'package:zuvio_kids/core/widgets/kid_idle.dart';
 import 'package:zuvio_kids/features/animals/domain/entities/animal_entity.dart';
 import 'package:zuvio_kids/features/animals/presentation/providers/animals_provider.dart';
 
@@ -105,185 +109,194 @@ class _AnimalsQuizScreenState extends ConsumerState<AnimalsQuizScreen>
 
     return Scaffold(
       backgroundColor: palette.scaffoldBackground,
-      body: Stack(
-        children: [
-          SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSizes.paddingL,
-                vertical: AppSizes.paddingM,
-              ),
-              child: Column(
-                children: [
-                  // Title
-                  Text(
-                    l10n.animalsQuizTitle,
-                    style: AppTextStyles.splashTitle.copyWith(
-                      fontSize: 24,
-                      fontWeight: FontWeight.w900,
-                      color: AppColors.navy,
+      body: AnimatedKidBackground(
+        child: Stack(
+          children: [
+            SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSizes.paddingL,
+                  vertical: AppSizes.paddingM,
+                ),
+                child: Column(
+                  children: [
+                    // Title
+                    Text(
+                      l10n.animalsQuizTitle,
+                      style: AppTextStyles.splashTitle.copyWith(
+                        fontSize: 24,
+                        fontWeight: FontWeight.w900,
+                        color: AppColors.navy,
+                      ),
+                      textAlign: TextAlign.center,
                     ),
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    l10n.animalsQuizHint,
-                    style: AppTextStyles.base.copyWith(
-                      fontSize: 15,
-                      color: AppColors.textSecondary,
-                      fontWeight: FontWeight.w600,
+                    const SizedBox(height: 8),
+                    Text(
+                      l10n.animalsQuizHint,
+                      style: AppTextStyles.base.copyWith(
+                        fontSize: 15,
+                        color: AppColors.textSecondary,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      textAlign: TextAlign.center,
                     ),
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 20),
-
-                  // Big Sound Button
-                  GestureDetector(
-                    onTap: _playCorrectAnimalSound,
-                    child: Container(
-                      width: 120,
-                      height: 120,
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        shape: BoxShape.circle,
-                        boxShadow: [
-                          BoxShadow(
-                            color: AppColors.primary.withValues(alpha: 0.25),
-                            blurRadius: 24,
-                            offset: const Offset(0, 6),
+                    const SizedBox(height: 20),
+  
+                    // Big Sound Button
+                    KidIdle(
+                    child: GestureDetector(
+                        onTap: _playCorrectAnimalSound,
+                        child: Container(
+                          width: 120,
+                          height: 120,
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            shape: BoxShape.circle,
+                            boxShadow: [
+                              BoxShadow(
+                                color: AppColors.primary.withValues(alpha: 0.25),
+                                blurRadius: 24,
+                                offset: const Offset(0, 6),
+                              ),
+                            ],
                           ),
-                        ],
+                          child: const Icon(
+                            Icons.volume_up_rounded,
+                            size: 56,
+                            color: AppColors.primary,
+                          ),
+                        ),
                       ),
-                      child: const Icon(
-                        Icons.volume_up_rounded,
-                        size: 56,
-                        color: AppColors.primary,
+                  ),
+                    const SizedBox(height: 8),
+                    Text(
+                      l10n.animalsQuizPlaySound,
+                      style: AppTextStyles.base.copyWith(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: AppColors.textSecondary,
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    l10n.animalsQuizPlaySound,
-                    style: AppTextStyles.base.copyWith(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                      color: AppColors.textSecondary,
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-
-                  // 3 Option Cards
-                  Expanded(
-                    child: _options.isEmpty
-                        ? const SizedBox.shrink()
-                        : Row(
-                            children: _options.map((animal) {
-                              final isSelected = _selectedAnimal?.id == animal.id;
-                              final isThis = _selectedAnimal != null &&
-                                  animal.id == _correctAnimal.id;
-                              Color borderColor = Colors.transparent;
-                              if (isSelected) {
-                                borderColor = _isCorrect == true
-                                    ? AppColors.kidGreen
-                                    : AppColors.error;
-                              } else if (isThis && _selectedAnimal != null) {
-                                borderColor = AppColors.kidGreen;
-                              }
-
-                              return Expanded(
-                                child: Padding(
-                                  padding: const EdgeInsets.symmetric(horizontal: 6),
-                                  child: GestureDetector(
-                                    onTap: () => _handleOptionTap(animal),
-                                    child: AnimatedContainer(
-                                      duration: const Duration(milliseconds: 200),
-                                      decoration: BoxDecoration(
-                                        color: Colors.white,
-                                        borderRadius: BorderRadius.circular(28),
-                                        border: Border.all(
-                                          color: borderColor,
-                                          width: 3.5,
-                                        ),
-                                        boxShadow: [
-                                          BoxShadow(
-                                            color: Colors.black.withValues(alpha: 0.06),
-                                            blurRadius: 10,
-                                            offset: const Offset(0, 4),
-                                          ),
-                                        ],
-                                      ),
-                                      child: Column(
-                                        mainAxisAlignment: MainAxisAlignment.center,
-                                        children: [
-                                          SvgPicture.asset(
-                                            animal.svgAsset,
-                                            width: 80,
-                                            height: 80,
-                                          ),
-                                          const SizedBox(height: 8),
-                                          Text(
-                                            animal.englishName,
-                                            style: AppTextStyles.base.copyWith(
-                                              fontSize: 14,
-                                              fontWeight: FontWeight.w800,
-                                              color: AppColors.navy,
+                    const SizedBox(height: 24),
+  
+                    // 3 Option Cards
+                    Expanded(
+                      child: _options.isEmpty
+                          ? const SizedBox.shrink()
+                          : Row(
+                              children: _options.map((animal) {
+                                final isSelected = _selectedAnimal?.id == animal.id;
+                                final isThis = _selectedAnimal != null &&
+                                    animal.id == _correctAnimal.id;
+                                Color borderColor = Colors.transparent;
+                                if (isSelected) {
+                                  borderColor = _isCorrect == true
+                                      ? AppColors.kidGreen
+                                      : AppColors.error;
+                                } else if (isThis && _selectedAnimal != null) {
+                                  borderColor = AppColors.kidGreen;
+                                }
+  
+                                return Expanded(
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                                    child: KidBounce(
+                    child: KidAnswerReaction(
+                      result: isSelected ? _isCorrect : null,
+                      child: GestureDetector(
+                                        onTap: () => _handleOptionTap(animal),
+                                        child: AnimatedContainer(
+                                          duration: const Duration(milliseconds: 200),
+                                          decoration: BoxDecoration(
+                                            color: Colors.white,
+                                            borderRadius: BorderRadius.circular(28),
+                                            border: Border.all(
+                                              color: borderColor,
+                                              width: 3.5,
                                             ),
-                                            textAlign: TextAlign.center,
+                                            boxShadow: [
+                                              BoxShadow(
+                                                color: Colors.black.withValues(alpha: 0.06),
+                                                blurRadius: 10,
+                                                offset: const Offset(0, 4),
+                                              ),
+                                            ],
                                           ),
-                                        ],
+                                          child: Column(
+                                            mainAxisAlignment: MainAxisAlignment.center,
+                                            children: [
+                                              SvgPicture.asset(
+                                                animal.svgAsset,
+                                                width: 80,
+                                                height: 80,
+                                              ),
+                                              const SizedBox(height: 8),
+                                              Text(
+                                                animal.englishName,
+                                                style: AppTextStyles.base.copyWith(
+                                                  fontSize: 14,
+                                                  fontWeight: FontWeight.w800,
+                                                  color: AppColors.navy,
+                                                ),
+                                                textAlign: TextAlign.center,
+                                              ),
+                                            ],
+                                          ),
+                                        ),
                                       ),
-                                    ),
-                                  ),
-                                ),
-                              );
-                            }).toList(),
-                          ),
-                  ),
-                  const SizedBox(height: 20),
-
-                  // Feedback + Continue
-                  if (_selectedAnimal != null)
-                    ScaleTransition(
-                      scale: _feedbackScale,
-                      child: Column(
-                        children: [
-                          Text(
-                            _isCorrect == true ? '🎉' : '💪',
-                            style: const TextStyle(fontSize: 40),
-                          ),
-                          const SizedBox(height: 12),
-                          ElevatedButton(
-                            onPressed: widget.onQuizComplete,
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: AppColors.kidGreen,
-                              foregroundColor: Colors.white,
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 32,
-                                vertical: 14,
-                              ),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(28),
-                              ),
-                              elevation: 4,
-                            ),
-                            child: Text(
-                              l10n.btnNext,
-                              style: AppTextStyles.buttonLabel.copyWith(
-                                fontSize: 18,
-                                fontWeight: FontWeight.w900,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
                     ),
-                  const SizedBox(height: 16),
-                ],
+                  ),
+                                  ),
+                                );
+                              }).toList(),
+                            ),
+                    ),
+                    const SizedBox(height: 20),
+  
+                    // Feedback + Continue
+                    if (_selectedAnimal != null)
+                      ScaleTransition(
+                        scale: _feedbackScale,
+                        child: Column(
+                          children: [
+                            Text(
+                              _isCorrect == true ? '🎉' : '💪',
+                              style: const TextStyle(fontSize: 40),
+                            ),
+                            const SizedBox(height: 12),
+                            ElevatedButton(
+                              onPressed: widget.onQuizComplete,
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: AppColors.kidGreen,
+                                foregroundColor: Colors.white,
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 32,
+                                  vertical: 14,
+                                ),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(28),
+                                ),
+                                elevation: 4,
+                              ),
+                              child: Text(
+                                l10n.btnNext,
+                                style: AppTextStyles.buttonLabel.copyWith(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w900,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    const SizedBox(height: 16),
+                  ],
+                ),
               ),
             ),
-          ),
-          KidConfettiOverlay(key: _confettiKey),
-        ],
+            KidConfettiOverlay(key: _confettiKey),
+          ],
+        ),
       ),
     );
   }

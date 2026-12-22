@@ -8,6 +8,9 @@ import 'package:zuvio_kids/core/constants/common_keys.dart';
 import 'package:zuvio_kids/core/l10n/app_localizations.dart';
 import 'package:zuvio_kids/core/theme/app_text_styles.dart';
 import 'package:zuvio_kids/core/utils/kid_sound_service.dart';
+import 'package:zuvio_kids/core/widgets/animated_kid_background.dart';
+import 'package:zuvio_kids/core/widgets/kid_bounce.dart';
+import 'package:zuvio_kids/core/widgets/kid_pop_in.dart';
 import 'package:zuvio_kids/features/onboarding/presentation/providers/onboarding_provider.dart';
 import '../widgets/class_option_card.dart';
 import '../widgets/friend_option_card.dart';
@@ -95,82 +98,84 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.appSkyBlue,
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 12.0),
-          child: Column(
-            children: [
-              // ── Top Header with Back button and 3 Step Pills ──────
-              KidStepHeader(
-                title: switch (currentStep) {
-                  0 => l10n.titleYourName,
-                  1 => l10n.titleMyClass,
-                  _ => l10n.titleMyFriend,
-                },
-                currentStep: currentStep,
-                onBack: () {
-                  if (currentStep > 0) {
-                    notifier.previousStep();
-                  } else {
-                    Navigator.pop(context);
-                  }
-                },
-              ),
-              const SizedBox(height: 18),
-
-              // ── Speech Bubble with Panda ──────────────────────────
-              KidSpeechBubble(
-                message: switch (currentStep) {
-                  0 => l10n.speechBubbleName,
-                  1 => l10n.speechBubbleClass,
-                  _ => l10n.speechBubbleFriend,
-                },
-              ),
-              const SizedBox(height: 18),
-
-              // ── Step Content ──────────────────────────────────────
-              Expanded(
-                child: switch (currentStep) {
-                  0 => _buildNameStep(l10n),
-                  1 => _buildClassStep(
-                    l10n,
-                    state?.studentClass ?? CommonKeys.defaultClass,
-                    notifier,
-                  ),
-                  _ => _buildFriendStep(
-                    l10n,
-                    state?.friendAvatar ?? CommonKeys.defaultFriend,
-                    notifier,
-                  ),
-                },
-              ),
-
-              // ── Bottom Action Button ──────────────────────────────
-              Builder(
-                builder: (context) {
-                  final currentName =
-                      ref.watch(onboardingNotifierProvider).valueOrNull?.name ??
-                      '';
-                  final nameValid =
-                      currentName.trim().length >= AppSizes.nameMinLength;
-                  final canProceed = currentStep != 0 || nameValid;
-
-                  return KidButton(
-                    label: currentStep == 2 ? l10n.btnDone : l10n.btnNext,
-                    onPressed: canProceed
-                        ? () {
-                            if (currentStep < 2) {
-                              notifier.nextStep();
-                            } else {
-                              _onFinishOnboarding();
+      body: AnimatedKidBackground(
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 12.0),
+            child: Column(
+              children: [
+                // ── Top Header with Back button and 3 Step Pills ──────
+                KidStepHeader(
+                  title: switch (currentStep) {
+                    0 => l10n.titleYourName,
+                    1 => l10n.titleMyClass,
+                    _ => l10n.titleMyFriend,
+                  },
+                  currentStep: currentStep,
+                  onBack: () {
+                    if (currentStep > 0) {
+                      notifier.previousStep();
+                    } else {
+                      Navigator.pop(context);
+                    }
+                  },
+                ),
+                const SizedBox(height: 18),
+  
+                // ── Speech Bubble with Panda ──────────────────────────
+                KidSpeechBubble(
+                  message: switch (currentStep) {
+                    0 => l10n.speechBubbleName,
+                    1 => l10n.speechBubbleClass,
+                    _ => l10n.speechBubbleFriend,
+                  },
+                ),
+                const SizedBox(height: 18),
+  
+                // ── Step Content ──────────────────────────────────────
+                Expanded(
+                  child: switch (currentStep) {
+                    0 => _buildNameStep(l10n),
+                    1 => _buildClassStep(
+                      l10n,
+                      state?.studentClass ?? CommonKeys.defaultClass,
+                      notifier,
+                    ),
+                    _ => _buildFriendStep(
+                      l10n,
+                      state?.friendAvatar ?? CommonKeys.defaultFriend,
+                      notifier,
+                    ),
+                  },
+                ),
+  
+                // ── Bottom Action Button ──────────────────────────────
+                Builder(
+                  builder: (context) {
+                    final currentName =
+                        ref.watch(onboardingNotifierProvider).valueOrNull?.name ??
+                        '';
+                    final nameValid =
+                        currentName.trim().length >= AppSizes.nameMinLength;
+                    final canProceed = currentStep != 0 || nameValid;
+  
+                    return KidButton(
+                      label: currentStep == 2 ? l10n.btnDone : l10n.btnNext,
+                      onPressed: canProceed
+                          ? () {
+                              if (currentStep < 2) {
+                                notifier.nextStep();
+                              } else {
+                                _onFinishOnboarding();
+                              }
                             }
-                          }
-                        : null,
-                  );
-                },
-              ),
-              const SizedBox(height: 12),
-            ],
+                          : null,
+                    );
+                  },
+                ),
+                const SizedBox(height: 12),
+              ],
+            ),
           ),
         ),
       ),
@@ -310,12 +315,14 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             ? l10n.classWithSelected(item.ages, l10n.statusSelected)
             : item.ages;
 
-        return ClassOptionCard(
-          title: item.title,
-          subtitle: subtitle,
-          backgroundColor: item.color,
-          isSelected: isSelected,
-          onTap: () => notifier.setClass(item.id),
+        return KidBounce(
+          child: ClassOptionCard(
+            title: item.title,
+            subtitle: subtitle,
+            backgroundColor: item.color,
+            isSelected: isSelected,
+            onTap: () => notifier.setClass(item.id),
+          ),
         );
       }).toList(),
     );
@@ -373,16 +380,21 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         final friend = friends[index];
         final isSelected = selectedFriend.toLowerCase() == friend.id;
 
-        return FriendOptionCard(
-          name: friend.name,
-          avatarType: friend.id,
-          backgroundColor: friend.color,
-          isSelected: isSelected,
-          onTap: () {
-            notifier.setFriend(friend.id);
-            // Play the real animal sound when selected
-            KidSoundService.instance.playAnimalSound(friend.id);
-          },
+        return KidPopIn(
+          index: index,
+          child: KidBounce(
+            child: FriendOptionCard(
+            name: friend.name,
+            avatarType: friend.id,
+            backgroundColor: friend.color,
+            isSelected: isSelected,
+            onTap: () {
+              notifier.setFriend(friend.id);
+              // Play the real animal sound when selected
+              KidSoundService.instance.playAnimalSound(friend.id);
+            },
+          ),
+          ),
         );
       },
     );

@@ -4,6 +4,8 @@ import 'package:zuvio_kids/core/constants/app_sizes.dart';
 import 'package:zuvio_kids/core/l10n/app_localizations.dart';
 import 'package:zuvio_kids/core/theme/app_text_styles.dart';
 import 'package:zuvio_kids/core/theme/app_theme_palette.dart';
+import 'package:zuvio_kids/core/widgets/kid_back_button.dart';
+import 'package:zuvio_kids/core/widgets/kid_bounce.dart';
 
 /// Top bar with back button, step title, and mute toggle button for Shapes learning.
 /// Layer: Presentation Widget
@@ -35,29 +37,7 @@ class ShapesTopBar extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           // Circular White Back Button
-          GestureDetector(
-            onTap: onBack,
-            child: Container(
-              width: 52,
-              height: 52,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.08),
-                    blurRadius: 10,
-                    offset: const Offset(0, 3),
-                  ),
-                ],
-              ),
-              child: const Icon(
-                Icons.arrow_back_rounded,
-                color: AppColors.navy,
-                size: 26,
-              ),
-            ),
-          ),
+          KidBackButton(onTap: onBack),
 
           // Title
           Text(
@@ -70,27 +50,29 @@ class ShapesTopBar extends StatelessWidget {
           ),
 
           // Speaker Toggle Button
-          GestureDetector(
-            onTap: onToggleMute,
-            child: Container(
-              width: 52,
-              height: 52,
-              decoration: BoxDecoration(
-                color: palette.highlight,
-                shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(
-                    color: palette.highlightShadow.withValues(alpha: 0.4),
-                    blurRadius: 8,
-                    offset: const Offset(0, 3),
-                  ),
-                ],
-              ),
-              child: Icon(
-                isMuted ? Icons.volume_off_rounded : Icons.volume_up_rounded,
-                color: AppColors.navy,
-                size: 26,
-                semanticLabel: isMuted ? l10n.btnUnmute : l10n.btnMute,
+          KidBounce(
+            child: GestureDetector(
+              onTap: onToggleMute,
+              child: Container(
+                width: 52,
+                height: 52,
+                decoration: BoxDecoration(
+                  color: palette.highlight,
+                  shape: BoxShape.circle,
+                  boxShadow: [
+                    BoxShadow(
+                      color: palette.highlightShadow.withValues(alpha: 0.4),
+                      blurRadius: 8,
+                      offset: const Offset(0, 3),
+                    ),
+                  ],
+                ),
+                child: Icon(
+                  isMuted ? Icons.volume_off_rounded : Icons.volume_up_rounded,
+                  color: AppColors.navy,
+                  size: 26,
+                  semanticLabel: isMuted ? l10n.btnUnmute : l10n.btnMute,
+                ),
               ),
             ),
           ),

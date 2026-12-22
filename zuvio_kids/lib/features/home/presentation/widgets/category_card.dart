@@ -164,70 +164,105 @@ class _CategoryCardState extends State<CategoryCard>
               ),
             ],
           ),
-          child: Stack(
-            children: [
-              // Subtle curved gloss highlight at the top
-              Positioned(
-                top: 0,
-                left: 0,
-                right: 0,
-                height: 40,
-                child: Container(
-                  decoration: BoxDecoration(
-                    borderRadius:
-                        const BorderRadius.vertical(top: Radius.circular(28)),
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [
-                        Colors.white.withValues(alpha: 0.35),
-                        Colors.white.withValues(alpha: 0.0),
-                      ],
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(28),
+            child: Stack(
+              children: [
+                // Soft bubbles peeking out of the corners
+                const Positioned(
+                  right: -22,
+                  bottom: -22,
+                  child: _CornerBubble(size: 84),
+                ),
+                const Positioned(
+                  left: -14,
+                  top: 46,
+                  child: _CornerBubble(size: 40),
+                ),
+                // Subtle curved gloss highlight at the top
+                Positioned(
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  height: 40,
+                  child: Container(
+                    decoration: BoxDecoration(
+                      borderRadius:
+                          const BorderRadius.vertical(top: Radius.circular(28)),
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          Colors.white.withValues(alpha: 0.35),
+                          Colors.white.withValues(alpha: 0.0),
+                        ],
+                      ),
                     ),
                   ),
                 ),
-              ),
-              // Main card content
-              Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    // Circular glossy badge container for the graphic
-                    Container(
-                      width: 58,
-                      height: 58,
-                      decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.92),
-                        shape: BoxShape.circle,
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.06),
-                            blurRadius: 8,
-                            offset: const Offset(0, 3),
-                          ),
-                        ],
+                // Main card content
+                Padding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      // Circular glossy badge container for the graphic
+                      Container(
+                        width: 72,
+                        height: 72,
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.92),
+                          shape: BoxShape.circle,
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withValues(alpha: 0.06),
+                              blurRadius: 8,
+                              offset: const Offset(0, 3),
+                            ),
+                          ],
+                        ),
+                        child: Center(
+                          child: Transform.scale(scale: 1.25, child: widget.visual),
+                        ),
                       ),
-                      child: Center(child: widget.visual),
-                    ),
-                    const SizedBox(height: 10),
-                    // Category Title with high contrast
-                    Text(
-                      widget.title,
-                      textAlign: TextAlign.center,
-                      style: AppTextStyles.categoryLabel.copyWith(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w900,
-                        color: AppColors.navy,
+                      const SizedBox(height: 10),
+                      // Category Title with high contrast
+                      Text(
+                        widget.title,
+                        textAlign: TextAlign.center,
+                        style: AppTextStyles.categoryLabel.copyWith(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w900,
+                          color: AppColors.navy,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Translucent circle decorating a category card.
+class _CornerBubble extends StatelessWidget {
+  const _CornerBubble({required this.size});
+
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.24),
+        shape: BoxShape.circle,
       ),
     );
   }

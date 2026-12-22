@@ -7,8 +7,10 @@ import 'package:zuvio_kids/core/l10n/app_localizations.dart';
 import 'package:zuvio_kids/core/theme/app_text_styles.dart';
 import 'package:zuvio_kids/core/theme/app_theme_palette.dart';
 import 'package:zuvio_kids/core/utils/kid_sound_service.dart';
+import 'package:zuvio_kids/core/widgets/animated_kid_background.dart';
 import 'package:zuvio_kids/core/widgets/kid_button.dart';
 import 'package:zuvio_kids/core/widgets/kid_confetti_overlay.dart';
+import 'package:zuvio_kids/core/widgets/kid_idle.dart';
 import 'package:zuvio_kids/features/achievements/presentation/providers/achievements_provider.dart';
 import 'package:zuvio_kids/features/onboarding/presentation/providers/onboarding_provider.dart';
 import 'package:zuvio_kids/features/onboarding/presentation/widgets/animal_avatar.dart';
@@ -88,140 +90,144 @@ class _PuzzleCongratulationsScreenState
 
     return Scaffold(
       backgroundColor: themePalette.scaffoldBackground,
-      body: Stack(
-        children: [
-          SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24.0),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Spacer(),
-
-              // Animated Star Sparkle Visual
-              ScaleTransition(
-                scale: CurvedAnimation(
-                  parent: _sparkleController,
-                  curve: Curves.elasticOut,
+      body: AnimatedKidBackground(
+        child: Stack(
+          children: [
+            SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24.0),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const Spacer(),
+  
+                // Animated Star Sparkle Visual
+                ScaleTransition(
+                  scale: CurvedAnimation(
+                    parent: _sparkleController,
+                    curve: Curves.elasticOut,
+                  ),
+                  child: Container(
+                    width: 140,
+                    height: 140,
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      shape: BoxShape.circle,
+                      boxShadow: [
+                        BoxShadow(
+                          color: AppColors.starYellow.withValues(alpha: 0.35),
+                          blurRadius: 28,
+                          spreadRadius: 6,
+                        ),
+                      ],
+                    ),
+                    child: Center(
+                      child: KidIdle(
+                child: AnimalAvatar(
+                          avatarType: friendAvatar,
+                          size: 96,
+                        ),
+              ),
+                    ),
+                  ),
                 ),
-                child: Container(
-                  width: 140,
-                  height: 140,
+  
+                const SizedBox(height: 24),
+  
+                // Title: "Puzzle Master!"
+                Text(
+                  l10n.puzzleCongratsTitle,
+                  textAlign: TextAlign.center,
+                  style: AppTextStyles.splashTitle.copyWith(
+                    color: AppColors.navy,
+                    fontSize: 28,
+                    fontWeight: FontWeight.w900,
+                  ),
+                ),
+  
+                const SizedBox(height: 8),
+  
+                // Subtitle
+                Text(
+                  l10n.puzzleCongratsSubtitle,
+                  textAlign: TextAlign.center,
+                  style: AppTextStyles.base.copyWith(
+                    color: AppColors.navy.withValues(alpha: 0.8),
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+  
+                const SizedBox(height: 20),
+  
+                // +10 Stars Reward Card
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 24,
+                    vertical: 12,
+                  ),
                   decoration: BoxDecoration(
                     color: Colors.white,
-                    shape: BoxShape.circle,
+                    borderRadius: BorderRadius.circular(24),
                     boxShadow: [
                       BoxShadow(
-                        color: AppColors.starYellow.withValues(alpha: 0.35),
-                        blurRadius: 28,
-                        spreadRadius: 6,
+                        color: Colors.black.withValues(alpha: 0.08),
+                        blurRadius: 16,
+                        offset: const Offset(0, 4),
                       ),
                     ],
                   ),
-                  child: Center(
-                    child: AnimalAvatar(
-                      avatarType: friendAvatar,
-                      size: 96,
-                    ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(
+                        Icons.star_rounded,
+                        color: AppColors.starYellow,
+                        size: 32,
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        l10n.starsEarnedBadge,
+                        style: const TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.navy,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-              ),
-
-              const SizedBox(height: 24),
-
-              // Title: "Puzzle Master!"
-              Text(
-                l10n.puzzleCongratsTitle,
-                textAlign: TextAlign.center,
-                style: AppTextStyles.splashTitle.copyWith(
-                  color: AppColors.navy,
-                  fontSize: 28,
-                  fontWeight: FontWeight.w900,
+  
+                const Spacer(),
+  
+                // Play Again Button
+                KidButton(
+                  label: l10n.btnPlayAgain,
+                  showArrow: false,
+                  backgroundColor: themePalette.actionButton,
+                  onPressed: () => _onPlayAgain(context, ref),
                 ),
-              ),
-
-              const SizedBox(height: 8),
-
-              // Subtitle
-              Text(
-                l10n.puzzleCongratsSubtitle,
-                textAlign: TextAlign.center,
-                style: AppTextStyles.base.copyWith(
-                  color: AppColors.navy.withValues(alpha: 0.8),
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
+  
+                const SizedBox(height: 12),
+  
+                // Back to Home Button
+                KidButton(
+                  label: l10n.btnBack,
+                  showArrow: false,
+                  backgroundColor: AppColors.navy,
+                  textColor: Colors.white,
+                  onPressed: () => _onBackToHome(context),
                 ),
-              ),
-
-              const SizedBox(height: 20),
-
-              // +10 Stars Reward Card
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 24,
-                  vertical: 12,
-                ),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(24),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.08),
-                      blurRadius: 16,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(
-                      Icons.star_rounded,
-                      color: AppColors.starYellow,
-                      size: 32,
-                    ),
-                    const SizedBox(width: 8),
-                    Text(
-                      l10n.starsEarnedBadge,
-                      style: const TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.navy,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
-              const Spacer(),
-
-              // Play Again Button
-              KidButton(
-                label: l10n.btnPlayAgain,
-                showArrow: false,
-                backgroundColor: themePalette.actionButton,
-                onPressed: () => _onPlayAgain(context, ref),
-              ),
-
-              const SizedBox(height: 12),
-
-              // Back to Home Button
-              KidButton(
-                label: l10n.btnBack,
-                showArrow: false,
-                backgroundColor: AppColors.navy,
-                textColor: Colors.white,
-                onPressed: () => _onBackToHome(context),
-              ),
-
-              const SizedBox(height: 24),
-            ],
+  
+                const SizedBox(height: 24),
+              ],
+            ),
           ),
         ),
+        KidConfettiOverlay(key: _confettiKey),
+      ],
+    ),
       ),
-      KidConfettiOverlay(key: _confettiKey),
-    ],
-  ),
 );
   }
 }

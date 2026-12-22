@@ -7,6 +7,8 @@ import 'package:zuvio_kids/core/errors/error_handler.dart';
 import 'package:zuvio_kids/core/l10n/app_localizations.dart';
 import 'package:zuvio_kids/core/theme/app_text_styles.dart';
 import 'package:zuvio_kids/core/widgets/animated_kid_background.dart';
+import 'package:zuvio_kids/core/widgets/kid_back_button.dart';
+import 'package:zuvio_kids/core/widgets/kid_play_card.dart';
 import 'package:zuvio_kids/features/shapes/presentation/providers/shapes_provider.dart';
 import 'package:zuvio_kids/features/shapes/presentation/widgets/shape_session_card.dart';
 
@@ -22,8 +24,6 @@ class ShapesHubScreen extends ConsumerWidget {
 
     return Scaffold(
       body: AnimatedKidBackground(
-        primaryColor: const Color(0xFFD8F1FE),
-        secondaryColor: const Color(0xFFF1F9FE),
         child: SafeArea(
         child: asyncState.when(
           loading: () => const Center(
@@ -53,29 +53,7 @@ class ShapesHubScreen extends ConsumerWidget {
                   ),
                   child: Row(
                     children: [
-                      GestureDetector(
-                        onTap: () => Navigator.pop(context),
-                        child: Container(
-                          width: 52,
-                          height: 52,
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            shape: BoxShape.circle,
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black.withValues(alpha: 0.08),
-                                blurRadius: 10,
-                                offset: const Offset(0, 3),
-                              ),
-                            ],
-                          ),
-                          child: const Icon(
-                            Icons.arrow_back_rounded,
-                            color: AppColors.navy,
-                            size: 26,
-                          ),
-                        ),
-                      ),
+                      KidBackButton(onTap: () => Navigator.pop(context)),
                       const SizedBox(width: 16),
                       Text(
                         l10n.shapesHubTitle,
@@ -125,17 +103,22 @@ class ShapesHubScreen extends ConsumerWidget {
                     itemCount: state.sessions.length,
                     itemBuilder: (context, index) {
                       final session = state.sessions[index];
-                      return ShapeSessionCard(
-                        session: session,
-                        onTap: () {
-                          ref
-                              .read(shapesNotifierProvider.notifier)
-                              .selectSession(session.id);
-                          Navigator.pushNamed(
-                            context,
-                            AppRoutes.shapesLearning,
-                          );
-                        },
+                      return KidPlayCard(
+                        index: index,
+                        isLocked: session.isLocked,
+                        isCompleted: session.isCompleted,
+                        child: ShapeSessionCard(
+                          session: session,
+                          onTap: () {
+                            ref
+                                .read(shapesNotifierProvider.notifier)
+                                .selectSession(session.id);
+                            Navigator.pushNamed(
+                              context,
+                              AppRoutes.shapesLearning,
+                            );
+                          },
+                        ),
                       );
                     },
                   ),

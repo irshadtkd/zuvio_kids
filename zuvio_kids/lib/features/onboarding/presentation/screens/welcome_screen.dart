@@ -3,6 +3,8 @@ import 'package:zuvio_kids/core/constants/app_colors.dart';
 import 'package:zuvio_kids/core/constants/app_routes.dart';
 import 'package:zuvio_kids/core/constants/common_keys.dart';
 import 'package:zuvio_kids/core/l10n/app_localizations.dart';
+import 'package:zuvio_kids/core/widgets/animated_kid_background.dart';
+import 'package:zuvio_kids/core/widgets/kid_idle.dart';
 //import 'package:zuvio_kids/core/theme/app_text_styles.dart';
 import '../widgets/animal_avatar.dart';
 import '../widgets/kid_button.dart';
@@ -51,42 +53,46 @@ class WelcomeScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColors.appSkyBlue,
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24.0),
-          child: Column(
-            children: [
-              const Spacer(flex: 3),
-              // Panda Mascot
-              const AnimalAvatar(
-                avatarType: CommonKeys.idFriendPanda,
-                size: 210,
+      body: AnimatedKidBackground(
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24.0),
+            child: Column(
+              children: [
+                const Spacer(flex: 3),
+                // Panda Mascot
+                const KidIdle(
+                child: AnimalAvatar(
+                    avatarType: CommonKeys.idFriendPanda,
+                    size: 210,
+                  ),
               ),
-              const SizedBox(height: 36),
-              // Welcome Speech Bubble
-              KidWelcomeSpeechBubble(
-                title: l10n.headingWelcomeFriend,
-                message: l10n.msgWelcomePanda,
-              ),
-              const Spacer(flex: 4),
-              // Start Button
-              KidButton(
-                label: l10n.btnStart,
-                onPressed: () {
-                  Navigator.pushNamed(context, AppRoutes.onboarding);
-                },
-              ),
-              const SizedBox(height: 24),
-              // For Parents Link
-              // GestureDetector(
-              //   onTap: () => _onForParents(context),
-              //   child: Text(
-              //     l10n.btnForParents,
-              //     style: AppTextStyles.footerLink,
-              //   ),
-              // ),
-              const SizedBox(height: 24),
-            ],
+                const SizedBox(height: 36),
+                // Welcome Speech Bubble
+                KidWelcomeSpeechBubble(
+                  title: l10n.headingWelcomeFriend,
+                  message: l10n.msgWelcomePanda,
+                ),
+                const Spacer(flex: 4),
+                // Start Button
+                KidButton(
+                  label: l10n.btnStart,
+                  onPressed: () {
+                    Navigator.pushNamed(context, AppRoutes.onboarding);
+                  },
+                ),
+                const SizedBox(height: 24),
+                // For Parents Link
+                // GestureDetector(
+                //   onTap: () => _onForParents(context),
+                //   child: Text(
+                //     l10n.btnForParents,
+                //     style: AppTextStyles.footerLink,
+                //   ),
+                // ),
+                const SizedBox(height: 24),
+              ],
+            ),
           ),
         ),
       ),

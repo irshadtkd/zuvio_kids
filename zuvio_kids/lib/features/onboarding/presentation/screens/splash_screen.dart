@@ -5,6 +5,8 @@ import 'package:zuvio_kids/core/constants/app_routes.dart';
 import 'package:zuvio_kids/core/constants/common_keys.dart';
 import 'package:zuvio_kids/core/l10n/app_localizations.dart';
 import 'package:zuvio_kids/core/theme/app_text_styles.dart';
+import 'package:zuvio_kids/core/widgets/animated_kid_background.dart';
+import 'package:zuvio_kids/core/widgets/kid_idle.dart';
 import 'package:zuvio_kids/features/onboarding/presentation/providers/onboarding_provider.dart';
 import '../widgets/animal_avatar.dart';
 
@@ -77,65 +79,69 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
 
     return Scaffold(
       backgroundColor: AppColors.appSkyBlue,
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24.0),
-          child: Column(
-            children: [
-              const Spacer(flex: 2),
-              // Panda Mascot
-              const AnimalAvatar(
-                avatarType: CommonKeys.idFriendPanda,
-                size: 190,
+      body: AnimatedKidBackground(
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24.0),
+            child: Column(
+              children: [
+                const Spacer(flex: 2),
+                // Panda Mascot
+                const KidIdle(
+                child: AnimalAvatar(
+                    avatarType: CommonKeys.idFriendPanda,
+                    size: 190,
+                  ),
               ),
-              const SizedBox(height: 32),
-              // Title
-              Text(
-                l10n.titleSplashAdventure,
-                textAlign: TextAlign.center,
-                style: AppTextStyles.splashTitle,
-              ),
-              const SizedBox(height: 12),
-              // Subtitle
-              Text(
-                l10n.subtitleSplash,
-                textAlign: TextAlign.center,
-                style: AppTextStyles.splashSubtitle,
-              ),
-              const SizedBox(height: 28),
-              // Progress Bar (Pill)
-              Container(
-                width: 150,
-                height: 14,
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(7),
+                const SizedBox(height: 32),
+                // Title
+                Text(
+                  l10n.titleSplashAdventure,
+                  textAlign: TextAlign.center,
+                  style: AppTextStyles.splashTitle,
                 ),
-                alignment: Alignment.centerLeft,
-                child: AnimatedBuilder(
-                  animation: _progressAnimation,
-                  builder: (context, child) {
-                    return FractionallySizedBox(
-                      widthFactor: _progressAnimation.value.clamp(0.0, 1.0),
-                      child: Container(
-                        height: 14,
-                        decoration: BoxDecoration(
-                          color: AppColors.progressYellow,
-                          borderRadius: BorderRadius.circular(7),
+                const SizedBox(height: 12),
+                // Subtitle
+                Text(
+                  l10n.subtitleSplash,
+                  textAlign: TextAlign.center,
+                  style: AppTextStyles.splashSubtitle,
+                ),
+                const SizedBox(height: 28),
+                // Progress Bar (Pill)
+                Container(
+                  width: 150,
+                  height: 14,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(7),
+                  ),
+                  alignment: Alignment.centerLeft,
+                  child: AnimatedBuilder(
+                    animation: _progressAnimation,
+                    builder: (context, child) {
+                      return FractionallySizedBox(
+                        widthFactor: _progressAnimation.value.clamp(0.0, 1.0),
+                        child: Container(
+                          height: 14,
+                          decoration: BoxDecoration(
+                            color: AppColors.progressYellow,
+                            borderRadius: BorderRadius.circular(7),
+                          ),
                         ),
-                      ),
-                    );
-                  },
+                      );
+                    },
+                  ),
                 ),
-              ),
-              const Spacer(flex: 3),
-              // Footer Caption
-              Text(
-                l10n.captionSplash,
-                style: AppTextStyles.splashCaption,
-              ),
-              const SizedBox(height: 32),
-            ],
+                const Spacer(flex: 3),
+                // Footer Caption
+                Text(
+                  l10n.captionSplash,
+                  style: AppTextStyles.splashCaption,
+                ),
+                const SizedBox(height: 32),
+              ],
+            ),
           ),
         ),
       ),

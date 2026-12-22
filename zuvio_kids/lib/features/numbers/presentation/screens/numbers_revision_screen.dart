@@ -6,6 +6,7 @@ import 'package:zuvio_kids/core/l10n/app_localizations.dart';
 import 'package:zuvio_kids/core/theme/app_text_styles.dart';
 import 'package:zuvio_kids/core/theme/app_theme_palette.dart';
 import 'package:zuvio_kids/core/utils/kid_sound_service.dart';
+import 'package:zuvio_kids/core/widgets/animated_kid_background.dart';
 import 'package:zuvio_kids/core/widgets/kid_button.dart';
 import 'package:zuvio_kids/core/widgets/reset_button.dart';
 import 'package:zuvio_kids/features/numbers/presentation/providers/numbers_provider.dart';
@@ -70,76 +71,78 @@ class _NumbersRevisionScreenState extends ConsumerState<NumbersRevisionScreen> {
       },
       child: Scaffold(
         backgroundColor: context.themePalette.scaffoldBackground,
-        body: SafeArea(
-          child: Column(
-            children: [
-              NumbersTopBar(
-                title: l10n.titleNumbersRevision,
-                isMuted: KidSoundService.instance.isMuted,
-                onToggleMute: () {
-                  setState(KidSoundService.instance.toggleMute);
-                },
-                onBack: _onFinish,
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppSizes.paddingL,
-                  vertical: AppSizes.paddingS,
+        body: AnimatedKidBackground(
+          child: SafeArea(
+            child: Column(
+              children: [
+                NumbersTopBar(
+                  title: l10n.titleNumbersRevision,
+                  isMuted: KidSoundService.instance.isMuted,
+                  onToggleMute: () {
+                    setState(KidSoundService.instance.toggleMute);
+                  },
+                  onBack: _onFinish,
                 ),
-                child: Text(
-                  state.isRevisionComplete
-                      ? l10n.successNumbersRevision
-                      : l10n.instructionNumbersRevision,
-                  textAlign: TextAlign.center,
-                  style: AppTextStyles.cardSubtitle,
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSizes.paddingL,
+                    vertical: AppSizes.paddingS,
+                  ),
+                  child: Text(
+                    state.isRevisionComplete
+                        ? l10n.successNumbersRevision
+                        : l10n.instructionNumbersRevision,
+                    textAlign: TextAlign.center,
+                    style: AppTextStyles.cardSubtitle,
+                  ),
                 ),
-              ),
-              Expanded(
-                child: Center(
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(
-                      maxWidth: AppSizes.maxContentWidth,
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: AppSizes.paddingM,
+                Expanded(
+                  child: Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(
+                        maxWidth: AppSizes.maxContentWidth,
                       ),
-                      child: NumberRevisionBoard(
-                        numbers: session.numbers,
-                        countedCount: state.revisedCount,
-                        onNumberTapped: (index) {
-                          KidSoundService.instance
-                              .speak(session.numbers[index].wordName);
-                          notifier.onRevisionNumberTapped(index);
-                        },
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AppSizes.paddingM,
+                        ),
+                        child: NumberRevisionBoard(
+                          numbers: session.numbers,
+                          countedCount: state.revisedCount,
+                          onNumberTapped: (index) {
+                            KidSoundService.instance
+                                .speak(session.numbers[index].wordName);
+                            notifier.onRevisionNumberTapped(index);
+                          },
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-              Padding(
-                padding: const EdgeInsets.all(AppSizes.paddingL),
-                child: Row(
-                  children: [
-                    ResetButton(
-                      tooltip: l10n.tooltipCountAgain,
-                      onPressed:
-                          state.revisedCount > 0 ? notifier.resetRevision : null,
-                    ),
-                    const SizedBox(width: AppSizes.gapM),
-                    Expanded(
-                      child: KidButton(
-                        label: state.isSessionCompleted
-                            ? l10n.btnNext
-                            : l10n.btnDone,
-                        showArrow: state.isSessionCompleted,
-                        onPressed: _onFinish,
+                Padding(
+                  padding: const EdgeInsets.all(AppSizes.paddingL),
+                  child: Row(
+                    children: [
+                      ResetButton(
+                        tooltip: l10n.tooltipCountAgain,
+                        onPressed:
+                            state.revisedCount > 0 ? notifier.resetRevision : null,
                       ),
-                    ),
-                  ],
+                      const SizedBox(width: AppSizes.gapM),
+                      Expanded(
+                        child: KidButton(
+                          label: state.isSessionCompleted
+                              ? l10n.btnNext
+                              : l10n.btnDone,
+                          showArrow: state.isSessionCompleted,
+                          onPressed: _onFinish,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

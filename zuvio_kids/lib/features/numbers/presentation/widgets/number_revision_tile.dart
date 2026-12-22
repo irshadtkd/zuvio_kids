@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:zuvio_kids/core/constants/app_colors.dart';
 import 'package:zuvio_kids/core/constants/common_keys.dart';
 import 'package:zuvio_kids/core/theme/app_text_styles.dart';
+import 'package:zuvio_kids/core/widgets/kid_idle.dart';
 
 /// Frog on a lily pad carrying one number on the revision board.
 /// - [isFaded]: the number has already been counted
@@ -98,10 +99,13 @@ class NumberRevisionTile extends StatelessWidget {
                 Positioned(
                   right: 0,
                   bottom: 0,
-                  child: Icon(
-                    Icons.touch_app_rounded,
-                    size: size * 0.34,
-                    color: AppColors.accent,
+                  child: KidIdle(
+                    lift: 8,
+                    child: Icon(
+                      Icons.touch_app_rounded,
+                      size: size * 0.34,
+                      color: AppColors.accent,
+                    ),
                   ),
                 ),
             ],

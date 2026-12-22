@@ -10,6 +10,7 @@ import 'package:zuvio_kids/core/theme/app_theme_palette.dart';
 import 'package:zuvio_kids/core/utils/kid_sound_service.dart';
 import 'package:zuvio_kids/core/widgets/animated_kid_background.dart';
 import 'package:zuvio_kids/core/widgets/floating_mascot.dart';
+import 'package:zuvio_kids/core/widgets/kid_back_button.dart';
 import '../providers/animals_provider.dart';
 import '../widgets/animal_ai_magic_overlay.dart';
 import '../widgets/animal_animated_illustration.dart';
@@ -126,8 +127,6 @@ class _AnimalsLearningScreenState extends ConsumerState<AnimalsLearningScreen> {
 
     return Scaffold(
       body: AnimatedKidBackground(
-        primaryColor: const Color(0xFFD6F0FD),
-        secondaryColor: const Color(0xFFEFF8FE),
         child: SafeArea(
         child: asyncState.when(
           loading: () => const Center(
@@ -177,36 +176,10 @@ class _AnimalsLearningScreenState extends ConsumerState<AnimalsLearningScreen> {
                   // ── Top Header Bar ──────────────────────────────────────────
                   Row(
                     children: [
-                      Semantics(
-                        button: true,
-                        label: l10n.btnBack,
-                        child: GestureDetector(
-                          onTap: () {
-                            KidSoundService.instance.stop();
-                            Navigator.pop(context);
-                          },
-                          child: Container(
-                            width: 50,
-                            height: 50,
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              shape: BoxShape.circle,
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.black.withValues(alpha: 0.08),
-                                  blurRadius: 8,
-                                  offset: const Offset(0, 3),
-                                ),
-                              ],
-                            ),
-                            child: const Icon(
-                              Icons.arrow_back_rounded,
-                              color: AppColors.navy,
-                              size: 26,
-                            ),
-                          ),
-                        ),
-                      ),
+                      KidBackButton(onTap: () {
+                          KidSoundService.instance.stop();
+                          Navigator.pop(context);
+                        }),
                       const SizedBox(width: 14),
 
                       // Step Dots Indicator

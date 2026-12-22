@@ -241,6 +241,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get themeMagicMeadowDesc => 'Fresh green playful meadow';
 
   @override
+  String get themeOceanSplash => 'Ocean Splash';
+
+  @override
+  String get themeOceanSplashDesc => 'Swim with happy fish';
+
+  @override
+  String get themeStarrySpace => 'Starry Space';
+
+  @override
+  String get themeStarrySpaceDesc => 'Fly a rocket to the stars';
+
+  @override
   String get themeSelected => 'Active';
 
   @override

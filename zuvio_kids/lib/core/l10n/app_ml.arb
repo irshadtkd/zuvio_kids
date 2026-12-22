@@ -394,6 +394,26 @@
     "description": "Description of the green meadow theme"
   },
 
+  "themeOceanSplash": "ഓഷ്യൻ സ്പ്ലാഷ്",
+  "@themeOceanSplash": {
+    "description": "Name of the underwater theme"
+  },
+
+  "themeOceanSplashDesc": "മീനുകൾക്കൊപ്പം നീന്താം",
+  "@themeOceanSplashDesc": {
+    "description": "Description of the underwater theme"
+  },
+
+  "themeStarrySpace": "സ്റ്റാറി സ്പേസ്",
+  "@themeStarrySpace": {
+    "description": "Name of the outer space theme"
+  },
+
+  "themeStarrySpaceDesc": "നക്ഷത്രങ്ങളിലേക്ക് പറക്കാം",
+  "@themeStarrySpaceDesc": {
+    "description": "Description of the outer space theme"
+  },
+
   "themeSelected": "സജീവം",
   "@themeSelected": {
     "description": "Label indicating which theme is currently selected"

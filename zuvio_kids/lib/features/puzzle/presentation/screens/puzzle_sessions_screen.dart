@@ -91,8 +91,6 @@ class _PuzzleSessionsScreenState extends ConsumerState<PuzzleSessionsScreen> {
 
     return Scaffold(
       body: AnimatedKidBackground(
-        primaryColor: const Color(0xFFD8F1FE),
-        secondaryColor: const Color(0xFFF1F9FE),
         child: SafeArea(
         child: puzzleAsync.when(
           loading: () => const Center(

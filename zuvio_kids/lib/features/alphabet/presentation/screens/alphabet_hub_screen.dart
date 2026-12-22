@@ -5,6 +5,8 @@ import 'package:zuvio_kids/core/constants/app_routes.dart';
 import 'package:zuvio_kids/core/l10n/app_localizations.dart';
 import 'package:zuvio_kids/core/theme/app_text_styles.dart';
 import 'package:zuvio_kids/core/widgets/animated_kid_background.dart';
+import 'package:zuvio_kids/core/widgets/kid_back_button.dart';
+import 'package:zuvio_kids/core/widgets/kid_play_card.dart';
 import 'package:zuvio_kids/features/alphabet/presentation/providers/alphabet_provider.dart';
 import 'package:zuvio_kids/features/alphabet/presentation/widgets/session_card.dart';
 import 'package:zuvio_kids/features/home/presentation/widgets/star_badge.dart';
@@ -28,8 +30,6 @@ class AlphabetHubScreen extends ConsumerWidget {
 
     return Scaffold(
       body: AnimatedKidBackground(
-        primaryColor: const Color(0xFFD8F1FE),
-        secondaryColor: const Color(0xFFF1F9FE),
         child: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
@@ -39,33 +39,7 @@ class AlphabetHubScreen extends ConsumerWidget {
               // ── Top Bar: Back Button + Title + Star Badge ─────────────────
               Row(
                 children: [
-                  Semantics(
-                    button: true,
-                    label: l10n.btnBack,
-                    child: GestureDetector(
-                      onTap: () => Navigator.pop(context),
-                      child: Container(
-                        width: 52,
-                        height: 52,
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          shape: BoxShape.circle,
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withValues(alpha: 0.06),
-                              blurRadius: 8,
-                              offset: const Offset(0, 3),
-                            ),
-                          ],
-                        ),
-                        child: const Icon(
-                          Icons.arrow_back_rounded,
-                          color: AppColors.navy,
-                          size: 26,
-                        ),
-                      ),
-                    ),
-                  ),
+                  KidBackButton(onTap: () => Navigator.pop(context)),
                   const SizedBox(width: 16),
                   Expanded(
                     child: Text(
@@ -101,16 +75,21 @@ class AlphabetHubScreen extends ConsumerWidget {
                         itemCount: sessions.length,
                         itemBuilder: (context, index) {
                           final session = sessions[index];
-                          return SessionCard(
-                            session: session,
-                            onTap: () {
-                              notifier.selectSession(session.id);
-                              Navigator.pushNamed(
-                                context,
-                                AppRoutes.alphabetLearning,
-                              );
-                            },
-                          );
+                          return KidPlayCard(
+                        index: index,
+                        isLocked: session.isLocked,
+                        isCompleted: session.isCompleted,
+                        child: SessionCard(
+                              session: session,
+                              onTap: () {
+                                notifier.selectSession(session.id);
+                                Navigator.pushNamed(
+                                  context,
+                                  AppRoutes.alphabetLearning,
+                                );
+                              },
+                            ),
+                      );
                         },
                       ),
               ),

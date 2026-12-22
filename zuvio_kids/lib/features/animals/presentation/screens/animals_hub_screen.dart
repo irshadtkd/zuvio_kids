@@ -7,6 +7,9 @@ import 'package:zuvio_kids/core/errors/error_handler.dart';
 import 'package:zuvio_kids/core/l10n/app_localizations.dart';
 import 'package:zuvio_kids/core/theme/app_text_styles.dart';
 import 'package:zuvio_kids/core/widgets/animated_kid_background.dart';
+import 'package:zuvio_kids/core/widgets/kid_back_button.dart';
+import 'package:zuvio_kids/core/widgets/kid_bounce.dart';
+import 'package:zuvio_kids/core/widgets/kid_play_card.dart';
 import 'package:zuvio_kids/features/home/presentation/widgets/star_badge.dart';
 import '../providers/animals_provider.dart';
 import '../widgets/animal_session_card.dart';
@@ -23,8 +26,6 @@ class AnimalsHubScreen extends ConsumerWidget {
 
     return Scaffold(
       body: AnimatedKidBackground(
-        primaryColor: const Color(0xFFD8F1FE),
-        secondaryColor: const Color(0xFFF1F9FE),
         child: SafeArea(
         child: asyncState.when(
           loading: () => const Center(
@@ -55,33 +56,7 @@ class AnimalsHubScreen extends ConsumerWidget {
                   // ── Top Bar: Back Button + Title + Star Badge ───────────────
                   Row(
                     children: [
-                      Semantics(
-                        button: true,
-                        label: l10n.btnBack,
-                        child: GestureDetector(
-                          onTap: () => Navigator.pop(context),
-                          child: Container(
-                            width: 52,
-                            height: 52,
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              shape: BoxShape.circle,
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.black.withValues(alpha: 0.08),
-                                  blurRadius: 10,
-                                  offset: const Offset(0, 3),
-                                ),
-                              ],
-                            ),
-                            child: const Icon(
-                              Icons.arrow_back_rounded,
-                              color: AppColors.navy,
-                              size: 26,
-                            ),
-                          ),
-                        ),
-                      ),
+                      KidBackButton(onTap: () => Navigator.pop(context)),
                       const SizedBox(width: 16),
                       Expanded(
                         child: Text(
@@ -116,89 +91,96 @@ class AnimalsHubScreen extends ConsumerWidget {
                       itemCount: sessions.length,
                       itemBuilder: (context, index) {
                         final session = sessions[index];
-                        return AnimalSessionCard(
-                          session: session,
-                          onTap: () {
-                            ref
-                                .read(animalsNotifierProvider.notifier)
-                                .selectSession(session.id);
-                            Navigator.pushNamed(
-                              context,
-                              AppRoutes.animalsLearning,
-                            );
-                          },
-                        );
+                        return KidPlayCard(
+                        index: index,
+                        isLocked: session.isLocked,
+                        isCompleted: session.isCompleted,
+                        child: AnimalSessionCard(
+                            session: session,
+                            onTap: () {
+                              ref
+                                  .read(animalsNotifierProvider.notifier)
+                                  .selectSession(session.id);
+                              Navigator.pushNamed(
+                                context,
+                                AppRoutes.animalsLearning,
+                              );
+                            },
+                          ),
+                      );
                       },
                     ),
                   ),
                   const SizedBox(height: 12),
 
                   // ── Sound Quiz Mini-Game Banner ────────────────────────────
-                  GestureDetector(
-                    onTap: () =>
-                        Navigator.pushNamed(context, AppRoutes.animalsQuiz),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 18,
-                        vertical: 14,
-                      ),
-                      decoration: BoxDecoration(
-                        gradient: const LinearGradient(
-                          colors: [AppColors.accent, AppColors.starYellow],
+                  KidBounce(
+                    child: GestureDetector(
+                      onTap: () =>
+                          Navigator.pushNamed(context, AppRoutes.animalsQuiz),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 18,
+                          vertical: 14,
                         ),
-                        borderRadius: BorderRadius.circular(24),
-                        boxShadow: [
-                          BoxShadow(
-                            color: AppColors.accent.withValues(alpha: 0.3),
-                            blurRadius: 10,
-                            offset: const Offset(0, 4),
+                        decoration: BoxDecoration(
+                          gradient: const LinearGradient(
+                            colors: [AppColors.accent, AppColors.starYellow],
                           ),
-                        ],
-                      ),
-                      child: Row(
-                        children: [
-                          Container(
-                            width: 48,
-                            height: 48,
-                            decoration: const BoxDecoration(
-                              color: Colors.white,
-                              shape: BoxShape.circle,
+                          borderRadius: BorderRadius.circular(24),
+                          boxShadow: [
+                            BoxShadow(
+                              color: AppColors.accent.withValues(alpha: 0.3),
+                              blurRadius: 10,
+                              offset: const Offset(0, 4),
                             ),
-                            child: const Center(
-                              child: Text('🔊', style: TextStyle(fontSize: 24)),
+                          ],
+                        ),
+                        child: Row(
+                          children: [
+                            Container(
+                              width: 48,
+                              height: 48,
+                              decoration: const BoxDecoration(
+                                color: Colors.white,
+                                shape: BoxShape.circle,
+                              ),
+                              child: const Center(
+                                child: Text('🔊', style: TextStyle(fontSize: 24)),
+                              ),
                             ),
-                          ),
-                          const SizedBox(width: 14),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  l10n.animalsQuizTitle,
-                                  style: AppTextStyles.base.copyWith(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w900,
-                                    color: AppColors.navy,
+                            const SizedBox(width: 14),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    l10n.animalsQuizTitle,
+                                    style: AppTextStyles.base.copyWith(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w900,
+                                      color: AppColors.navy,
+                                    ),
                                   ),
-                                ),
-                                const SizedBox(height: 2),
-                                Text(
-                                  l10n.animalsQuizHint,
-                                  style: AppTextStyles.base.copyWith(
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.w700,
-                                    color: AppColors.navy.withValues(alpha: 0.7),
+                                  const SizedBox(height: 2),
+                                  Text(
+                                    l10n.animalsQuizHint,
+                                    style: AppTextStyles.base.copyWith(
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w700,
+                                      color: AppColors.navy.withValues(alpha: 0.7),
+                                    ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
-                          ),
-                          const Icon(
-                            Icons.play_circle_fill_rounded,
-                            color: AppColors.navy,
-                            size: 32,
-                          ),
-                        ],
+                            const Icon(
+                              Icons.play_circle_fill_rounded,
+                              color: AppColors.navy,
+                              size: 32,
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),

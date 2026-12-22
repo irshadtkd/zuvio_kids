@@ -245,6 +245,18 @@ class AppLocalizationsMl extends AppLocalizations {
   String get themeMagicMeadowDesc => 'പച്ചപ്പ് നിറഞ്ഞ പുൽമേട്';
 
   @override
+  String get themeOceanSplash => 'ഓഷ്യൻ സ്പ്ലാഷ്';
+
+  @override
+  String get themeOceanSplashDesc => 'മീനുകൾക്കൊപ്പം നീന്താം';
+
+  @override
+  String get themeStarrySpace => 'സ്റ്റാറി സ്പേസ്';
+
+  @override
+  String get themeStarrySpaceDesc => 'നക്ഷത്രങ്ങളിലേക്ക് പറക്കാം';
+
+  @override
   String get themeSelected => 'സജീവം';
 
   @override

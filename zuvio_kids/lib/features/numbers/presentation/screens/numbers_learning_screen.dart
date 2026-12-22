@@ -5,6 +5,7 @@ import 'package:zuvio_kids/core/constants/app_routes.dart';
 import 'package:zuvio_kids/core/l10n/app_localizations.dart';
 import 'package:zuvio_kids/core/theme/app_theme_palette.dart';
 import 'package:zuvio_kids/core/utils/kid_sound_service.dart';
+import 'package:zuvio_kids/core/widgets/animated_kid_background.dart';
 import 'package:zuvio_kids/features/numbers/presentation/providers/numbers_provider.dart';
 import 'package:zuvio_kids/features/numbers/presentation/providers/numbers_state.dart';
 import 'package:zuvio_kids/features/numbers/presentation/widgets/number_discover_step_view.dart';
@@ -48,105 +49,107 @@ class _NumbersLearningScreenState extends ConsumerState<NumbersLearningScreen> {
 
     return Scaffold(
       backgroundColor: context.themePalette.scaffoldBackground,
-      body: SafeArea(
-        child: asyncState.when(
-          loading: () => const Center(
-            child: CircularProgressIndicator(color: AppColors.navy),
-          ),
-          error: (error, _) => Center(
-            child: Text(
-              '$error',
-              style: const TextStyle(color: AppColors.navy),
+      body: AnimatedKidBackground(
+        child: SafeArea(
+          child: asyncState.when(
+            loading: () => const Center(
+              child: CircularProgressIndicator(color: AppColors.navy),
             ),
-          ),
-          data: (state) {
-            final activeSession = state.activeSession;
-            final currentNumber = state.currentNumber;
-
-            if (activeSession == null || currentNumber == null) {
-              return Center(
-                child: TextButton(
-                  onPressed: () => Navigator.pop(context),
-                  child: Text(l10n.btnBack),
-                ),
-              );
-            }
-
-            final notifier = ref.read(numbersNotifierProvider.notifier);
-
-            // Step Title depends on currentStep
-            final String stepTitle;
-            switch (state.currentStep) {
-              case 0:
-                stepTitle = l10n.meetTheNumber;
-                break;
-              case 1:
-                stepTitle = l10n.traceTheNumber;
-                break;
-              case 2:
-              default:
-                stepTitle = l10n.findTheNumber;
-                break;
-            }
-
-            return Column(
-              children: [
-                // ── Top Bar ────────────────────────────────────────────────
-                NumbersTopBar(
-                  title: stepTitle,
-                  isMuted: KidSoundService.instance.isMuted,
-                  onToggleMute: () {
-                    setState(KidSoundService.instance.toggleMute);
-                  },
-                  onBack: () {
-                    notifier.exitToHub();
-                    Navigator.pop(context);
-                  },
-                ),
-
-                // ── Step Progress Pills ────────────────────────────────────
-                NumbersStepPills(
-                  totalItems: activeSession.numbers.length,
-                  currentIndex: state.currentNumberIndex,
-                ),
-
-                // ── Step View Body ─────────────────────────────────────────
-                Expanded(
-                  child: AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 250),
-                    child: switch (state.currentStep) {
-                      0 => NumberDiscoverStepView(
-                          key: ValueKey(
-                              'discover_${currentNumber.value}'),
-                          number: currentNumber,
-                          onNext: notifier.nextStep,
-                        ),
-                      1 => NumberPracticeStepView(
-                          key: ValueKey(
-                              'practice_${currentNumber.value}'),
-                          number: currentNumber,
-                          isTracingDone: state.isTracingComplete,
-                          onTracingDone: notifier.markTracingComplete,
-                          onResetTracing: notifier.resetTracing,
-                          onNext: notifier.nextStep,
-                          friendAvatar: friendAvatar,
-                        ),
-                      2 => NumberPlayStepView(
-                          key: ValueKey('play_${currentNumber.value}'),
-                          number: currentNumber,
-                          selectedAnswer: state.selectedQuizAnswer,
-                          isCorrect: state.isAnswerCorrect,
-                          onAnswerSelected: notifier.onQuizAnswerTapped,
-                          onNext: notifier.nextStep,
-                          friendAvatar: friendAvatar,
-                        ),
-                      _ => const SizedBox.shrink(),
+            error: (error, _) => Center(
+              child: Text(
+                '$error',
+                style: const TextStyle(color: AppColors.navy),
+              ),
+            ),
+            data: (state) {
+              final activeSession = state.activeSession;
+              final currentNumber = state.currentNumber;
+  
+              if (activeSession == null || currentNumber == null) {
+                return Center(
+                  child: TextButton(
+                    onPressed: () => Navigator.pop(context),
+                    child: Text(l10n.btnBack),
+                  ),
+                );
+              }
+  
+              final notifier = ref.read(numbersNotifierProvider.notifier);
+  
+              // Step Title depends on currentStep
+              final String stepTitle;
+              switch (state.currentStep) {
+                case 0:
+                  stepTitle = l10n.meetTheNumber;
+                  break;
+                case 1:
+                  stepTitle = l10n.traceTheNumber;
+                  break;
+                case 2:
+                default:
+                  stepTitle = l10n.findTheNumber;
+                  break;
+              }
+  
+              return Column(
+                children: [
+                  // ── Top Bar ────────────────────────────────────────────────
+                  NumbersTopBar(
+                    title: stepTitle,
+                    isMuted: KidSoundService.instance.isMuted,
+                    onToggleMute: () {
+                      setState(KidSoundService.instance.toggleMute);
+                    },
+                    onBack: () {
+                      notifier.exitToHub();
+                      Navigator.pop(context);
                     },
                   ),
-                ),
-              ],
-            );
-          },
+  
+                  // ── Step Progress Pills ────────────────────────────────────
+                  NumbersStepPills(
+                    totalItems: activeSession.numbers.length,
+                    currentIndex: state.currentNumberIndex,
+                  ),
+  
+                  // ── Step View Body ─────────────────────────────────────────
+                  Expanded(
+                    child: AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 250),
+                      child: switch (state.currentStep) {
+                        0 => NumberDiscoverStepView(
+                            key: ValueKey(
+                                'discover_${currentNumber.value}'),
+                            number: currentNumber,
+                            onNext: notifier.nextStep,
+                          ),
+                        1 => NumberPracticeStepView(
+                            key: ValueKey(
+                                'practice_${currentNumber.value}'),
+                            number: currentNumber,
+                            isTracingDone: state.isTracingComplete,
+                            onTracingDone: notifier.markTracingComplete,
+                            onResetTracing: notifier.resetTracing,
+                            onNext: notifier.nextStep,
+                            friendAvatar: friendAvatar,
+                          ),
+                        2 => NumberPlayStepView(
+                            key: ValueKey('play_${currentNumber.value}'),
+                            number: currentNumber,
+                            selectedAnswer: state.selectedQuizAnswer,
+                            isCorrect: state.isAnswerCorrect,
+                            onAnswerSelected: notifier.onQuizAnswerTapped,
+                            onNext: notifier.nextStep,
+                            friendAvatar: friendAvatar,
+                          ),
+                        _ => const SizedBox.shrink(),
+                      },
+                    ),
+                  ),
+                ],
+              );
+            },
+          ),
         ),
       ),
     );

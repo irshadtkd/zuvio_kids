@@ -8,8 +8,10 @@ import 'package:zuvio_kids/core/l10n/app_localizations.dart';
 import 'package:zuvio_kids/core/theme/app_text_styles.dart';
 import 'package:zuvio_kids/core/theme/app_theme_palette.dart';
 import 'package:zuvio_kids/core/utils/kid_sound_service.dart';
+import 'package:zuvio_kids/core/widgets/animated_kid_background.dart';
 import 'package:zuvio_kids/core/widgets/kid_button.dart';
 import 'package:zuvio_kids/core/widgets/kid_confetti_overlay.dart';
+import 'package:zuvio_kids/core/widgets/kid_idle.dart';
 import 'package:zuvio_kids/features/achievements/presentation/providers/achievements_provider.dart';
 import 'package:zuvio_kids/features/alphabet/presentation/providers/alphabet_provider.dart';
 import 'package:zuvio_kids/features/onboarding/presentation/providers/onboarding_provider.dart';
@@ -113,135 +115,139 @@ class _AlphabetCongratulationsScreenState
 
     return Scaffold(
       backgroundColor: context.themePalette.scaffoldBackground,
-      body: Stack(
-        children: [
-          SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              // ── Header Title ("Great job, Mia!") ──────────────────────────
-              Text(
-                l10n.congratsTitle(childName),
-                textAlign: TextAlign.center,
-                style: AppTextStyles.splashTitle.copyWith(
-                  fontSize: 34,
-                  fontWeight: FontWeight.w900,
-                  color: AppColors.navy,
+      body: AnimatedKidBackground(
+        child: Stack(
+          children: [
+            SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                // ── Header Title ("Great job, Mia!") ──────────────────────────
+                Text(
+                  l10n.congratsTitle(childName),
+                  textAlign: TextAlign.center,
+                  style: AppTextStyles.splashTitle.copyWith(
+                    fontSize: 34,
+                    fontWeight: FontWeight.w900,
+                    color: AppColors.navy,
+                  ),
                 ),
+  
+                // ── 3 Big Stars Row ───────────────────────────────────────────
+                ScaleTransition(
+                  scale: CurvedAnimation(
+                    parent: _sparkleController,
+                    curve: Curves.elasticOut,
+                  ),
+                  child: const Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      _BigStar(size: 72, rotation: -0.15),
+                      SizedBox(width: 8),
+                      _BigStar(size: 96, rotation: 0.0),
+                      SizedBox(width: 8),
+                      _BigStar(size: 72, rotation: 0.15),
+                    ],
+                  ),
+                ),
+  
+                // ── Big Cartoon Friend Avatar ─────────────────────────────────
+                KidIdle(
+                child: AnimalAvatar(
+                    avatarType: friendAvatar,
+                    size: 140,
+                  ),
               ),
-
-              // ── 3 Big Stars Row ───────────────────────────────────────────
-              ScaleTransition(
-                scale: CurvedAnimation(
-                  parent: _sparkleController,
-                  curve: Curves.elasticOut,
-                ),
-                child: const Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.end,
+  
+                // ── Stars Earned Pill Badge & Level Status ─────────────────────
+                Column(
                   children: [
-                    _BigStar(size: 72, rotation: -0.15),
-                    SizedBox(width: 8),
-                    _BigStar(size: 96, rotation: 0.0),
-                    SizedBox(width: 8),
-                    _BigStar(size: 72, rotation: 0.15),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 28,
+                        vertical: 14,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(30),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.06),
+                            blurRadius: 10,
+                            offset: const Offset(0, 4),
+                          ),
+                        ],
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(
+                            Icons.star_rounded,
+                            color: AppColors.starYellow,
+                            size: 28,
+                          ),
+                          const SizedBox(width: 8),
+                          Text(
+                            l10n.starsEarnedBadge,
+                            style: AppTextStyles.base.copyWith(
+                              fontSize: 20,
+                              fontWeight: FontWeight.w900,
+                              color: AppColors.navy,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+  
+                    // Subtitle ("Session 1 done. Session 2 is unlocked!")
+                    Text(
+                      isAllDone
+                          ? l10n.allSessionsComplete
+                          : l10n.sessionCompleteUnlocked(
+                              sessionNum.toString(),
+                              nextSessionNum.toString(),
+                            ),
+                      textAlign: TextAlign.center,
+                      style: AppTextStyles.base.copyWith(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w800,
+                        color: AppColors.navy,
+                      ),
+                    ),
                   ],
                 ),
-              ),
-
-              // ── Big Cartoon Friend Avatar ─────────────────────────────────
-              AnimalAvatar(
-                avatarType: friendAvatar,
-                size: 140,
-              ),
-
-              // ── Stars Earned Pill Badge & Level Status ─────────────────────
-              Column(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 28,
-                      vertical: 14,
+  
+                // ── Bottom Action Buttons ─────────────────────────────────────
+                Column(
+                  children: [
+                    // Green Next Level Button
+                    KidButton(
+                      label: l10n.btnNextLevel,
+                      onPressed: () => _onNextLevel(context, ref),
                     ),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(30),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.06),
-                          blurRadius: 10,
-                          offset: const Offset(0, 4),
-                        ),
-                      ],
+                    const SizedBox(height: 14),
+  
+                    // Yellow Play Again Button
+                    KidButton(
+                      label: l10n.btnPlayAgain,
+                      showArrow: false,
+                      backgroundColor: context.themePalette.highlight,
+                      onPressed: () => _onPlayAgain(context, ref),
                     ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const Icon(
-                          Icons.star_rounded,
-                          color: AppColors.starYellow,
-                          size: 28,
-                        ),
-                        const SizedBox(width: 8),
-                        Text(
-                          l10n.starsEarnedBadge,
-                          style: AppTextStyles.base.copyWith(
-                            fontSize: 20,
-                            fontWeight: FontWeight.w900,
-                            color: AppColors.navy,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-
-                  // Subtitle ("Session 1 done. Session 2 is unlocked!")
-                  Text(
-                    isAllDone
-                        ? l10n.allSessionsComplete
-                        : l10n.sessionCompleteUnlocked(
-                            sessionNum.toString(),
-                            nextSessionNum.toString(),
-                          ),
-                    textAlign: TextAlign.center,
-                    style: AppTextStyles.base.copyWith(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.navy,
-                    ),
-                  ),
-                ],
-              ),
-
-              // ── Bottom Action Buttons ─────────────────────────────────────
-              Column(
-                children: [
-                  // Green Next Level Button
-                  KidButton(
-                    label: l10n.btnNextLevel,
-                    onPressed: () => _onNextLevel(context, ref),
-                  ),
-                  const SizedBox(height: 14),
-
-                  // Yellow Play Again Button
-                  KidButton(
-                    label: l10n.btnPlayAgain,
-                    showArrow: false,
-                    backgroundColor: context.themePalette.highlight,
-                    onPressed: () => _onPlayAgain(context, ref),
-                  ),
-                ],
-              ),
-            ],
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
+        KidConfettiOverlay(key: _confettiKey),
+      ],
+    ),
       ),
-      KidConfettiOverlay(key: _confettiKey),
-    ],
-  ),
 );
   }
 }

@@ -5,8 +5,10 @@ import 'package:zuvio_kids/core/l10n/app_localizations.dart';
 import 'package:zuvio_kids/core/theme/app_text_styles.dart';
 import 'package:zuvio_kids/core/theme/app_theme_mode.dart';
 import 'package:zuvio_kids/core/theme/app_theme_palette.dart';
+import 'package:zuvio_kids/core/widgets/kid_bounce.dart';
+import 'package:zuvio_kids/core/widgets/kid_scene_painter.dart';
 
-/// Interactive modal dialog allowing kids to choose between the 3 UI themes.
+/// Interactive modal dialog allowing kids to choose between the UI themes.
 /// Layer: Presentation Widget
 class ThemeSelectionDialog extends StatelessWidget {
   const ThemeSelectionDialog({
@@ -22,6 +24,33 @@ class ThemeSelectionDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final currentPalette = context.themePalette;
+    final options = [
+      (
+        mode: AppThemeMode.sunnySky,
+        title: l10n.themeSunnySky,
+        description: l10n.themeSunnySkyDesc,
+      ),
+      (
+        mode: AppThemeMode.candyCarnival,
+        title: l10n.themeCandyCarnival,
+        description: l10n.themeCandyCarnivalDesc,
+      ),
+      (
+        mode: AppThemeMode.magicMeadow,
+        title: l10n.themeMagicMeadow,
+        description: l10n.themeMagicMeadowDesc,
+      ),
+      (
+        mode: AppThemeMode.oceanSplash,
+        title: l10n.themeOceanSplash,
+        description: l10n.themeOceanSplashDesc,
+      ),
+      (
+        mode: AppThemeMode.starrySpace,
+        title: l10n.themeStarrySpace,
+        description: l10n.themeStarrySpaceDesc,
+      ),
+    ];
 
     return Dialog(
       backgroundColor: Colors.transparent,
@@ -94,54 +123,29 @@ class ThemeSelectionDialog extends StatelessWidget {
             ),
             const SizedBox(height: 20),
 
-            // 3 Theme Option Cards
-            _ThemeOptionCard(
-              mode: AppThemeMode.sunnySky,
-              title: l10n.themeSunnySky,
-              description: l10n.themeSunnySkyDesc,
-              isSelected: currentMode == AppThemeMode.sunnySky,
-              colors: const [
-                AppColors.appSkyBlue,
-                AppColors.primary,
-                AppColors.kidGreen,
-                AppColors.cardYellow,
-              ],
-              onTap: () => onThemeSelected(AppThemeMode.sunnySky),
-              l10n: l10n,
+            // Theme Option Cards
+            Flexible(
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    for (final option in options)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: KidBounce(
+                          child: _ThemeOptionCard(
+                            mode: option.mode,
+                            title: option.title,
+                            description: option.description,
+                            isSelected: currentMode == option.mode,
+                            onTap: () => onThemeSelected(option.mode),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
             ),
-            const SizedBox(height: 12),
-
-            _ThemeOptionCard(
-              mode: AppThemeMode.candyCarnival,
-              title: l10n.themeCandyCarnival,
-              description: l10n.themeCandyCarnivalDesc,
-              isSelected: currentMode == AppThemeMode.candyCarnival,
-              colors: const [
-                AppColors.candyPinkBg,
-                AppColors.candyPrimary,
-                AppColors.candyButton,
-                AppColors.candyYellow,
-              ],
-              onTap: () => onThemeSelected(AppThemeMode.candyCarnival),
-              l10n: l10n,
-            ),
-            const SizedBox(height: 12),
-
-            _ThemeOptionCard(
-              mode: AppThemeMode.magicMeadow,
-              title: l10n.themeMagicMeadow,
-              description: l10n.themeMagicMeadowDesc,
-              isSelected: currentMode == AppThemeMode.magicMeadow,
-              colors: const [
-                AppColors.meadowGreenBg,
-                AppColors.meadowPrimary,
-                AppColors.meadowButton,
-                AppColors.meadowYellow,
-              ],
-              onTap: () => onThemeSelected(AppThemeMode.magicMeadow),
-              l10n: l10n,
-            ),
-            const SizedBox(height: 20),
+            const SizedBox(height: 8),
 
             // Done Button
             SizedBox(
@@ -180,22 +184,19 @@ class _ThemeOptionCard extends StatelessWidget {
     required this.title,
     required this.description,
     required this.isSelected,
-    required this.colors,
     required this.onTap,
-    required this.l10n,
   });
 
   final AppThemeMode mode;
   final String title;
   final String description;
   final bool isSelected;
-  final List<Color> colors;
   final VoidCallback onTap;
-  final AppLocalizations l10n;
 
   @override
   Widget build(BuildContext context) {
-    final activeColor = colors[1];
+    final palette = AppThemePalette.fromMode(mode);
+    final activeColor = palette.primary;
 
     return InkWell(
       onTap: onTap,
@@ -224,47 +225,17 @@ class _ThemeOptionCard extends StatelessWidget {
         ),
         child: Row(
           children: [
-            // Visual Palette Circles Preview
-            Container(
-              width: 58,
-              height: 58,
-              decoration: BoxDecoration(
-                color: colors[0],
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(
-                  color: Colors.white,
-                  width: 2,
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.06),
-                    blurRadius: 6,
-                    offset: const Offset(0, 2),
+            // Tiny picture of the theme
+            ClipRRect(
+              borderRadius: BorderRadius.circular(16),
+              child: ColoredBox(
+                color: palette.scaffoldBackground,
+                child: CustomPaint(
+                  size: const Size.square(64),
+                  painter: KidScenePainter(
+                    mode: mode,
+                    animation: const AlwaysStoppedAnimation(0.27),
                   ),
-                ],
-              ),
-              child: Center(
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Container(
-                      width: 14,
-                      height: 14,
-                      decoration: BoxDecoration(
-                        color: colors[1],
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-                    const SizedBox(width: 4),
-                    Container(
-                      width: 14,
-                      height: 14,
-                      decoration: BoxDecoration(
-                        color: colors[2],
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-                  ],
                 ),
               ),
             ),

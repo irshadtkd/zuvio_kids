@@ -394,6 +394,26 @@
     "description": "Description of the green meadow theme"
   },
 
+  "themeOceanSplash": "Ocean Splash",
+  "@themeOceanSplash": {
+    "description": "Name of the underwater theme"
+  },
+
+  "themeOceanSplashDesc": "Swim with happy fish",
+  "@themeOceanSplashDesc": {
+    "description": "Description of the underwater theme"
+  },
+
+  "themeStarrySpace": "Starry Space",
+  "@themeStarrySpace": {
+    "description": "Name of the outer space theme"
+  },
+
+  "themeStarrySpaceDesc": "Fly a rocket to the stars",
+  "@themeStarrySpaceDesc": {
+    "description": "Description of the outer space theme"
+  },
+
   "themeSelected": "Active",
   "@themeSelected": {
     "description": "Label indicating which theme is currently selected"
