@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zuvio_kids/core/constants/app_colors.dart';
 import 'package:zuvio_kids/core/constants/app_routes.dart';
 import 'package:zuvio_kids/core/constants/common_keys.dart';
+import 'package:zuvio_kids/core/extensions/responsive_extension.dart';
 import 'package:zuvio_kids/core/l10n/app_localizations.dart';
 import 'package:zuvio_kids/core/utils/kid_sound_service.dart';
 import 'package:zuvio_kids/core/widgets/animated_kid_background.dart';
@@ -226,8 +227,16 @@ class _PuzzleSessionsScreenState extends ConsumerState<PuzzleSessionsScreen> {
                       ),
                       child: LayoutBuilder(
                         builder: (context, constraints) {
+                          // Tablets have room for bigger pieces, as long as
+                          // both rows and their headings still fit
+                          final heightFit = (constraints.maxHeight - 110) / 1.92;
+                          final maxSlot = context.kidLayout(
+                            phone: 96.0,
+                            upright: heightFit.clamp(96.0, 140.0),
+                            sideways: heightFit.clamp(96.0, 140.0),
+                          );
                           final slotSize = ((constraints.maxWidth - 32) / 3)
-                              .clamp(72.0, 96.0);
+                              .clamp(72.0, maxSlot);
 
                           return SingleChildScrollView(
                             physics: const BouncingScrollPhysics(),

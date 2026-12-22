@@ -160,6 +160,9 @@ lib/
   animations: `AnimatedKidBackground` (themed scenery), `KidIdle` (endless bob),
   `KidPopIn` (entrance), `KidBounce` (squish on touch), `KidPlayCard` (session
   cards), `KidAnswerReaction` (quiz answers), `KidProgressTrail`, `KidBackButton`.
+- Tablets and iPads: `KidScreenScaler` enlarges the whole app, so size widgets
+  for a phone and use `context.kidLayout(...)` to change column counts. Use
+  `KidFitGrid` when every tile should be visible without scrolling.
 - Endless animations must check `KidMotion.canLoop(context)` so they respect
   reduced-motion settings and do not hang widget tests.
 

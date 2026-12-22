@@ -8,6 +8,7 @@ import 'core/providers/app_theme_provider.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/app_theme_mode.dart';
+import 'core/widgets/kid_screen_scaler.dart';
 import 'core/widgets/kid_touch_sparkles.dart';
 
 void main() {
@@ -47,9 +48,10 @@ class ZuvioKidsApp extends ConsumerWidget {
       initialRoute: '/',
       onGenerateRoute: AppRouter.onGenerateRoute,
 
-      // ── Stars wherever the child touches ───────────────────────────
-      builder: (context, child) =>
-          KidTouchSparkles(child: child ?? const SizedBox.shrink()),
+      // ── Tablet scaling + stars wherever the child touches ──────────
+      builder: (context, child) => KidScreenScaler(
+        child: KidTouchSparkles(child: child ?? const SizedBox.shrink()),
+      ),
     );
   }
 }

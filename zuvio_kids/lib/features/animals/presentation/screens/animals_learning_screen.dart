@@ -127,6 +127,8 @@ class _AnimalsLearningScreenState extends ConsumerState<AnimalsLearningScreen> {
 
     return Scaffold(
       body: AnimatedKidBackground(
+        // The AI Magic overlay covers the full width; the lesson is centred below
+        maxContentWidth: double.infinity,
         child: SafeArea(
         child: asyncState.when(
           loading: () => const Center(
@@ -166,343 +168,350 @@ class _AnimalsLearningScreenState extends ConsumerState<AnimalsLearningScreen> {
 
             return Stack(
               children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSizes.paddingL,
-                    vertical: AppSizes.paddingM,
-                  ),
-                  child: Column(
-                children: [
-                  // ── Top Header Bar ──────────────────────────────────────────
-                  Row(
-                    children: [
-                      KidBackButton(onTap: () {
-                          KidSoundService.instance.stop();
-                          Navigator.pop(context);
-                        }),
-                      const SizedBox(width: 14),
-
-                      // Step Dots Indicator
-                      Expanded(
-                        child: AnimalStepIndicator(
-                          totalSteps: totalCount,
-                          currentIndex: currentIndex,
-                          activeColor: animalColor,
-                          onStepTapped: (index) {
-                            ref
-                                .read(animalsNotifierProvider.notifier)
-                                .jumpToAnimal(index);
-                          },
-                        ),
-                      ),
-
-                      const SizedBox(width: 14),
-
-                      // Speaker / Audio Button
-                      Semantics(
-                        button: true,
-                        label: l10n.btnPlaySound,
-                        child: GestureDetector(
-                          onTap: () {
-                            ref
-                                .read(animalsNotifierProvider.notifier)
-                                .playCurrentAnimalSound();
-                          },
-                          child: Container(
-                            width: 50,
-                            height: 50,
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              shape: BoxShape.circle,
-                              boxShadow: [
-                                BoxShadow(
-                                  color: Colors.black.withValues(alpha: 0.08),
-                                  blurRadius: 8,
-                                  offset: const Offset(0, 3),
-                                ),
-                              ],
-                            ),
-                            child: Icon(
-                              state.isSoundPlaying
-                                  ? Icons.volume_up_rounded
-                                  : Icons.volume_down_rounded,
-                              color: animalColor,
-                              size: 28,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 16),
-
-                  // ── Counter Pill ──────────────────────────────────────────
-                  Container(
+                Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      maxWidth: AppSizes.maxContentWidth,
+                    ),
+                    child: Padding(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 6,
+                      horizontal: AppSizes.paddingL,
+                      vertical: AppSizes.paddingM,
                     ),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(20),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.04),
-                          blurRadius: 6,
-                          offset: const Offset(0, 2),
+                    child: Column(
+                  children: [
+                    // ── Top Header Bar ──────────────────────────────────────────
+                    Row(
+                      children: [
+                        KidBackButton(onTap: () {
+                            KidSoundService.instance.stop();
+                            Navigator.pop(context);
+                          }),
+                        const SizedBox(width: 14),
+  
+                        // Step Dots Indicator
+                        Expanded(
+                          child: AnimalStepIndicator(
+                            totalSteps: totalCount,
+                            currentIndex: currentIndex,
+                            activeColor: animalColor,
+                            onStepTapped: (index) {
+                              ref
+                                  .read(animalsNotifierProvider.notifier)
+                                  .jumpToAnimal(index);
+                            },
+                          ),
                         ),
-                      ],
-                    ),
-                    child: Text(
-                      l10n.animalsItemProgress(currentIndex + 1, totalCount),
-                      style: AppTextStyles.base.copyWith(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.navy,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-
-                  // ── Main Animal Presentation Card ─────────────────────────
-                  Expanded(
-                    child: GestureDetector(
-                      onHorizontalDragEnd: (details) {
-                        final vx = details.primaryVelocity;
-                        if (vx != null) {
-                          if (vx < -200) {
-                            _handleNext();
-                          } else if (vx > 200) {
-                            ref
-                                .read(animalsNotifierProvider.notifier)
-                                .previousAnimal();
-                          }
-                        }
-                      },
-                      child: Container(
-                      width: double.infinity,
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [
-                            Colors.white,
-                            animalColor.withValues(alpha: 0.08),
-                          ],
-                        ),
-                        borderRadius: BorderRadius.circular(36),
-                        border: Border.all(
-                          color: animalColor.withValues(alpha: 0.25),
-                          width: 3,
-                        ),
-                        boxShadow: [
-                          BoxShadow(
-                            color: animalColor.withValues(alpha: 0.3),
-                            offset: const Offset(0, 8),
-                          ),
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.08),
-                            blurRadius: 20,
-                            offset: const Offset(0, 10),
-                          ),
-                        ],
-                      ),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          // Animated SVG Illustration
-                          Flexible(
-                            child: LayoutBuilder(
-                              builder: (context, constraints) {
-                                final targetSize =
-                                    (constraints.maxHeight * 0.72)
-                                        .clamp(160.0, 250.0);
-                                return AnimalAnimatedIllustration(
-                                  key: ValueKey(animal.id),
-                                  animal: animal,
-                                  size: targetSize,
-                                  onTap: () {
-                                    ref
-                                        .read(animalsNotifierProvider.notifier)
-                                        .playCurrentAnimalSound();
-                                  },
-                                );
-                              },
-                            ),
-                          ),
-                          const SizedBox(height: 10),
-
-                          // Animal Name (Localised + English)
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 16),
-                            child: Text(
-                              _getLocalizedAnimalName(l10n, animal.nameKey),
-                              style: AppTextStyles.splashTitle.copyWith(
-                                fontSize: 36,
-                                fontWeight: FontWeight.w900,
-                                color: AppColors.navy,
-                              ),
-                              textAlign: TextAlign.center,
-                            ),
-                          ),
-
-                          const SizedBox(height: 12),
-
-                          // Interactive Play Sound Pill Button
-                          Semantics(
-                            button: true,
-                            label: l10n.btnPlaySound,
-                            child: GestureDetector(
-                              onTap: () {
-                                ref
-                                    .read(animalsNotifierProvider.notifier)
-                                    .playCurrentAnimalSound();
-                              },
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 22,
-                                  vertical: 10,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: animalColor.withValues(alpha: 0.16),
-                                  borderRadius: BorderRadius.circular(24),
-                                  border: Border.all(
-                                    color: animalColor.withValues(alpha: 0.4),
-                                    width: 1.5,
-                                  ),
-                                ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Icon(
-                                      Icons.music_note_rounded,
-                                      color: animalColor,
-                                      size: 22,
-                                    ),
-                                    const SizedBox(width: 6),
-                                    Text(
-                                      l10n.btnPlaySound,
-                                      style: AppTextStyles.base.copyWith(
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.w800,
-                                        color: AppColors.navy,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: 18),
-
-                          // ── AI Magic Button ──────────────────────────────
-                          AnimalAiMagicButton(
-                            animalColor: animalColor,
-                            onPressed: _openAiMagic,
-                          ),
-                          const SizedBox(height: 18),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-
-                  const SizedBox(height: 20),
-
-                  // ── Bottom Navigation Controls ────────────────────────────
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      // Previous Button
-                      if (!isFirst)
+  
+                        const SizedBox(width: 14),
+  
+                        // Speaker / Audio Button
                         Semantics(
                           button: true,
-                          label: l10n.btnBack,
+                          label: l10n.btnPlaySound,
                           child: GestureDetector(
                             onTap: () {
                               ref
                                   .read(animalsNotifierProvider.notifier)
-                                  .previousAnimal();
+                                  .playCurrentAnimalSound();
                             },
                             child: Container(
-                              width: 62,
-                              height: 62,
+                              width: 50,
+                              height: 50,
                               decoration: BoxDecoration(
                                 color: Colors.white,
                                 shape: BoxShape.circle,
                                 boxShadow: [
                                   BoxShadow(
                                     color: Colors.black.withValues(alpha: 0.08),
-                                    blurRadius: 10,
+                                    blurRadius: 8,
+                                    offset: const Offset(0, 3),
+                                  ),
+                                ],
+                              ),
+                              child: Icon(
+                                state.isSoundPlaying
+                                    ? Icons.volume_up_rounded
+                                    : Icons.volume_down_rounded,
+                                color: animalColor,
+                                size: 28,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 16),
+  
+                    // ── Counter Pill ──────────────────────────────────────────
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 6,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(20),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.04),
+                            blurRadius: 6,
+                            offset: const Offset(0, 2),
+                          ),
+                        ],
+                      ),
+                      child: Text(
+                        l10n.animalsItemProgress(currentIndex + 1, totalCount),
+                        style: AppTextStyles.base.copyWith(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.navy,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+  
+                    // ── Main Animal Presentation Card ─────────────────────────
+                    Expanded(
+                      child: GestureDetector(
+                        onHorizontalDragEnd: (details) {
+                          final vx = details.primaryVelocity;
+                          if (vx != null) {
+                            if (vx < -200) {
+                              _handleNext();
+                            } else if (vx > 200) {
+                              ref
+                                  .read(animalsNotifierProvider.notifier)
+                                  .previousAnimal();
+                            }
+                          }
+                        },
+                        child: Container(
+                        width: double.infinity,
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [
+                              Colors.white,
+                              animalColor.withValues(alpha: 0.08),
+                            ],
+                          ),
+                          borderRadius: BorderRadius.circular(36),
+                          border: Border.all(
+                            color: animalColor.withValues(alpha: 0.25),
+                            width: 3,
+                          ),
+                          boxShadow: [
+                            BoxShadow(
+                              color: animalColor.withValues(alpha: 0.3),
+                              offset: const Offset(0, 8),
+                            ),
+                            BoxShadow(
+                              color: Colors.black.withValues(alpha: 0.08),
+                              blurRadius: 20,
+                              offset: const Offset(0, 10),
+                            ),
+                          ],
+                        ),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            // Animated SVG Illustration
+                            Flexible(
+                              child: LayoutBuilder(
+                                builder: (context, constraints) {
+                                  final targetSize =
+                                      (constraints.maxHeight * 0.72)
+                                          .clamp(160.0, 250.0);
+                                  return AnimalAnimatedIllustration(
+                                    key: ValueKey(animal.id),
+                                    animal: animal,
+                                    size: targetSize,
+                                    onTap: () {
+                                      ref
+                                          .read(animalsNotifierProvider.notifier)
+                                          .playCurrentAnimalSound();
+                                    },
+                                  );
+                                },
+                              ),
+                            ),
+                            const SizedBox(height: 10),
+  
+                            // Animal Name (Localised + English)
+                            Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 16),
+                              child: Text(
+                                _getLocalizedAnimalName(l10n, animal.nameKey),
+                                style: AppTextStyles.splashTitle.copyWith(
+                                  fontSize: 36,
+                                  fontWeight: FontWeight.w900,
+                                  color: AppColors.navy,
+                                ),
+                                textAlign: TextAlign.center,
+                              ),
+                            ),
+  
+                            const SizedBox(height: 12),
+  
+                            // Interactive Play Sound Pill Button
+                            Semantics(
+                              button: true,
+                              label: l10n.btnPlaySound,
+                              child: GestureDetector(
+                                onTap: () {
+                                  ref
+                                      .read(animalsNotifierProvider.notifier)
+                                      .playCurrentAnimalSound();
+                                },
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 22,
+                                    vertical: 10,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: animalColor.withValues(alpha: 0.16),
+                                    borderRadius: BorderRadius.circular(24),
+                                    border: Border.all(
+                                      color: animalColor.withValues(alpha: 0.4),
+                                      width: 1.5,
+                                    ),
+                                  ),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Icon(
+                                        Icons.music_note_rounded,
+                                        color: animalColor,
+                                        size: 22,
+                                      ),
+                                      const SizedBox(width: 6),
+                                      Text(
+                                        l10n.btnPlaySound,
+                                        style: AppTextStyles.base.copyWith(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w800,
+                                          color: AppColors.navy,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: 18),
+  
+                            // ── AI Magic Button ──────────────────────────────
+                            AnimalAiMagicButton(
+                              animalColor: animalColor,
+                              onPressed: _openAiMagic,
+                            ),
+                            const SizedBox(height: 18),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+  
+                    const SizedBox(height: 20),
+  
+                    // ── Bottom Navigation Controls ────────────────────────────
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        // Previous Button
+                        if (!isFirst)
+                          Semantics(
+                            button: true,
+                            label: l10n.btnBack,
+                            child: GestureDetector(
+                              onTap: () {
+                                ref
+                                    .read(animalsNotifierProvider.notifier)
+                                    .previousAnimal();
+                              },
+                              child: Container(
+                                width: 62,
+                                height: 62,
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  shape: BoxShape.circle,
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.black.withValues(alpha: 0.08),
+                                      blurRadius: 10,
+                                      offset: const Offset(0, 4),
+                                    ),
+                                  ],
+                                ),
+                                child: const Icon(
+                                  Icons.arrow_back_rounded,
+                                  color: AppColors.navy,
+                                  size: 30,
+                                ),
+                              ),
+                            ),
+                          )
+                        else
+                          const SizedBox(width: 62),
+  
+                        // Next / Complete Button
+                        Semantics(
+                          button: true,
+                          label: isLast ? l10n.btnStart : l10n.btnNext,
+                          child: GestureDetector(
+                            onTap: _handleNext,
+                            child: Container(
+                              height: 62,
+                              padding: const EdgeInsets.symmetric(horizontal: 32),
+                              decoration: BoxDecoration(
+                                color: isLast
+                                    ? AppColors.kidGreen
+                                    : palette.actionButton,
+                                borderRadius: BorderRadius.circular(31),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: (isLast
+                                            ? AppColors.kidGreenShadow
+                                            : palette.actionButtonShadow)
+                                        .withValues(alpha: 0.5),
+                                    blurRadius: 8,
                                     offset: const Offset(0, 4),
                                   ),
                                 ],
                               ),
-                              child: const Icon(
-                                Icons.arrow_back_rounded,
-                                color: AppColors.navy,
-                                size: 30,
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(
+                                    l10n.btnNext,
+                                    style: AppTextStyles.buttonLabel.copyWith(
+                                      fontSize: 20,
+                                      fontWeight: FontWeight.w900,
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Icon(
+                                    isLast
+                                        ? Icons.check_circle_rounded
+                                        : Icons.arrow_forward_rounded,
+                                    color: Colors.white,
+                                    size: 26,
+                                  ),
+                                ],
                               ),
                             ),
                           ),
-                        )
-                      else
-                        const SizedBox(width: 62),
-
-                      // Next / Complete Button
-                      Semantics(
-                        button: true,
-                        label: isLast ? l10n.btnStart : l10n.btnNext,
-                        child: GestureDetector(
-                          onTap: _handleNext,
-                          child: Container(
-                            height: 62,
-                            padding: const EdgeInsets.symmetric(horizontal: 32),
-                            decoration: BoxDecoration(
-                              color: isLast
-                                  ? AppColors.kidGreen
-                                  : palette.actionButton,
-                              borderRadius: BorderRadius.circular(31),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: (isLast
-                                          ? AppColors.kidGreenShadow
-                                          : palette.actionButtonShadow)
-                                      .withValues(alpha: 0.5),
-                                  blurRadius: 8,
-                                  offset: const Offset(0, 4),
-                                ),
-                              ],
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Text(
-                                  l10n.btnNext,
-                                  style: AppTextStyles.buttonLabel.copyWith(
-                                    fontSize: 20,
-                                    fontWeight: FontWeight.w900,
-                                    color: Colors.white,
-                                  ),
-                                ),
-                                const SizedBox(width: 8),
-                                Icon(
-                                  isLast
-                                      ? Icons.check_circle_rounded
-                                      : Icons.arrow_forward_rounded,
-                                  color: Colors.white,
-                                  size: 26,
-                                ),
-                              ],
-                            ),
-                          ),
                         ),
-                      ),
-                    ],
-                  ),
-                ],
+                      ],
+                    ),
+                  ],
+                ),
               ),
-            ),
+                  ),
+                ),
             const Positioned(
               left: 20,
               bottom: 90,

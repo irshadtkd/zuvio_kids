@@ -6,6 +6,7 @@ import 'package:zuvio_kids/core/theme/app_text_styles.dart';
 import 'package:zuvio_kids/core/utils/kid_sound_service.dart';
 import 'package:zuvio_kids/core/widgets/kid_button.dart';
 import 'package:zuvio_kids/core/widgets/kid_idle.dart';
+import 'package:zuvio_kids/core/widgets/kid_tracing_area.dart';
 import 'package:zuvio_kids/core/widgets/reset_button.dart';
 import 'package:zuvio_kids/features/alphabet/domain/entities/alphabet_letter_entity.dart';
 import 'package:zuvio_kids/features/onboarding/presentation/widgets/animal_avatar.dart';
@@ -91,12 +92,14 @@ class PracticeStepViewState extends State<PracticeStepView> {
                   Expanded(
                     child: Padding(
                       padding: const EdgeInsets.all(12),
-                      child: TracingCanvas(
-                        key: _canvasKey,
-                        letter: widget.letter.letter,
-                        isCapital: widget.letter.isCapital,
-                        isCompleted: widget.isTracingDone,
-                        onComplete: widget.onTracingDone,
+                      child: KidTracingArea(
+                        child: TracingCanvas(
+                          key: _canvasKey,
+                          letter: widget.letter.letter,
+                          isCapital: widget.letter.isCapital,
+                          isCompleted: widget.isTracingDone,
+                          onComplete: widget.onTracingDone,
+                        ),
                       ),
                     ),
                   ),

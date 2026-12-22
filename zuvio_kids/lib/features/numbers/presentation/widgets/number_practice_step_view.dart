@@ -7,6 +7,7 @@ import 'package:zuvio_kids/core/theme/app_text_styles.dart';
 import 'package:zuvio_kids/core/utils/kid_sound_service.dart';
 import 'package:zuvio_kids/core/widgets/kid_button.dart';
 import 'package:zuvio_kids/core/widgets/kid_idle.dart';
+import 'package:zuvio_kids/core/widgets/kid_tracing_area.dart';
 import 'package:zuvio_kids/core/widgets/reset_button.dart';
 import 'package:zuvio_kids/features/numbers/domain/entities/number_entity.dart';
 import 'package:zuvio_kids/features/onboarding/presentation/widgets/animal_avatar.dart';
@@ -101,12 +102,14 @@ class _NumberPracticeStepViewState extends State<NumberPracticeStepView> {
                   ),
                 ],
               ),
-              child: NumberTracingCanvas(
-                key: _canvasKey,
-                number: widget.number.value,
-                isCompleted: widget.isTracingDone,
-                onComplete: widget.onTracingDone,
-              ),
+              child: KidTracingArea(
+                        child: NumberTracingCanvas(
+                  key: _canvasKey,
+                  number: widget.number.value,
+                  isCompleted: widget.isTracingDone,
+                  onComplete: widget.onTracingDone,
+                ),
+                      ),
             ),
           ),
 

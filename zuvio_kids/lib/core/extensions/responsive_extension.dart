@@ -20,6 +20,14 @@ extension ResponsiveExtension on BuildContext {
   /// Returns true if the screen is large tablet/iPad Pro/desktop (>= [AppSizes.maxTabletWidth]).
   bool get isDesktopOrLargeTablet => screenWidth >= AppSizes.maxTabletWidth;
 
+  /// Picks a value for the current layout width, as seen after
+  /// `KidScreenScaler`: phones, tablets held upright, or tablets held sideways.
+  T kidLayout<T>({required T phone, required T upright, required T sideways}) {
+    if (screenWidth >= AppSizes.sidewaysLayoutWidth) return sideways;
+    if (screenWidth >= AppSizes.uprightLayoutWidth) return upright;
+    return phone;
+  }
+
   /// Returns a responsive value based on device form factor.
   /// If [tablet] is omitted, falls back to [mobile].
   /// If [desktop] is omitted, falls back to [tablet] or [mobile].

@@ -5,11 +5,13 @@ import 'package:zuvio_kids/core/constants/app_routes.dart';
 import 'package:zuvio_kids/core/constants/app_sizes.dart';
 import 'package:zuvio_kids/core/constants/app_strings.dart';
 import 'package:zuvio_kids/core/constants/common_keys.dart';
+import 'package:zuvio_kids/core/extensions/responsive_extension.dart';
 import 'package:zuvio_kids/core/l10n/app_localizations.dart';
 import 'package:zuvio_kids/core/theme/app_text_styles.dart';
 import 'package:zuvio_kids/core/utils/kid_sound_service.dart';
 import 'package:zuvio_kids/core/widgets/animated_kid_background.dart';
 import 'package:zuvio_kids/core/widgets/kid_bounce.dart';
+import 'package:zuvio_kids/core/widgets/kid_fit_grid.dart';
 import 'package:zuvio_kids/core/widgets/kid_pop_in.dart';
 import 'package:zuvio_kids/features/onboarding/presentation/providers/onboarding_provider.dart';
 import '../widgets/class_option_card.dart';
@@ -98,6 +100,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
     return Scaffold(
       backgroundColor: AppColors.appSkyBlue,
+      // The name box is near the top, so the system keyboard never covers it
+      resizeToAvoidBottomInset: false,
       body: AnimatedKidBackground(
         child: SafeArea(
           child: Padding(
@@ -367,16 +371,12 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       ),
     ];
 
-    return GridView.builder(
-      physics: const NeverScrollableScrollPhysics(),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        mainAxisSpacing: 14,
-        crossAxisSpacing: 14,
-        childAspectRatio: 1.15,
-      ),
-      itemCount: friends.length,
-      itemBuilder: (context, index) {
+    return KidFitGrid(
+      columns: context.kidLayout(phone: 2, upright: 3, sideways: 3),
+      spacing: 14,
+      maxAspectHeight: 0.87,
+      minTileHeight: 110,
+      children: List.generate(friends.length, (index) {
         final friend = friends[index];
         final isSelected = selectedFriend.toLowerCase() == friend.id;
 
@@ -396,7 +396,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           ),
           ),
         );
-      },
+      }),
     );
   }
 }

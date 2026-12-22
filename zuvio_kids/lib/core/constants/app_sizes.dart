@@ -45,6 +45,13 @@ abstract final class AppSizes {
   /// Maximum width constraint for readability on wide tablet / iPad displays
   static const double maxContentWidth = 840.0;
 
+  /// Layout widths used by `context.kidLayout`, measured after scaling.
+  static const double uprightLayoutWidth = 500.0;
+  static const double sidewaysLayoutWidth = 700.0;
+
+  /// Widest a big action button may grow.
+  static const double maxButtonWidth = 480.0;
+
   // ── Name Validation ───────────────────────────────────────────────────
   static const int nameMinLength = 2;
   static const int nameMaxLength = 15;

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:zuvio_kids/core/constants/app_sizes.dart';
 import 'package:zuvio_kids/core/theme/app_theme_palette.dart';
 import 'package:zuvio_kids/core/utils/kid_motion.dart';
 import 'package:zuvio_kids/core/widgets/kid_scene_painter.dart';
@@ -7,9 +8,17 @@ import 'package:zuvio_kids/core/widgets/kid_scene_painter.dart';
 /// a candy land, a meadow, an ocean or outer space.
 /// Layer: Core Reusable Widget
 class AnimatedKidBackground extends StatefulWidget {
-  const AnimatedKidBackground({super.key, required this.child});
+  const AnimatedKidBackground({
+    super.key,
+    required this.child,
+    this.maxContentWidth = AppSizes.maxContentWidth,
+  });
 
   final Widget child;
+
+  /// Content is centred and kept no wider than this; the scenery always fills
+  /// the screen.
+  final double maxContentWidth;
 
   @override
   State<AnimatedKidBackground> createState() => _AnimatedKidBackgroundState();
@@ -68,7 +77,12 @@ class _AnimatedKidBackgroundState extends State<AnimatedKidBackground>
               ),
             ),
           ),
-          widget.child,
+          Center(
+            child: ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: widget.maxContentWidth),
+              child: SizedBox.expand(child: widget.child),
+            ),
+          ),
         ],
       ),
     );

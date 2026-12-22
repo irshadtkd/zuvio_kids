@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zuvio_kids/core/constants/app_colors.dart';
 import 'package:zuvio_kids/core/constants/app_sizes.dart';
+import 'package:zuvio_kids/core/extensions/responsive_extension.dart';
 import 'package:zuvio_kids/core/l10n/app_localizations.dart';
 import 'package:zuvio_kids/core/theme/app_text_styles.dart';
 import 'package:zuvio_kids/core/theme/app_theme_palette.dart';
@@ -152,8 +153,12 @@ class _TrophyRoomScreenState extends ConsumerState<TrophyRoomScreen>
                                 child: GridView.builder(
                                   physics: const BouncingScrollPhysics(),
                                   gridDelegate:
-                                      const SliverGridDelegateWithFixedCrossAxisCount(
-                                    crossAxisCount: 3,
+                                      SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: context.kidLayout(
+                                    phone: 3,
+                                    upright: 4,
+                                    sideways: 5,
+                                  ),
                                     mainAxisSpacing: 12,
                                     crossAxisSpacing: 12,
                                     childAspectRatio: 0.9,

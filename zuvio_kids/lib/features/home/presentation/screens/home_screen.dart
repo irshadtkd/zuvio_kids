@@ -5,6 +5,7 @@ import 'package:zuvio_kids/core/constants/app_routes.dart';
 import 'package:zuvio_kids/core/constants/app_sizes.dart';
 import 'package:zuvio_kids/core/constants/app_strings.dart';
 import 'package:zuvio_kids/core/constants/common_keys.dart';
+import 'package:zuvio_kids/core/extensions/responsive_extension.dart';
 import 'package:zuvio_kids/core/l10n/app_localizations.dart';
 import 'package:zuvio_kids/core/providers/app_theme_provider.dart';
 import 'package:zuvio_kids/core/providers/star_points_provider.dart';
@@ -15,6 +16,7 @@ import 'package:zuvio_kids/core/theme/app_theme_palette.dart';
 import 'package:zuvio_kids/core/utils/kid_sound_service.dart';
 import 'package:zuvio_kids/core/widgets/floating_mascot.dart';
 import 'package:zuvio_kids/core/widgets/kid_bounce.dart';
+import 'package:zuvio_kids/core/widgets/kid_fit_grid.dart';
 import 'package:zuvio_kids/core/widgets/kid_idle.dart';
 import 'package:zuvio_kids/core/widgets/level_badge.dart';
 import 'package:zuvio_kids/core/widgets/streak_badge.dart';
@@ -296,11 +298,15 @@ class HomeScreen extends ConsumerWidget {
 
               // ── 2×3 Learning Category Grid ────────────────────────────
               Expanded(
-                child: GridView.count(
-                  crossAxisCount: 2,
-                  mainAxisSpacing: 16,
-                  crossAxisSpacing: 16,
-                  childAspectRatio: 0.95,
+                child: KidFitGrid(
+                  columns: context.kidLayout(
+                    phone: 2,
+                    upright: 2,
+                    sideways: 3,
+                  ),
+                  spacing: 16,
+                  maxAspectHeight: 1.05,
+                  minTileHeight: 152,
                   children: [
                     CategoryCard(
                       title: l10n.categoryAlphabet,
