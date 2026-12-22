@@ -34,6 +34,14 @@ void main() {
       );
     });
 
+    test('playAnimalSoundThenName completes cleanly when muted', () async {
+      soundService.setMuted(true);
+      await expectLater(
+        soundService.playAnimalSoundThenName('cat', 'Cat'),
+        completes,
+      );
+    });
+
     test('playClappingSound completes cleanly when muted', () async {
       soundService.setMuted(true);
       await expectLater(

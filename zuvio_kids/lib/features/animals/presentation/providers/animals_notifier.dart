@@ -8,6 +8,10 @@ import 'animals_state.dart';
 /// Riverpod AsyncNotifier managing Animal Learning sessions, navigation, and audio playback.
 /// Layer: Presentation Notifier
 class AnimalsNotifier extends AsyncNotifier<AnimalsState> {
+  /// Identifies the latest sound, so an older one ending does not reset the
+  /// speaker icon while a newer one is still playing.
+  int _soundRequest = 0;
+
   @override
   Future<AnimalsState> build() async {
     return _loadSessions();
@@ -49,20 +53,25 @@ class AnimalsNotifier extends AsyncNotifier<AnimalsState> {
     playCurrentAnimalSound();
   }
 
-  /// Plays the current animal sound and silences any ongoing speech/audio.
+  /// Plays the current animal's sound, then announces its name.
+  /// Silences any ongoing speech/audio first.
   Future<void> playCurrentAnimalSound() async {
     final current = state.valueOrNull;
     final animal = current?.currentAnimal;
     if (animal == null) return;
 
+    final request = ++_soundRequest;
     try {
       state = AsyncData(current!.copyWith(isSoundPlaying: true));
-      await KidSoundService.instance.playAnimalSound(animal.soundAssetId);
+      await KidSoundService.instance.playAnimalSoundThenName(
+        animal.soundAssetId,
+        animal.englishName,
+      );
     } catch (e, st) {
       AppLogger.error('AnimalsNotifier: playCurrentAnimalSound failed', e, st);
     } finally {
       final updated = state.valueOrNull;
-      if (updated != null) {
+      if (updated != null && request == _soundRequest) {
         state = AsyncData(updated.copyWith(isSoundPlaying: false));
       }
     }

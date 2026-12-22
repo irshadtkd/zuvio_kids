@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:zuvio_kids/core/constants/common_keys.dart';
@@ -9,6 +10,7 @@ import 'package:zuvio_kids/core/utils/app_logger.dart';
 /// * [playAnimalSound]  — Play a bundled animal sound asset; falls back to
 ///                        TTS onomatopoeia if the asset is missing or playback
 ///                        fails.
+/// * [playAnimalSoundThenName] — Play the animal sound, then say its name.
 /// * [stop]             — Stop any currently playing TTS or audio.
 ///
 /// Uses a singleton so both TTS and the audio player are initialised once.
@@ -52,6 +54,14 @@ class KidSoundService {
     }
   }
 
+  // ── Playback tracking ────────────────────────────────────────────────────
+  /// Pause between an animal's sound and its spoken name.
+  static const Duration _nameDelay = Duration(milliseconds: 250);
+
+  /// Goes up whenever something new plays or everything is stopped, so older
+  /// playback can tell it was replaced and must stay quiet.
+  int _playbackId = 0;
+
   // ── Mute State ────────────────────────────────────────────────────────────
   bool _isMuted = false;
   bool get isMuted => _isMuted;
@@ -78,7 +88,12 @@ class KidSoundService {
   /// Respects the mute/unmute setting.
   Future<void> speak(String text) async {
     if (_isMuted) return;
+    await _speakNow(text, ++_playbackId);
+  }
+
+  Future<void> _speakNow(String text, int playbackId) async {
     await _ensureTtsInit();
+    if (playbackId != _playbackId) return;
     try {
       await _tts.stop();
       await _tts.speak(text);
@@ -147,29 +162,51 @@ class KidSoundService {
   /// Falls back to TTS onomatopoeia if playback fails.
   Future<void> playAnimalSound(String animalId) async {
     if (_isMuted) return;
+    await _playAnimalClip(animalId, ++_playbackId);
+  }
+
+  /// Plays the sound for [animalId], then says [name] (e.g. "Cat").
+  /// The name is skipped if anything else plays, or the sound is stopped or
+  /// muted, before it is reached.
+  Future<void> playAnimalSoundThenName(String animalId, String name) async {
+    if (_isMuted) return;
+    final playbackId = ++_playbackId;
+    await _playAnimalClip(animalId, playbackId);
+    if (playbackId != _playbackId) return;
+    await Future<void>.delayed(_nameDelay);
+    if (playbackId != _playbackId) return;
+    await _speakNow(name, playbackId);
+  }
+
+  Future<void> _playAnimalClip(String animalId, int playbackId) async {
     final id = animalId.toLowerCase();
     final assetPath = '${CommonKeys.assetsAudio}animals/$id.wav';
-
+    debugPrint('KidSoundService: playAnimalSound for "$id" at "$assetPath"');
     try {
       await _tts.stop(); // Silence any ongoing TTS
       await _player.stop();
+      if (playbackId != _playbackId) return;
       await _player.setAsset(assetPath);
+      if (playbackId != _playbackId) return;
       await _player.seek(Duration.zero);
       await _player.play();
     } catch (e) {
+      // Being replaced by a newer sound also lands here; that is not a failure
+      if (playbackId != _playbackId) return;
       AppLogger.error(
         'KidSoundService: playAnimalSound failed for "$id", falling back to TTS',
         e,
       );
       // Graceful fallback: speak the onomatopoeia
       final fallback = _animalOnomatopoeia[id] ?? id;
-      await speak(fallback);
+      await _speakNow(fallback, playbackId);
     }
   }
 
   /// Plays the celebratory clapping sound.
   Future<void> playClappingSound() async {
     if (_isMuted) return;
+    _playbackId++;
     try {
       await _clappingPlayer.stop();
       await _clappingPlayer.setAsset(CommonKeys.assetClappingSound);
@@ -184,6 +221,7 @@ class KidSoundService {
   /// Runs both audio players concurrently so neither delays or interrupts the other.
   Future<void> playCelebrationSounds(String animalId) async {
     if (_isMuted) return;
+    final playbackId = ++_playbackId;
     final id = animalId.toLowerCase();
     final animalAssetPath = '${CommonKeys.assetsAudio}animals/$id.wav';
 
@@ -211,7 +249,7 @@ class KidSoundService {
             e,
           );
           final fallback = _animalOnomatopoeia[id] ?? id;
-          await speak(fallback);
+          await _speakNow(fallback, playbackId);
         }
       }();
 
@@ -237,6 +275,7 @@ class KidSoundService {
 
   /// Stops any currently playing TTS or audio.
   Future<void> stop() async {
+    _playbackId++;
     try {
       await _tts.stop();
       await _player.stop();
