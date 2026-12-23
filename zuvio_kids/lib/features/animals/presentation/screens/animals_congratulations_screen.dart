@@ -70,7 +70,7 @@ class _AnimalsCongratulationsScreenState
 
   @override
   void dispose() {
-    KidSoundService.instance.stop();
+    KidSoundService.instance.stopCelebration();
     _sparkleController.dispose();
     super.dispose();
   }

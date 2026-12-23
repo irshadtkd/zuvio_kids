@@ -39,8 +39,9 @@ class _AnimalsLearningScreenState extends ConsumerState<AnimalsLearningScreen> {
 
   @override
   void dispose() {
-    // Silence any playing audio when exiting the screen
-    KidSoundService.instance.stop();
+    // Silence any playing audio when exiting the screen, but not the
+    // celebration that has already started when the lesson is finished
+    if (!_isFinished) KidSoundService.instance.stop();
     super.dispose();
   }
 
@@ -92,6 +93,7 @@ class _AnimalsLearningScreenState extends ConsumerState<AnimalsLearningScreen> {
   }
 
   bool _hasShownMidQuiz = false;
+  bool _isFinished = false;
 
   Future<void> _handleNext() async {
     final notifier = ref.read(animalsNotifierProvider.notifier);
@@ -102,6 +104,7 @@ class _AnimalsLearningScreenState extends ConsumerState<AnimalsLearningScreen> {
     }
     final isFinished = await notifier.nextAnimal();
     if (isFinished && mounted) {
+      _isFinished = true;
       Navigator.pushReplacementNamed(context, AppRoutes.animalsCongrats);
     }
   }

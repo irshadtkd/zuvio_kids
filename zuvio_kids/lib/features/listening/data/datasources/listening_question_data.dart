@@ -137,9 +137,10 @@ class ListeningQuestionData {
 
   ListeningQuestion _repeat() {
     final animal = _pick(_animals(_soundAnimalIds), 1).first;
+    final article = animal.id == 'elephant' ? 'an' : 'a';
     return ListeningQuestion(
       activity: ListeningActivity.repeat,
-      prompt: 'This is a ${animal.spokenName}. Now you say it!',
+      prompt: 'This is $article ${animal.spokenName}. Now you say it!',
       answer: animal,
     );
   }

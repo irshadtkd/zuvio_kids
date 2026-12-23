@@ -218,6 +218,14 @@ class _ListeningGameScreenState extends ConsumerState<ListeningGameScreen> {
       );
   }
 
+  /// Ends the game quietly. The screen lives on for a moment while it slides
+  /// away, and must not start the next round then.
+  void _leave() {
+    _isMovingOn = true;
+    _step++;
+    KidSoundService.instance.stop();
+  }
+
   void _toggleSound() {
     setState(KidSoundService.instance.toggleMute);
     if (!KidSoundService.instance.isMuted) _ask();
@@ -242,7 +250,7 @@ class _ListeningGameScreenState extends ConsumerState<ListeningGameScreen> {
 
     return PopScope<Object?>(
       onPopInvokedWithResult: (didPop, _) {
-        if (didPop) KidSoundService.instance.stop();
+        if (didPop) _leave();
       },
       child: Scaffold(
         backgroundColor: context.themePalette.scaffoldBackground,
@@ -267,17 +275,7 @@ class _ListeningGameScreenState extends ConsumerState<ListeningGameScreen> {
                             onPlayAgain: _game.start,
                           ),
                         )
-                      else ...[
-                        KidBounce(
-                          child: GestureDetector(
-                            onTap: _ask,
-                            child: KidFriendBubble(
-                              friendAvatar: ref.watch(friendAvatarProvider),
-                              text: _hint(l10n, state.question.activity),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: AppSizes.gapM),
+                      else
                         Expanded(
                           child: KidNudge(
                             key: ObjectKey(state.question),
@@ -285,10 +283,25 @@ class _ListeningGameScreenState extends ConsumerState<ListeningGameScreen> {
                                 state.question.activity !=
                                     ListeningActivity.repeat,
                             onIdle: _ask,
-                            child: _buildRound(state),
+                            child: Column(
+                              children: [
+                                KidBounce(
+                                  child: GestureDetector(
+                                    onTap: _ask,
+                                    child: KidFriendBubble(
+                                      friendAvatar:
+                                          ref.watch(friendAvatarProvider),
+                                      text:
+                                          _hint(l10n, state.question.activity),
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(height: AppSizes.gapM),
+                                Expanded(child: _buildRound(state)),
+                              ],
+                            ),
                           ),
                         ),
-                      ],
                     ],
                   ),
                 ),

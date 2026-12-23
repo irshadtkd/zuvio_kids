@@ -28,6 +28,7 @@ void main() {
 
         for (final question in game) {
           expect(question.prompt, isNotEmpty);
+          expect(question.prompt, isNot(contains('a elephant')));
           if (question.activity == ListeningActivity.repeat) {
             expect(question.options, isEmpty);
             continue;

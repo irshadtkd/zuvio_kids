@@ -103,6 +103,9 @@ class KidSoundService {
     return ++_playbackId;
   }
 
+  /// The [_playbackId] of the latest celebration.
+  int? _celebrationId;
+
   final ValueNotifier<bool> _isSpeaking = ValueNotifier(false);
 
   /// True while the voice is talking, so friends on screen can move along.
@@ -303,6 +306,7 @@ class KidSoundService {
   Future<void> playCelebrationSounds(String animalId) async {
     if (_isMuted) return;
     final playbackId = _startPlayback();
+    _celebrationId = playbackId;
     final id = animalId.toLowerCase();
     final animalAssetPath = '${CommonKeys.assetsAudio}animals/$id.wav';
 
@@ -353,6 +357,14 @@ class KidSoundService {
     } catch (e) {
       AppLogger.error('KidSoundService: playCelebrationSounds unexpected error', e);
     }
+  }
+
+  /// Stops the celebration, unless something newer is already playing.
+  ///
+  /// For `dispose()` of celebration screens: a replaced screen is disposed
+  /// after the next one has started talking, which [stop] would cut off.
+  Future<void> stopCelebration() async {
+    if (_celebrationId == _playbackId) await stop();
   }
 
   /// Stops any currently playing TTS or audio.
