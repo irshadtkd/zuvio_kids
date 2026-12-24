@@ -476,10 +476,10 @@ abstract class AppLocalizations {
   /// **'Change Name'**
   String get menuChangeName;
 
-  /// Profile bottom sheet option to log out / clear profile
+  /// Profile bottom sheet option that erases the profile and progress to start again
   ///
   /// In en, this message translates to:
-  /// **'Logout'**
+  /// **'Start Over'**
   String get menuLogout;
 
   /// Profile bottom sheet option to change the app color theme

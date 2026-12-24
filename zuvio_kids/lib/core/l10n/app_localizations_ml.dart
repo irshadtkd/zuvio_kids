@@ -214,7 +214,7 @@ class AppLocalizationsMl extends AppLocalizations {
   String get menuChangeName => 'പേര് മാറ്റുക';
 
   @override
-  String get menuLogout => 'ലോഗൗട്ട്';
+  String get menuLogout => 'വീണ്ടും തുടങ്ങുക';
 
   @override
   String get menuChangeTheme => 'തീം മാറ്റുക';

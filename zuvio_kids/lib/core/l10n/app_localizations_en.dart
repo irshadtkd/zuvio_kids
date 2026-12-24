@@ -211,7 +211,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get menuChangeName => 'Change Name';
 
   @override
-  String get menuLogout => 'Logout';
+  String get menuLogout => 'Start Over';
 
   @override
   String get menuChangeTheme => 'Change Theme';

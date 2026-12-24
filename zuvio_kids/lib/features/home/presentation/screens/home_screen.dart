@@ -38,7 +38,7 @@ import 'package:zuvio_kids/features/shapes/presentation/providers/shapes_provide
 
 /// Home dashboard screen.
 /// Tapping the avatar, name, or star badge opens a small bottom-sheet menu
-/// with "Change Name", "Change Theme", and "Logout".
+/// with "Change Name", "Change Theme", and "Start Over".
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
@@ -404,7 +404,7 @@ class HomeScreen extends ConsumerWidget {
 // Profile bottom-sheet menu
 // ─────────────────────────────────────────────────────────────────────────────
 
-/// Rounded bottom sheet with "Change Name", "Change Theme", and "Logout" menu items.
+/// Rounded bottom sheet with "Change Name", "Change Theme", and "Start Over" menu items.
 class _ProfileMenuSheet extends StatelessWidget {
   const _ProfileMenuSheet({
     required this.onChangeName,

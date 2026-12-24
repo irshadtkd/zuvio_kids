@@ -344,9 +344,9 @@
     "description": "Profile bottom sheet option to change name"
   },
 
-  "menuLogout": "ലോഗൗട്ട്",
+  "menuLogout": "വീണ്ടും തുടങ്ങുക",
   "@menuLogout": {
-    "description": "Profile bottom sheet option to log out / clear profile"
+    "description": "Profile bottom sheet option that erases the profile and progress to start again"
   },
 
   "menuChangeTheme": "തീം മാറ്റുക",

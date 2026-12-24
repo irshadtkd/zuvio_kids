@@ -344,9 +344,9 @@
     "description": "Profile bottom sheet option to change name"
   },
 
-  "menuLogout": "Logout",
+  "menuLogout": "Start Over",
   "@menuLogout": {
-    "description": "Profile bottom sheet option to log out / clear profile"
+    "description": "Profile bottom sheet option that erases the profile and progress to start again"
   },
 
   "menuChangeTheme": "Change Theme",
