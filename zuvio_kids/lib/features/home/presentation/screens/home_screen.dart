@@ -21,6 +21,7 @@ import 'package:zuvio_kids/core/widgets/kid_fit_grid.dart';
 import 'package:zuvio_kids/core/widgets/kid_idle.dart';
 import 'package:zuvio_kids/core/widgets/level_badge.dart';
 import 'package:zuvio_kids/core/widgets/streak_badge.dart';
+import 'package:zuvio_kids/features/achievements/presentation/providers/achievements_provider.dart';
 import 'package:zuvio_kids/features/alphabet/presentation/providers/alphabet_provider.dart';
 import 'package:zuvio_kids/features/animals/presentation/providers/animals_provider.dart';
 import 'package:zuvio_kids/features/colors/presentation/providers/colors_provider.dart';
@@ -60,7 +61,8 @@ class HomeScreen extends ConsumerWidget {
         },
         onLogout: () async {
           Navigator.pop(ctx);
-          await _logout(context, ref);
+          final isConfirmed = await _confirmStartOver(context);
+          if (isConfirmed && context.mounted) await _logout(context, ref);
         },
         l10n: l10n,
       ),
@@ -148,6 +150,43 @@ class HomeScreen extends ConsumerWidget {
     );
   }
 
+  /// Asks a grown-up before everything is erased. Closing the dialog in any
+  /// other way counts as no.
+  Future<bool> _confirmStartOver(BuildContext context) async {
+    final l10n = AppLocalizations.of(context)!;
+
+    final isConfirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogCtx) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+        title: Text(
+          l10n.startOverTitle,
+          style: AppTextStyles.cardTitle.copyWith(
+            fontSize: 22,
+            color: AppColors.navy,
+          ),
+        ),
+        content: Text(l10n.startOverMessage, style: AppTextStyles.speechBubbleBody),
+        actions: [
+          TextButton(
+            style: TextButton.styleFrom(foregroundColor: AppColors.error),
+            onPressed: () => Navigator.pop(dialogCtx, true),
+            child: Text(l10n.btnErase),
+          ),
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppColors.primary,
+              foregroundColor: Colors.white,
+            ),
+            onPressed: () => Navigator.pop(dialogCtx, false),
+            child: Text(l10n.btnCancel),
+          ),
+        ],
+      ),
+    );
+    return isConfirmed ?? false;
+  }
+
   /// Clears stored star points and all local profile and module data on logout.
   Future<void> _logout(BuildContext context, WidgetRef ref) async {
     await ref.read(starPointsNotifierProvider.notifier).clearPoints();
@@ -161,6 +200,7 @@ class HomeScreen extends ConsumerWidget {
     await ref.read(appThemeNotifierProvider.notifier).resetToDefault();
     await ref.read(streakNotifierProvider.notifier).clear();
     await ref.read(stickersNotifierProvider.notifier).clear();
+    await ref.read(achievementsNotifierProvider.notifier).clearAll();
     if (!context.mounted) return;
     Navigator.pushNamedAndRemoveUntil(
       context,

@@ -1915,6 +1915,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pick a card and learn letters!'**
   String get alphabetHubGuide;
+
+  /// Title of the dialog that confirms Start Over
+  ///
+  /// In en, this message translates to:
+  /// **'Start over?'**
+  String get startOverTitle;
+
+  /// Warning in the dialog that confirms Start Over
+  ///
+  /// In en, this message translates to:
+  /// **'For grown-ups: this erases the name, stars, stickers, trophies and all progress. It cannot be undone.'**
+  String get startOverMessage;
+
+  /// Button that closes a dialog without doing anything
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get btnCancel;
+
+  /// Button that confirms erasing all progress
+  ///
+  /// In en, this message translates to:
+  /// **'Erase'**
+  String get btnErase;
 }
 
 class _AppLocalizationsDelegate

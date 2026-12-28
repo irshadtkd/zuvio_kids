@@ -1,4 +1,4 @@
-package com.example.zuvio_kids
+package com.zuvio.kids
 
 import io.flutter.embedding.android.FlutterActivity
 

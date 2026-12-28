@@ -1414,5 +1414,21 @@
   "alphabetHubGuide": "ഒരു കാർഡ് തിരഞ്ഞെടുത്ത് അക്ഷരങ്ങൾ പഠിക്കാം!",
   "@alphabetHubGuide": {
     "description": "Guide text on the alphabet sessions screen"
+  },
+  "startOverTitle": "വീണ്ടും തുടങ്ങണോ?",
+  "@startOverTitle": {
+    "description": "Title of the dialog that confirms Start Over"
+  },
+  "startOverMessage": "മുതിർന്നവർക്ക്: പേര്, നക്ഷത്രങ്ങൾ, സ്റ്റിക്കറുകൾ, ട്രോഫികൾ, എല്ലാ പുരോഗതിയും മായ്ക്കപ്പെടും. ഇത് പഴയപടിയാക്കാൻ കഴിയില്ല.",
+  "@startOverMessage": {
+    "description": "Warning in the dialog that confirms Start Over"
+  },
+  "btnCancel": "റദ്ദാക്കുക",
+  "@btnCancel": {
+    "description": "Button that closes a dialog without doing anything"
+  },
+  "btnErase": "മായ്ക്കുക",
+  "@btnErase": {
+    "description": "Button that confirms erasing all progress"
   }
 }

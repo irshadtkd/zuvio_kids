@@ -978,4 +978,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get alphabetHubGuide => 'Pick a card and learn letters!';
+
+  @override
+  String get startOverTitle => 'Start over?';
+
+  @override
+  String get startOverMessage =>
+      'For grown-ups: this erases the name, stars, stickers, trophies and all progress. It cannot be undone.';
+
+  @override
+  String get btnCancel => 'Cancel';
+
+  @override
+  String get btnErase => 'Erase';
 }

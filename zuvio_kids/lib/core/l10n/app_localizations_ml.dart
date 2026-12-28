@@ -988,4 +988,17 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get alphabetHubGuide => 'ഒരു കാർഡ് തിരഞ്ഞെടുത്ത് അക്ഷരങ്ങൾ പഠിക്കാം!';
+
+  @override
+  String get startOverTitle => 'വീണ്ടും തുടങ്ങണോ?';
+
+  @override
+  String get startOverMessage =>
+      'മുതിർന്നവർക്ക്: പേര്, നക്ഷത്രങ്ങൾ, സ്റ്റിക്കറുകൾ, ട്രോഫികൾ, എല്ലാ പുരോഗതിയും മായ്ക്കപ്പെടും. ഇത് പഴയപടിയാക്കാൻ കഴിയില്ല.';
+
+  @override
+  String get btnCancel => 'റദ്ദാക്കുക';
+
+  @override
+  String get btnErase => 'മായ്ക്കുക';
 }

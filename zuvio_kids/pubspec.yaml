@@ -59,6 +59,8 @@ flutter:
     - assets/audio/
     - assets/audio/animals/
     - assets/images/animals/
+    # Found by the google_fonts package, so the app never needs the internet
+    - assets/google_fonts/
 
   # fonts:
   #   - family: YourFont

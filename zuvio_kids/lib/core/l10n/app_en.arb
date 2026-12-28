@@ -1414,5 +1414,21 @@
   "alphabetHubGuide": "Pick a card and learn letters!",
   "@alphabetHubGuide": {
     "description": "Guide text on the alphabet sessions screen"
+  },
+  "startOverTitle": "Start over?",
+  "@startOverTitle": {
+    "description": "Title of the dialog that confirms Start Over"
+  },
+  "startOverMessage": "For grown-ups: this erases the name, stars, stickers, trophies and all progress. It cannot be undone.",
+  "@startOverMessage": {
+    "description": "Warning in the dialog that confirms Start Over"
+  },
+  "btnCancel": "Cancel",
+  "@btnCancel": {
+    "description": "Button that closes a dialog without doing anything"
+  },
+  "btnErase": "Erase",
+  "@btnErase": {
+    "description": "Button that confirms erasing all progress"
   }
 }
