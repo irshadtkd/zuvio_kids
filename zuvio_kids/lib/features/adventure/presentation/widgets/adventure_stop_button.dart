@@ -7,8 +7,8 @@ import 'package:zuvio_kids/core/theme/app_text_styles.dart';
 import 'package:zuvio_kids/core/theme/app_theme_palette.dart';
 import 'package:zuvio_kids/core/widgets/kid_bounce.dart';
 import 'package:zuvio_kids/core/widgets/kid_idle.dart';
+import 'package:zuvio_kids/core/widgets/kid_star_row.dart';
 import 'package:zuvio_kids/features/adventure/domain/entities/adventure_stop.dart';
-import 'package:zuvio_kids/features/adventure/presentation/widgets/adventure_star_row.dart';
 
 /// One step on the path: an animal on a round stone. The next step to play
 /// wiggles, and steps that are not open yet are faded with a lock.
@@ -114,7 +114,7 @@ class AdventureStopButton extends StatelessWidget {
                             borderRadius:
                                 BorderRadius.circular(AppSizes.radiusCircle),
                           ),
-                          child: AdventureStarRow(
+                          child: KidStarRow(
                             earned: stars,
                             size: _starSize,
                           ),

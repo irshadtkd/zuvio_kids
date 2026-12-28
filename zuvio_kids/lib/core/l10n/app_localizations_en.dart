@@ -1029,4 +1029,42 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sillyMonsterButton => 'Make the monster laugh';
+
+  @override
+  String get categoryFood => 'Yummy Food';
+
+  @override
+  String get categoryWorld => 'My World';
+
+  @override
+  String get wordsHubGuide => 'Pick one to play!';
+
+  @override
+  String get wordsFruits => 'Fruits';
+
+  @override
+  String get wordsVegetables => 'Vegetables';
+
+  @override
+  String get wordsMeals => 'Food and Treats';
+
+  @override
+  String get wordsVehicles => 'Vehicles';
+
+  @override
+  String get wordsBody => 'My Body';
+
+  @override
+  String get wordsClothes => 'What I Wear';
+
+  @override
+  String get wordsPlay => 'Let us play!';
+
+  @override
+  String wordsFind(String word) {
+    return 'Find: $word';
+  }
+
+  @override
+  String get wordsPickAnother => 'Pick another';
 }

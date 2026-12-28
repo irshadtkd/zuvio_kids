@@ -1486,5 +1486,58 @@
   "sillyMonsterButton": "കുഞ്ഞു ഭൂതത്തെ ചിരിപ്പിക്കൂ",
   "@sillyMonsterButton": {
     "description": "Screen reader label of the giggling face on a Home card"
+  },
+  "categoryFood": "രുചിയുള്ള ഭക്ഷണം",
+  "@categoryFood": {
+    "description": "Title for the food words category"
+  },
+  "categoryWorld": "എന്റെ ലോകം",
+  "@categoryWorld": {
+    "description": "Title for the everyday words category"
+  },
+  "wordsHubGuide": "കളിക്കാൻ ഒന്ന് തിരഞ്ഞെടുക്കൂ!",
+  "@wordsHubGuide": {
+    "description": "Guide on the screen that lists word topics"
+  },
+  "wordsFruits": "പഴങ്ങൾ",
+  "@wordsFruits": {
+    "description": "Word topic"
+  },
+  "wordsVegetables": "പച്ചക്കറികൾ",
+  "@wordsVegetables": {
+    "description": "Word topic"
+  },
+  "wordsMeals": "ഭക്ഷണവും മധുരവും",
+  "@wordsMeals": {
+    "description": "Word topic"
+  },
+  "wordsVehicles": "വാഹനങ്ങൾ",
+  "@wordsVehicles": {
+    "description": "Word topic"
+  },
+  "wordsBody": "എന്റെ ശരീരം",
+  "@wordsBody": {
+    "description": "Word topic"
+  },
+  "wordsClothes": "ഞാൻ ധരിക്കുന്നവ",
+  "@wordsClothes": {
+    "description": "Word topic"
+  },
+  "wordsPlay": "നമുക്ക് കളിക്കാം!",
+  "@wordsPlay": {
+    "description": "Button that starts the finding game"
+  },
+  "wordsFind": "കണ്ടുപിടിക്കൂ: {word}",
+  "@wordsFind": {
+    "description": "Asks the child to find a picture",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "wordsPickAnother": "മറ്റൊന്ന് തിരഞ്ഞെടുക്കൂ",
+  "@wordsPickAnother": {
+    "description": "Button that goes back to the word topics"
   }
 }

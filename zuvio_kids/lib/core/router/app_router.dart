@@ -28,6 +28,9 @@ import 'package:zuvio_kids/features/puzzle/presentation/screens/puzzle_sessions_
 import 'package:zuvio_kids/features/shapes/presentation/screens/shapes_congratulations_screen.dart';
 import 'package:zuvio_kids/features/shapes/presentation/screens/shapes_hub_screen.dart';
 import 'package:zuvio_kids/features/shapes/presentation/screens/shapes_learning_screen.dart';
+import 'package:zuvio_kids/features/words/domain/entities/word_topic.dart';
+import 'package:zuvio_kids/features/words/presentation/screens/word_lesson_screen.dart';
+import 'package:zuvio_kids/features/words/presentation/screens/words_hub_screen.dart';
 
 /// Centralised route generator for ZuvioKids.
 /// Register every new named route here.
@@ -169,6 +172,21 @@ abstract final class AppRouter {
       case AppRoutes.adventureGame:
         return MaterialPageRoute(
           builder: (_) => const AdventureGameScreen(),
+          settings: settings,
+        );
+      case AppRoutes.foodHub:
+        return MaterialPageRoute(
+          builder: (_) => const WordsHubScreen(world: WordWorld.food),
+          settings: settings,
+        );
+      case AppRoutes.worldHub:
+        return MaterialPageRoute(
+          builder: (_) => const WordsHubScreen(world: WordWorld.around),
+          settings: settings,
+        );
+      case AppRoutes.wordsLesson:
+        return MaterialPageRoute(
+          builder: (_) => const WordLessonScreen(),
           settings: settings,
         );
 

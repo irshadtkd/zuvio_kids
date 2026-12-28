@@ -607,6 +607,18 @@ class _PuzzlesPainter extends CustomPainter {
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
+/// A single emoji picture, for the "Yummy Food" and "My World" cards.
+class EmojiVisual extends StatelessWidget {
+  const EmojiVisual(this.emoji, {super.key});
+
+  final String emoji;
+
+  @override
+  Widget build(BuildContext context) {
+    return Text(emoji, style: AppTextStyles.cardTitle.copyWith(height: 1.2));
+  }
+}
+
 /// Cute Warm Cartoon Paw Print visual for the "Animals" card.
 class AnimalsVisual extends StatelessWidget {
   const AnimalsVisual({super.key});

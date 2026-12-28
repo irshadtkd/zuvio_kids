@@ -1039,4 +1039,42 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get sillyMonsterButton => 'കുഞ്ഞു ഭൂതത്തെ ചിരിപ്പിക്കൂ';
+
+  @override
+  String get categoryFood => 'രുചിയുള്ള ഭക്ഷണം';
+
+  @override
+  String get categoryWorld => 'എന്റെ ലോകം';
+
+  @override
+  String get wordsHubGuide => 'കളിക്കാൻ ഒന്ന് തിരഞ്ഞെടുക്കൂ!';
+
+  @override
+  String get wordsFruits => 'പഴങ്ങൾ';
+
+  @override
+  String get wordsVegetables => 'പച്ചക്കറികൾ';
+
+  @override
+  String get wordsMeals => 'ഭക്ഷണവും മധുരവും';
+
+  @override
+  String get wordsVehicles => 'വാഹനങ്ങൾ';
+
+  @override
+  String get wordsBody => 'എന്റെ ശരീരം';
+
+  @override
+  String get wordsClothes => 'ഞാൻ ധരിക്കുന്നവ';
+
+  @override
+  String get wordsPlay => 'നമുക്ക് കളിക്കാം!';
+
+  @override
+  String wordsFind(String word) {
+    return 'കണ്ടുപിടിക്കൂ: $word';
+  }
+
+  @override
+  String get wordsPickAnother => 'മറ്റൊന്ന് തിരഞ്ഞെടുക്കൂ';
 }

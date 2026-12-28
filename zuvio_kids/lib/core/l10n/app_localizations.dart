@@ -2011,6 +2011,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Make the monster laugh'**
   String get sillyMonsterButton;
+
+  /// Title for the food words category
+  ///
+  /// In en, this message translates to:
+  /// **'Yummy Food'**
+  String get categoryFood;
+
+  /// Title for the everyday words category
+  ///
+  /// In en, this message translates to:
+  /// **'My World'**
+  String get categoryWorld;
+
+  /// Guide on the screen that lists word topics
+  ///
+  /// In en, this message translates to:
+  /// **'Pick one to play!'**
+  String get wordsHubGuide;
+
+  /// Word topic
+  ///
+  /// In en, this message translates to:
+  /// **'Fruits'**
+  String get wordsFruits;
+
+  /// Word topic
+  ///
+  /// In en, this message translates to:
+  /// **'Vegetables'**
+  String get wordsVegetables;
+
+  /// Word topic
+  ///
+  /// In en, this message translates to:
+  /// **'Food and Treats'**
+  String get wordsMeals;
+
+  /// Word topic
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicles'**
+  String get wordsVehicles;
+
+  /// Word topic
+  ///
+  /// In en, this message translates to:
+  /// **'My Body'**
+  String get wordsBody;
+
+  /// Word topic
+  ///
+  /// In en, this message translates to:
+  /// **'What I Wear'**
+  String get wordsClothes;
+
+  /// Button that starts the finding game
+  ///
+  /// In en, this message translates to:
+  /// **'Let us play!'**
+  String get wordsPlay;
+
+  /// Asks the child to find a picture
+  ///
+  /// In en, this message translates to:
+  /// **'Find: {word}'**
+  String wordsFind(String word);
+
+  /// Button that goes back to the word topics
+  ///
+  /// In en, this message translates to:
+  /// **'Pick another'**
+  String get wordsPickAnother;
 }
 
 class _AppLocalizationsDelegate

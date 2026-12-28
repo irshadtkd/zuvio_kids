@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zuvio_kids/core/l10n/app_localizations.dart';
 import 'package:zuvio_kids/core/utils/kid_sound_service.dart';
+import 'package:zuvio_kids/core/widgets/kid_fit_grid.dart';
 import 'package:zuvio_kids/core/widgets/kid_screen_scaler.dart';
 import 'package:zuvio_kids/features/adventure/presentation/widgets/adventure_banner.dart';
 import 'package:zuvio_kids/features/home/presentation/screens/home_screen.dart';
@@ -45,7 +46,7 @@ void main() {
 
       expect(find.byType(AdventureBanner), findsOneWidget);
       expect(find.byType(ListenPlayBanner), findsOneWidget);
-      expect(find.byType(CategoryCard), findsNWidgets(6));
+      expect(find.byType(CategoryCard), findsWidgets);
 
       // The giggling face plays a surprise without leaving Home
       final face = find.byType(SillyButton).first;
@@ -63,6 +64,17 @@ void main() {
       expect(find.byType(SillyPicture), findsNothing);
       // The card springs back to its own size
       expect(tester.getRect(face).width, moreOrLessEquals(faceWidth));
+
+      // Every card can be reached, down to the last one
+      await tester.scrollUntilVisible(
+        find.text('My World'),
+        80,
+        scrollable: find.descendant(
+          of: find.byType(KidFitGrid),
+          matching: find.byType(Scrollable),
+        ),
+      );
+      await tester.pump(const Duration(seconds: 1));
       expect(tester.takeException(), isNull);
     });
   }

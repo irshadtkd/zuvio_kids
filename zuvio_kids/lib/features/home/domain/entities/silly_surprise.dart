@@ -1,5 +1,14 @@
 /// The monsters that live on the Home cards.
-enum SillyMonster { alphabet, numbers, shapes, colors, animals, puzzles }
+enum SillyMonster {
+  alphabet,
+  numbers,
+  shapes,
+  colors,
+  animals,
+  puzzles,
+  food,
+  world,
+}
 
 /// A funny little lesson that a monster on a Home card acts out.
 /// Layer: Domain (pure Dart)

@@ -41,6 +41,7 @@ import 'package:zuvio_kids/features/onboarding/presentation/providers/onboarding
 import 'package:zuvio_kids/features/onboarding/presentation/widgets/animal_avatar.dart';
 import 'package:zuvio_kids/features/puzzle/presentation/providers/puzzle_provider.dart';
 import 'package:zuvio_kids/features/shapes/presentation/providers/shapes_provider.dart';
+import 'package:zuvio_kids/features/words/presentation/providers/words_provider.dart';
 
 /// Home dashboard screen.
 /// Tapping the avatar, name, or star badge opens a small bottom-sheet menu
@@ -207,6 +208,7 @@ class HomeScreen extends ConsumerWidget {
     await ref.read(streakNotifierProvider.notifier).clear();
     await ref.read(stickersNotifierProvider.notifier).clear();
     await ref.read(adventureProgressNotifierProvider.notifier).clear();
+    await ref.read(wordProgressNotifierProvider.notifier).clear();
     await ref.read(achievementsNotifierProvider.notifier).clearAll();
     if (!context.mounted) return;
     Navigator.pushNamedAndRemoveUntil(
@@ -368,7 +370,7 @@ class HomeScreen extends ConsumerWidget {
               ),
               const SizedBox(height: 18),
 
-              // ── 2×3 Learning Category Grid ────────────────────────────
+              // ── Learning Category Grid ────────────────────────────
               Expanded(
                 child: KidFitGrid(
                   columns: context.kidLayout(
@@ -378,7 +380,8 @@ class HomeScreen extends ConsumerWidget {
                   ),
                   spacing: 16,
                   maxAspectHeight: 1.05,
-                  minTileHeight: 120,
+                  minTileHeight: 100,
+                  peeksWhenScrolling: true,
                   children: [
                     SillyCategoryCard(
                       monster: SillyMonster.alphabet,
@@ -444,6 +447,26 @@ class HomeScreen extends ConsumerWidget {
                         ref.read(puzzleNotifierProvider.notifier).generateNewSet();
                         Navigator.pushNamed(context, AppRoutes.puzzleSessions);
                       },
+                    ),
+                    SillyCategoryCard(
+                      monster: SillyMonster.food,
+                      title: l10n.categoryFood,
+                      backgroundColor: themePalette.cardFood,
+                      entranceDelayMs: 450,
+                      buddyColor: AppColors.candyPrimary,
+                      buddyStyle: KidBuddyStyle.chefHat,
+                      visual: const EmojiVisual('🍎'),
+                      onTap: () => Navigator.pushNamed(context, AppRoutes.foodHub),
+                    ),
+                    SillyCategoryCard(
+                      monster: SillyMonster.world,
+                      title: l10n.categoryWorld,
+                      backgroundColor: themePalette.cardWorld,
+                      entranceDelayMs: 450,
+                      buddyColor: AppColors.progressYellow,
+                      buddyStyle: KidBuddyStyle.propellerCap,
+                      visual: const EmojiVisual('🚗'),
+                      onTap: () => Navigator.pushNamed(context, AppRoutes.worldHub),
                     ),
                   ],
                 ),

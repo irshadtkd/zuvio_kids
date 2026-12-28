@@ -23,6 +23,8 @@ class AppThemePalette extends ThemeExtension<AppThemePalette> {
     required this.cardColors,
     required this.cardAnimals,
     required this.cardPuzzles,
+    required this.cardFood,
+    required this.cardWorld,
     required this.sessionColors,
   });
 
@@ -41,6 +43,8 @@ class AppThemePalette extends ThemeExtension<AppThemePalette> {
   final Color cardColors;
   final Color cardAnimals;
   final Color cardPuzzles;
+  final Color cardFood;
+  final Color cardWorld;
   final List<Color> sessionColors;
 
   /// Default Sunny Sky Theme (Existing theme).
@@ -60,6 +64,8 @@ class AppThemePalette extends ThemeExtension<AppThemePalette> {
     cardColors: AppColors.cardLavender,
     cardAnimals: AppColors.cardPeach,
     cardPuzzles: AppColors.cardBlue,
+    cardFood: AppColors.cardCat,
+    cardWorld: AppColors.oceanCardTeal,
     sessionColors: [
       AppColors.cardYellow,
       AppColors.cardPink,
@@ -85,6 +91,8 @@ class AppThemePalette extends ThemeExtension<AppThemePalette> {
     cardColors: AppColors.candyCardPurple,
     cardAnimals: AppColors.candyCardPeach,
     cardPuzzles: AppColors.candyCardBlue,
+    cardFood: AppColors.sceneIcingLight,
+    cardWorld: AppColors.sceneSand,
     sessionColors: [
       AppColors.candyCardYellow,
       AppColors.candyCardPink,
@@ -110,6 +118,8 @@ class AppThemePalette extends ThemeExtension<AppThemePalette> {
     cardColors: AppColors.meadowCardViolet,
     cardAnimals: AppColors.meadowCardOrange,
     cardPuzzles: AppColors.meadowCardSky,
+    cardFood: AppColors.cardCat,
+    cardWorld: AppColors.oceanCardTeal,
     sessionColors: [
       AppColors.meadowCardYellow,
       AppColors.meadowCardCoral,
@@ -135,6 +145,8 @@ class AppThemePalette extends ThemeExtension<AppThemePalette> {
     cardColors: AppColors.cardLavender,
     cardAnimals: AppColors.cardPeach,
     cardPuzzles: AppColors.oceanCardBlue,
+    cardFood: AppColors.cardCat,
+    cardWorld: AppColors.cardGreen,
     sessionColors: [
       AppColors.cardYellow,
       AppColors.oceanCardTeal,
@@ -160,6 +172,8 @@ class AppThemePalette extends ThemeExtension<AppThemePalette> {
     cardColors: AppColors.candyCardPurple,
     cardAnimals: AppColors.candyCardPeach,
     cardPuzzles: AppColors.candyCardBlue,
+    cardFood: AppColors.sceneIcingLight,
+    cardWorld: AppColors.sceneMoon,
     sessionColors: [
       AppColors.candyYellow,
       AppColors.candyCardPink,
@@ -201,6 +215,8 @@ class AppThemePalette extends ThemeExtension<AppThemePalette> {
     Color? cardColors,
     Color? cardAnimals,
     Color? cardPuzzles,
+    Color? cardFood,
+    Color? cardWorld,
     List<Color>? sessionColors,
   }) {
     return AppThemePalette(
@@ -219,6 +235,8 @@ class AppThemePalette extends ThemeExtension<AppThemePalette> {
       cardColors: cardColors ?? this.cardColors,
       cardAnimals: cardAnimals ?? this.cardAnimals,
       cardPuzzles: cardPuzzles ?? this.cardPuzzles,
+      cardFood: cardFood ?? this.cardFood,
+      cardWorld: cardWorld ?? this.cardWorld,
       sessionColors: sessionColors ?? this.sessionColors,
     );
   }
@@ -251,6 +269,8 @@ class AppThemePalette extends ThemeExtension<AppThemePalette> {
       cardColors: Color.lerp(cardColors, other.cardColors, t) ?? cardColors,
       cardAnimals: Color.lerp(cardAnimals, other.cardAnimals, t) ?? cardAnimals,
       cardPuzzles: Color.lerp(cardPuzzles, other.cardPuzzles, t) ?? cardPuzzles,
+      cardFood: Color.lerp(cardFood, other.cardFood, t) ?? cardFood,
+      cardWorld: Color.lerp(cardWorld, other.cardWorld, t) ?? cardWorld,
       sessionColors: sessionColors,
     );
   }

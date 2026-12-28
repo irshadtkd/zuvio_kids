@@ -9,7 +9,7 @@ import 'package:zuvio_kids/core/theme/app_theme_palette.dart';
 import 'package:zuvio_kids/core/widgets/kid_button.dart';
 import 'package:zuvio_kids/core/widgets/kid_idle.dart';
 import 'package:zuvio_kids/core/widgets/kid_pop_in.dart';
-import 'package:zuvio_kids/features/adventure/presentation/widgets/adventure_star_row.dart';
+import 'package:zuvio_kids/core/widgets/kid_star_row.dart';
 
 /// Celebrates a finished step and leads on to the next one.
 /// Layer: Presentation Widget
@@ -72,7 +72,7 @@ class AdventureResultView extends StatelessWidget {
                         borderRadius:
                             BorderRadius.circular(AppSizes.radiusCircle),
                       ),
-                      child: AdventureStarRow(earned: stars, size: 56),
+                      child: KidStarRow(earned: stars, size: 56),
                     ),
                   ),
                 ],

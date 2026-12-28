@@ -28,6 +28,8 @@ class SillySurpriseData {
         SillyMonster.colors => _colors,
         SillyMonster.animals => _animals,
         SillyMonster.puzzles => _riddles,
+        SillyMonster.food => _food,
+        SillyMonster.world => _world,
       };
 
   /// Letter, picture, word and joke. "Letter a" is said instead of "A",
@@ -228,6 +230,68 @@ class SillySurpriseData {
       line: 'Who am I? I am very big, and my nose is very, very long!',
       emoji: '🐘',
       answerLine: 'An elephant! Do not step on my toe!',
+    ),
+  ];
+
+  static const List<SillySurprise> _food = [
+    SillySurprise(
+      line: 'I am a chef! Today I made shoe soup! Yuck! Just joking!',
+      emoji: '🍲',
+    ),
+    SillySurprise(
+      line: 'I ate a hot chilli! Hot, hot, hot! Water, please!',
+      emoji: '🌶️',
+    ),
+    SillySurprise(
+      line: 'I put a cake on my head! Do you like my new hat?',
+      emoji: '🎂',
+    ),
+    SillySurprise(
+      line: 'Pop, pop, pop! My corn is now popcorn!',
+      emoji: '🍿',
+    ),
+    SillySurprise(
+      line: 'I ate noodles! Slurp! One is stuck to my nose!',
+      emoji: '🍜',
+    ),
+    SillySurprise(
+      line: 'Eat your carrots! Then you can hop like a rabbit!',
+      emoji: '🥕',
+    ),
+    SillySurprise(
+      line: 'My ice cream fell down! Splat! Oh no!',
+      emoji: '🍦',
+    ),
+  ];
+
+  static const List<SillySurprise> _world = [
+    SillySurprise(
+      line: 'Beep, beep! I am a car! Oops, I forgot my wheels!',
+      emoji: '🚗',
+    ),
+    SillySurprise(
+      line: 'Three, two, one, blast off! Hello, moon!',
+      emoji: '🚀',
+    ),
+    SillySurprise(
+      line: 'Touch your nose! Honk, honk! Hee hee!',
+      emoji: '👃',
+    ),
+    SillySurprise(
+      line: 'Choo, choo! All aboard the silly train!',
+      emoji: '🚂',
+    ),
+    SillySurprise(
+      line: 'Give me a high five! Ouch! You are so strong!',
+      emoji: '✋',
+    ),
+    SillySurprise(
+      line: 'I put my shoes on my ears! Is that right?',
+      emoji: '👟',
+    ),
+    SillySurprise(
+      line: 'Let us fly! Flap, flap, flap! Oh no, I need a plane!',
+      emoji: '✈️',
     ),
   ];
 }

@@ -1486,5 +1486,58 @@
   "sillyMonsterButton": "Make the monster laugh",
   "@sillyMonsterButton": {
     "description": "Screen reader label of the giggling face on a Home card"
+  },
+  "categoryFood": "Yummy Food",
+  "@categoryFood": {
+    "description": "Title for the food words category"
+  },
+  "categoryWorld": "My World",
+  "@categoryWorld": {
+    "description": "Title for the everyday words category"
+  },
+  "wordsHubGuide": "Pick one to play!",
+  "@wordsHubGuide": {
+    "description": "Guide on the screen that lists word topics"
+  },
+  "wordsFruits": "Fruits",
+  "@wordsFruits": {
+    "description": "Word topic"
+  },
+  "wordsVegetables": "Vegetables",
+  "@wordsVegetables": {
+    "description": "Word topic"
+  },
+  "wordsMeals": "Food and Treats",
+  "@wordsMeals": {
+    "description": "Word topic"
+  },
+  "wordsVehicles": "Vehicles",
+  "@wordsVehicles": {
+    "description": "Word topic"
+  },
+  "wordsBody": "My Body",
+  "@wordsBody": {
+    "description": "Word topic"
+  },
+  "wordsClothes": "What I Wear",
+  "@wordsClothes": {
+    "description": "Word topic"
+  },
+  "wordsPlay": "Let us play!",
+  "@wordsPlay": {
+    "description": "Button that starts the finding game"
+  },
+  "wordsFind": "Find: {word}",
+  "@wordsFind": {
+    "description": "Asks the child to find a picture",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "wordsPickAnother": "Pick another",
+  "@wordsPickAnother": {
+    "description": "Button that goes back to the word topics"
   }
 }

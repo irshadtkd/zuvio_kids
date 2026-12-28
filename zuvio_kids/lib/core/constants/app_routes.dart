@@ -29,4 +29,7 @@ abstract final class AppRoutes {
   static const String stickers = '/stickers';
   static const String adventure = '/adventure';
   static const String adventureGame = '/adventure/game';
+  static const String foodHub = '/words/food';
+  static const String worldHub = '/words/world';
+  static const String wordsLesson = '/words/lesson';
 }

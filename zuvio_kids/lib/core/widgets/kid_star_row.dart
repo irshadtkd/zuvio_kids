@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:zuvio_kids/core/constants/app_colors.dart';
 
 /// Three stars, with the first [earned] ones lit up.
-/// Layer: Presentation Widget
-class AdventureStarRow extends StatelessWidget {
-  const AdventureStarRow({super.key, required this.earned, required this.size});
+/// Layer: Core Widget
+class KidStarRow extends StatelessWidget {
+  const KidStarRow({super.key, required this.earned, required this.size});
 
   static const int total = 3;
 

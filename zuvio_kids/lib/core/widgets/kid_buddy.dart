@@ -5,7 +5,16 @@ import 'package:zuvio_kids/core/constants/app_colors.dart';
 import 'package:zuvio_kids/core/utils/kid_motion.dart';
 
 /// What a [KidBuddy] wears on top of its head.
-enum KidBuddyStyle { roundEars, antennae, horns, hairTuft, pointyEars, sprout }
+enum KidBuddyStyle {
+  roundEars,
+  antennae,
+  horns,
+  hairTuft,
+  pointyEars,
+  sprout,
+  chefHat,
+  propellerCap,
+}
 
 /// Friendly round monster that blinks, looks around and waves, holding [child]
 /// on its tummy.
@@ -204,6 +213,27 @@ void _topper(Canvas canvas, double s, Color color, Color dark, int style, double
         AppColors.cardPink,
       );
     }
+  } else if (style == 6) {
+    for (var i = -1; i <= 1; i++) {
+      final puff = Offset(s * (0.5 + i * 0.12), s * (0.1 + i * i * 0.01));
+      canvas.drawCircle(puff, s * 0.09, _fill(AppColors.surface));
+    }
+    canvas.drawRect(
+      Rect.fromCenter(center: Offset(s * 0.5, s * 0.17), width: s * 0.3, height: s * 0.1),
+      _fill(AppColors.surfaceVariant),
+    );
+  } else if (style == 7) {
+    canvas.drawArc(
+      Rect.fromCenter(center: Offset(s * 0.5, s * 0.21), width: s * 0.4, height: s * 0.24),
+      math.pi,
+      math.pi,
+      true,
+      _fill(AppColors.numberCoral),
+    );
+    final tip = Offset(s * 0.5, s * 0.04);
+    canvas.drawLine(Offset(s * 0.5, s * 0.1), tip, _stroke(AppColors.navy, s * 0.025));
+    // Growing and shrinking looks like spinning from the side
+    _oval(canvas, tip, s * (0.08 + 0.26 * sway.abs()), s * 0.05, _fill(AppColors.sceneSun));
   } else {
     final tip = Offset(s * (0.5 + sway * 0.02), s * 0.09);
     canvas.drawLine(Offset(s * 0.5, s * 0.22), tip, _stroke(AppColors.sceneStem, s * 0.035));

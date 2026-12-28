@@ -10,9 +10,9 @@ import 'package:zuvio_kids/core/utils/kid_sound_service.dart';
 import 'package:zuvio_kids/core/utils/kid_voice_lines.dart';
 import 'package:zuvio_kids/core/widgets/animated_kid_background.dart';
 import 'package:zuvio_kids/core/widgets/kid_back_button.dart';
+import 'package:zuvio_kids/core/widgets/kid_star_row.dart';
 import 'package:zuvio_kids/features/adventure/domain/entities/adventure_stop.dart';
 import 'package:zuvio_kids/features/adventure/presentation/providers/adventure_provider.dart';
-import 'package:zuvio_kids/features/adventure/presentation/widgets/adventure_star_row.dart';
 import 'package:zuvio_kids/features/adventure/presentation/widgets/adventure_trail.dart';
 import 'package:zuvio_kids/features/onboarding/presentation/providers/onboarding_provider.dart';
 import 'package:zuvio_kids/features/onboarding/presentation/widgets/kid_guide_banner.dart';
@@ -114,7 +114,7 @@ class _StarsPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final won = starsByStop.values.fold(0, (sum, stars) => sum + stars);
-    final total = AdventurePath.stops.length * AdventureStarRow.total;
+    final total = AdventurePath.stops.length * KidStarRow.total;
 
     return Container(
       padding: const EdgeInsets.symmetric(

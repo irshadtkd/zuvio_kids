@@ -44,6 +44,19 @@ abstract final class KidVoiceLines {
   static const String adventureAllDone =
       'Wow! You walked the whole path! You are a superstar!';
 
+  // ── Words ─────────────────────────────────────────────────────────────
+  static const String foodHub = 'Yum, yum! I am so hungry! Tap a card!';
+  static const String worldHub = 'Let us look all around us! Tap a card!';
+
+  static String findWord(String word) => 'Can you find the $word?';
+
+  static String foundWord(String cheer, String word) =>
+      '$cheer You found the $word!';
+
+  /// Names what was tapped, so a wrong answer teaches too.
+  static String otherWord(String tapped, String word) =>
+      'Oh, you tapped the $tapped! Can you find the $word?';
+
   // ── Stickers ──────────────────────────────────────────────────────────
   static const String stickersIntro = 'Wow! Look at your stickers! Tap one!';
   static const String stickersEmpty =
