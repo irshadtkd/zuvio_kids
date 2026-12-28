@@ -1036,4 +1036,7 @@ class AppLocalizationsMl extends AppLocalizations {
   String adventureStep(int step, int total) {
     return 'പടി $step / $total';
   }
+
+  @override
+  String get sillyMonsterButton => 'കുഞ്ഞു ഭൂതത്തെ ചിരിപ്പിക്കൂ';
 }

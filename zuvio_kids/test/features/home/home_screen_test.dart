@@ -8,6 +8,8 @@ import 'package:zuvio_kids/core/widgets/kid_screen_scaler.dart';
 import 'package:zuvio_kids/features/adventure/presentation/widgets/adventure_banner.dart';
 import 'package:zuvio_kids/features/home/presentation/screens/home_screen.dart';
 import 'package:zuvio_kids/features/home/presentation/widgets/category_card.dart';
+import 'package:zuvio_kids/features/home/presentation/widgets/silly_button.dart';
+import 'package:zuvio_kids/features/home/presentation/widgets/silly_picture.dart';
 import 'package:zuvio_kids/features/listening/presentation/widgets/listen_play_banner.dart';
 
 const _sizes = {
@@ -44,6 +46,23 @@ void main() {
       expect(find.byType(AdventureBanner), findsOneWidget);
       expect(find.byType(ListenPlayBanner), findsOneWidget);
       expect(find.byType(CategoryCard), findsNWidgets(6));
+
+      // The giggling face plays a surprise without leaving Home
+      final face = find.byType(SillyButton).first;
+      final faceWidth = tester.getRect(face).width;
+      // Held for a moment, like a child does, so the card reacts as well
+      final finger = await tester.startGesture(tester.getCenter(face));
+      await tester.pump(const Duration(milliseconds: 200));
+      await finger.up();
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.byType(SillyPicture), findsOneWidget);
+      expect(find.byType(HomeScreen), findsOneWidget);
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pump();
+      expect(find.byType(SillyPicture), findsNothing);
+      // The card springs back to its own size
+      expect(tester.getRect(face).width, moreOrLessEquals(faceWidth));
       expect(tester.takeException(), isNull);
     });
   }

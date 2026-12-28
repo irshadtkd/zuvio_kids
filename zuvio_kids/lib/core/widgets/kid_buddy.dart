@@ -17,12 +17,16 @@ class KidBuddy extends StatefulWidget {
     required this.style,
     required this.size,
     required this.child,
+    this.isLaughing = false,
   });
 
   final Color color;
   final KidBuddyStyle style;
   final double size;
   final Widget child;
+
+  /// Squeezes its eyes shut and opens its mouth wide.
+  final bool isLaughing;
 
   @override
   State<KidBuddy> createState() => _KidBuddyState();
@@ -75,6 +79,7 @@ class _KidBuddyState extends State<KidBuddy>
                 painter: _KidBuddyPainter(
                   color: widget.color,
                   style: widget.style,
+                  isLaughing: widget.isLaughing,
                   animation: _controller,
                 ),
               ),
@@ -97,11 +102,13 @@ class _KidBuddyPainter extends CustomPainter {
   const _KidBuddyPainter({
     required this.color,
     required this.style,
+    required this.isLaughing,
     required this.animation,
   }) : super(repaint: animation);
 
   final Color color;
   final KidBuddyStyle style;
+  final bool isLaughing;
   final Animation<double> animation;
 
   @override
@@ -113,6 +120,7 @@ class _KidBuddyPainter extends CustomPainter {
       Color.lerp(color, Colors.black, 0.18)!,
       style.index,
       animation.value,
+      isLaughing: isLaughing,
     );
   }
 
@@ -120,6 +128,7 @@ class _KidBuddyPainter extends CustomPainter {
   bool shouldRepaint(covariant _KidBuddyPainter oldDelegate) =>
       oldDelegate.color != color ||
       oldDelegate.style != style ||
+      oldDelegate.isLaughing != isLaughing ||
       oldDelegate.animation != animation;
 }
 
@@ -204,7 +213,15 @@ void _topper(Canvas canvas, double s, Color color, Color dark, int style, double
 }
 
 /// Draws the buddy in an [s] by [s] square. [t] runs from 0 to 1.
-void _paintBuddy(Canvas canvas, double s, Color color, Color dark, int style, double t) {
+void _paintBuddy(
+  Canvas canvas,
+  double s,
+  Color color,
+  Color dark,
+  int style,
+  double t, {
+  required bool isLaughing,
+}) {
   final sway = math.sin(t * 6 * math.pi);
   final look = math.sin(t * 2 * math.pi);
 
@@ -235,7 +252,17 @@ void _paintBuddy(Canvas canvas, double s, Color color, Color dark, int style, do
   final isBlinking = (t * 2) % 1 > 0.95;
   for (var side = -1; side <= 1; side += 2) {
     final eye = Offset(s * (0.5 + side * 0.125), s * 0.285);
-    if (isBlinking) {
+    if (isLaughing) {
+      final lid = Path()
+        ..moveTo(eye.dx - s * 0.07, eye.dy + s * 0.03)
+        ..quadraticBezierTo(
+          eye.dx,
+          eye.dy - s * 0.07,
+          eye.dx + s * 0.07,
+          eye.dy + s * 0.03,
+        );
+      canvas.drawPath(lid, _stroke(AppColors.navy, s * 0.032));
+    } else if (isBlinking) {
       final lid = Path();
       lid.moveTo(eye.dx - s * 0.07, eye.dy);
       lid.quadraticBezierTo(eye.dx, eye.dy + s * 0.06, eye.dx + s * 0.07, eye.dy);
@@ -246,5 +273,21 @@ void _paintBuddy(Canvas canvas, double s, Color color, Color dark, int style, do
       canvas.drawCircle(Offset(eye.dx + look * s * 0.03 + s * 0.02, eye.dy - s * 0.012), s * 0.02, _fill(Colors.white));
     }
     _oval(canvas, Offset(s * (0.5 + side * 0.28), s * 0.385), s * 0.1, s * 0.06, _fill(AppColors.cardPink.withValues(alpha: 0.8)));
+  }
+  if (isLaughing) {
+    final mouth = Rect.fromCenter(
+      center: Offset(s * 0.5, s * 0.36),
+      width: s * 0.22,
+      height: s * 0.17,
+    );
+    // The flat top makes it a wide grin
+    canvas.drawArc(mouth, 0, math.pi, true, _fill(AppColors.navy));
+    _oval(
+      canvas,
+      Offset(s * 0.5, s * 0.42),
+      s * 0.1,
+      s * 0.04,
+      _fill(AppColors.numberCoral),
+    );
   }
 }

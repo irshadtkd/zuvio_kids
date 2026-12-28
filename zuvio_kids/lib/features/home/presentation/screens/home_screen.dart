@@ -27,8 +27,11 @@ import 'package:zuvio_kids/features/adventure/presentation/widgets/adventure_ban
 import 'package:zuvio_kids/features/alphabet/presentation/providers/alphabet_provider.dart';
 import 'package:zuvio_kids/features/animals/presentation/providers/animals_provider.dart';
 import 'package:zuvio_kids/features/colors/presentation/providers/colors_provider.dart';
+import 'package:zuvio_kids/features/home/domain/entities/silly_surprise.dart';
+import 'package:zuvio_kids/features/home/presentation/providers/silly_surprise_provider.dart';
 import 'package:zuvio_kids/features/home/presentation/widgets/animated_background.dart';
 import 'package:zuvio_kids/features/home/presentation/widgets/category_card.dart';
+import 'package:zuvio_kids/features/home/presentation/widgets/silly_category_card.dart';
 import 'package:zuvio_kids/features/home/presentation/widgets/star_badge.dart';
 import 'package:zuvio_kids/features/home/presentation/widgets/theme_selection_dialog.dart';
 import 'package:zuvio_kids/features/listening/presentation/providers/listening_provider.dart';
@@ -47,6 +50,7 @@ class HomeScreen extends ConsumerWidget {
 
   /// Shows a compact bottom-sheet menu.
   Future<void> _showProfileMenu(BuildContext context, WidgetRef ref) async {
+    ref.read(sillySurpriseNotifierProvider.notifier).stop();
     final l10n = AppLocalizations.of(context)!;
 
     await showModalBottomSheet<void>(
@@ -212,8 +216,11 @@ class HomeScreen extends ConsumerWidget {
     );
   }
 
-  void _openTrophyRoom(BuildContext context) {
-    Navigator.pushNamed(context, AppRoutes.trophyRoom);
+  /// Opens [route] after quieting any silly monster, so it doesn't talk over
+  /// the next screen.
+  void _open(BuildContext context, WidgetRef ref, String route) {
+    ref.read(sillySurpriseNotifierProvider.notifier).stop();
+    Navigator.pushNamed(context, route);
   }
 
   @override
@@ -301,7 +308,7 @@ class HomeScreen extends ConsumerWidget {
                   // Trophy room access
                   KidBounce(
                     child: GestureDetector(
-                      onTap: () => _openTrophyRoom(context),
+                      onTap: () => _open(context, ref, AppRoutes.trophyRoom),
                       child: Container(
                         width: 48,
                         height: 48,
@@ -349,14 +356,13 @@ class HomeScreen extends ConsumerWidget {
                   starsByStop:
                       ref.watch(adventureProgressNotifierProvider).valueOrNull ??
                           const {},
-                  onTap: () =>
-                      Navigator.pushNamed(context, AppRoutes.adventure),
+                  onTap: () => _open(context, ref, AppRoutes.adventure),
                 ),
                 listenAndPlay: ListenPlayBanner(
                   friendAvatar: avatar,
                   onTap: () {
                     ref.read(listeningNotifierProvider.notifier).start();
-                    Navigator.pushNamed(context, AppRoutes.listening);
+                    _open(context, ref, AppRoutes.listening);
                   },
                 ),
               ),
@@ -374,7 +380,8 @@ class HomeScreen extends ConsumerWidget {
                   maxAspectHeight: 1.05,
                   minTileHeight: 120,
                   children: [
-                    CategoryCard(
+                    SillyCategoryCard(
+                      monster: SillyMonster.alphabet,
                       title: l10n.categoryAlphabet,
                       backgroundColor: themePalette.cardAlphabet,
                       buddyColor: AppColors.numberCoral,
@@ -382,7 +389,8 @@ class HomeScreen extends ConsumerWidget {
                       visual: const AlphabetVisual(),
                       onTap: () => Navigator.pushNamed(context, AppRoutes.alphabetHub),
                     ),
-                    CategoryCard(
+                    SillyCategoryCard(
+                      monster: SillyMonster.numbers,
                       title: l10n.categoryNumbers,
                       backgroundColor: themePalette.cardNumbers,
                       entranceDelayMs: 90,
@@ -391,7 +399,8 @@ class HomeScreen extends ConsumerWidget {
                       visual: const NumbersVisual(),
                       onTap: () => Navigator.pushNamed(context, AppRoutes.numbersHub),
                     ),
-                    CategoryCard(
+                    SillyCategoryCard(
+                      monster: SillyMonster.shapes,
                       title: l10n.categoryShapes,
                       backgroundColor: themePalette.cardShapes,
                       entranceDelayMs: 180,
@@ -400,7 +409,8 @@ class HomeScreen extends ConsumerWidget {
                       visual: const ShapesVisual(),
                       onTap: () => Navigator.pushNamed(context, AppRoutes.shapesHub),
                     ),
-                    CategoryCard(
+                    SillyCategoryCard(
+                      monster: SillyMonster.colors,
                       title: l10n.categoryColors,
                       backgroundColor: themePalette.cardColors,
                       entranceDelayMs: 270,
@@ -412,7 +422,8 @@ class HomeScreen extends ConsumerWidget {
                         Navigator.pushNamed(context, AppRoutes.colorsLearning);
                       },
                     ),
-                    CategoryCard(
+                    SillyCategoryCard(
+                      monster: SillyMonster.animals,
                       title: l10n.categoryAnimals,
                       backgroundColor: themePalette.cardAnimals,
                       entranceDelayMs: 360,
@@ -421,7 +432,8 @@ class HomeScreen extends ConsumerWidget {
                       visual: const AnimalsVisual(),
                       onTap: () => Navigator.pushNamed(context, AppRoutes.animalsHub),
                     ),
-                    CategoryCard(
+                    SillyCategoryCard(
+                      monster: SillyMonster.puzzles,
                       title: l10n.categoryPuzzles,
                       backgroundColor: themePalette.cardPuzzles,
                       entranceDelayMs: 450,
@@ -440,9 +452,10 @@ class HomeScreen extends ConsumerWidget {
           ),
         ),
           const Positioned(
-            right: 18,
-            bottom: 12,
-            child: FloatingMascot(size: 58),
+            // Small and in the corner, so it doesn't cover a card's title
+            right: 12,
+            bottom: 4,
+            child: FloatingMascot(size: 48),
           ),
         ],
       ),

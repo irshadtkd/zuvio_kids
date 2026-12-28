@@ -2005,6 +2005,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Step {step} of {total}'**
   String adventureStep(int step, int total);
+
+  /// Screen reader label of the giggling face on a Home card
+  ///
+  /// In en, this message translates to:
+  /// **'Make the monster laugh'**
+  String get sillyMonsterButton;
 }
 
 class _AppLocalizationsDelegate

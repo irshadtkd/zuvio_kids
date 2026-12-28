@@ -4,6 +4,11 @@ import 'package:zuvio_kids/core/constants/app_colors.dart';
 import 'package:zuvio_kids/core/theme/app_text_styles.dart';
 import 'package:zuvio_kids/core/utils/kid_sound_service.dart';
 import 'package:zuvio_kids/core/widgets/kid_buddy.dart';
+import 'package:zuvio_kids/core/widgets/kid_pop_in.dart';
+import 'package:zuvio_kids/core/widgets/kid_silly_dance.dart';
+import 'package:zuvio_kids/features/home/presentation/providers/silly_surprise_notifier.dart';
+import 'package:zuvio_kids/features/home/presentation/widgets/silly_button.dart';
+import 'package:zuvio_kids/features/home/presentation/widgets/silly_picture.dart';
 
 /// Kid-friendly interactive category card on the home dashboard.
 /// Features: a waving monster, stagger entrance pop-in, gentle idle float,
@@ -17,6 +22,8 @@ class CategoryCard extends StatefulWidget {
     required this.buddyStyle,
     required this.visual,
     this.onTap,
+    this.show,
+    this.onSillyTap,
     this.entranceDelayMs = 0,
   });
 
@@ -28,6 +35,13 @@ class CategoryCard extends StatefulWidget {
   final KidBuddyStyle buddyStyle;
   final Widget visual;
   final VoidCallback? onTap;
+
+  /// What the monster is acting out right now, if anything.
+  final SillyShow? show;
+
+  /// Called when the giggling face is tapped. Without it, there is no face.
+  final VoidCallback? onSillyTap;
+
   /// Milliseconds delay before the entrance animation starts (stagger effect).
   final int entranceDelayMs;
 
@@ -87,7 +101,7 @@ class _CategoryCardState extends State<CategoryCard>
         weight: 30,
       ),
       TweenSequenceItem(
-        tween: Tween<double>(begin: 0.90, end: 1.06)
+        tween: Tween<double>(begin: 0.90, end: 1.0)
             .chain(CurveTween(curve: Curves.elasticOut)),
         weight: 70,
       ),
@@ -123,6 +137,8 @@ class _CategoryCardState extends State<CategoryCard>
 
   @override
   Widget build(BuildContext context) {
+    final onSillyTap = widget.onSillyTap;
+
     return AnimatedBuilder(
       animation: Listenable.merge([
         _entranceController,
@@ -219,11 +235,12 @@ class _CategoryCardState extends State<CategoryCard>
                       Expanded(
                         child: LayoutBuilder(
                           builder: (context, constraints) => Center(
-                            child: KidBuddy(
+                            child: _SillyBuddy(
                               color: widget.buddyColor,
                               style: widget.buddyStyle,
                               size: constraints.biggest.shortestSide,
-                              child: widget.visual,
+                              visual: widget.visual,
+                              show: widget.show,
                             ),
                           ),
                         ),
@@ -244,9 +261,80 @@ class _CategoryCardState extends State<CategoryCard>
                     ],
                   ),
                 ),
+                if (onSillyTap != null)
+                  Positioned(
+                    top: 0,
+                    right: 0,
+                    child: SillyButton(
+                      isActive: widget.show != null,
+                      onTap: onSillyTap,
+                    ),
+                  ),
               ],
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The card's monster. During a show it laughs, dances, and swaps the picture
+/// on its tummy. It may change color too.
+class _SillyBuddy extends StatelessWidget {
+  const _SillyBuddy({
+    required this.color,
+    required this.style,
+    required this.size,
+    required this.visual,
+    required this.show,
+  });
+
+  final Color color;
+  final KidBuddyStyle style;
+  final double size;
+  final Widget visual;
+  final SillyShow? show;
+
+  static Color? _colorOf(String? colorId) => switch (colorId) {
+        'red' => AppColors.error,
+        'yellow' => AppColors.candyYellow,
+        'green' => AppColors.kidGreen,
+        'blue' => AppColors.primary,
+        'orange' => AppColors.accent,
+        'purple' => AppColors.spacePrimary,
+        'pink' => AppColors.candyCardPink,
+        _ => null,
+      };
+
+  @override
+  Widget build(BuildContext context) {
+    final show = this.show;
+
+    return KidSillyDance(
+      // Dances again when the answer to a riddle comes out
+      trigger:
+          show == null ? null : show.number * 2 + (show.isRevealed ? 1 : 0),
+      // Every monster has its own dance
+      move: KidDanceMove.values[style.index % KidDanceMove.values.length],
+      child: TweenAnimationBuilder<Color?>(
+        tween: ColorTween(end: _colorOf(show?.surprise.colorId) ?? color),
+        duration: const Duration(milliseconds: 600),
+        builder: (context, shownColor, _) => KidBuddy(
+          color: shownColor ?? color,
+          style: style,
+          size: size,
+          // Riddles are serious until the answer is out
+          isLaughing: show?.isRevealed ?? false,
+          child: show == null
+              ? visual
+              : KidPopIn(
+                  key: ValueKey((show.number, show.isRevealed)),
+                  child: SillyPicture(
+                    surprise: show.surprise,
+                    isRevealed: show.isRevealed,
+                  ),
+                ),
         ),
       ),
     );

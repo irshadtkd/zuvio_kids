@@ -1482,5 +1482,9 @@
         "type": "int"
       }
     }
+  },
+  "sillyMonsterButton": "Make the monster laugh",
+  "@sillyMonsterButton": {
+    "description": "Screen reader label of the giggling face on a Home card"
   }
 }

@@ -1026,4 +1026,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String adventureStep(int step, int total) {
     return 'Step $step of $total';
   }
+
+  @override
+  String get sillyMonsterButton => 'Make the monster laugh';
 }
