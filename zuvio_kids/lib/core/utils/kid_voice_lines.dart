@@ -34,6 +34,16 @@ abstract final class KidVoiceLines {
   static String wonSticker(String cheer, String animal) =>
       '$cheer You won the $animal sticker!';
 
+  // ── Adventure Path ────────────────────────────────────────────────────
+  static const String adventureMap =
+      'Let us go on an adventure! Tap the animal that wiggles!';
+  static const String memoryGame = 'Turn over two cards. Find two the same!';
+
+  static String foundPair(String cheer, String animal) =>
+      '$cheer You found the $animal pair!';
+  static const String adventureAllDone =
+      'Wow! You walked the whole path! You are a superstar!';
+
   // ── Stickers ──────────────────────────────────────────────────────────
   static const String stickersIntro = 'Wow! Look at your stickers! Tap one!';
   static const String stickersEmpty =

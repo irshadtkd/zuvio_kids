@@ -5,7 +5,7 @@ import 'package:zuvio_kids/core/constants/app_sizes.dart';
 
 /// Lays out [count] square tiles as large as the space allows, picking the
 /// number of columns that makes them biggest.
-/// Layer: Presentation Widget
+/// Layer: Core Widget
 class FittedTiles extends StatelessWidget {
   const FittedTiles({
     super.key,

@@ -43,6 +43,7 @@ abstract final class CommonKeys {
   static const String prefStreakRecord = 'pref_streak_record';
   static const String prefUnlockedBadges = 'pref_unlocked_badges';
   static const String prefStickers = 'pref_stickers';
+  static const String prefAdventureStars = 'pref_adventure_stars';
 
   // ── Animals Session Identifiers ───────────────────────────────────────
   static const String sessionAnimals1 = 'animals_session_1';

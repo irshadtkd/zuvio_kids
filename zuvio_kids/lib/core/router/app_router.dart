@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:zuvio_kids/core/constants/app_routes.dart';
 import 'package:zuvio_kids/core/l10n/app_localizations.dart';
 import 'package:zuvio_kids/features/achievements/presentation/screens/trophy_room_screen.dart';
+import 'package:zuvio_kids/features/adventure/presentation/screens/adventure_game_screen.dart';
+import 'package:zuvio_kids/features/adventure/presentation/screens/adventure_map_screen.dart';
 import 'package:zuvio_kids/features/alphabet/presentation/screens/alphabet_congratulations_screen.dart';
 import 'package:zuvio_kids/features/alphabet/presentation/screens/alphabet_hub_screen.dart';
 import 'package:zuvio_kids/features/alphabet/presentation/screens/alphabet_learning_screen.dart';
@@ -157,6 +159,16 @@ abstract final class AppRouter {
       case AppRoutes.trophyRoom:
         return MaterialPageRoute(
           builder: (_) => const TrophyRoomScreen(),
+          settings: settings,
+        );
+      case AppRoutes.adventure:
+        return MaterialPageRoute(
+          builder: (_) => const AdventureMapScreen(),
+          settings: settings,
+        );
+      case AppRoutes.adventureGame:
+        return MaterialPageRoute(
+          builder: (_) => const AdventureGameScreen(),
           settings: settings,
         );
 

@@ -1430,5 +1430,57 @@
   "btnErase": "Erase",
   "@btnErase": {
     "description": "Button that confirms erasing all progress"
+  },
+  "adventureTitle": "Adventure Path",
+  "@adventureTitle": {
+    "description": "Name of the step-by-step path of learning games"
+  },
+  "adventureAllDone": "You finished the path!",
+  "@adventureAllDone": {
+    "description": "Shown when every step of the path is finished"
+  },
+  "adventureMapGuide": "Tap the animal that wiggles!",
+  "@adventureMapGuide": {
+    "description": "Guide text on the Adventure Path screen"
+  },
+  "adventureOddHint": "Which one is different?",
+  "@adventureOddHint": {
+    "description": "Hint for the odd one out game"
+  },
+  "adventurePatternHint": "What comes next?",
+  "@adventurePatternHint": {
+    "description": "Hint for the pattern game"
+  },
+  "adventureLetterHint": "Which letter does it start with?",
+  "@adventureLetterHint": {
+    "description": "Hint for the first letter game"
+  },
+  "adventureMoreHint": "Which one has more?",
+  "@adventureMoreHint": {
+    "description": "Hint for the which has more game"
+  },
+  "adventureMemoryHint": "Find two the same!",
+  "@adventureMemoryHint": {
+    "description": "Hint for the matching pairs game"
+  },
+  "adventureStepDone": "You did it!",
+  "@adventureStepDone": {
+    "description": "Title after finishing one step"
+  },
+  "adventureNextStep": "Next step",
+  "@adventureNextStep": {
+    "description": "Button that starts the next step of the path"
+  },
+  "adventureStep": "Step {step} of {total}",
+  "@adventureStep": {
+    "description": "How far the child has come on the path",
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
   }
 }

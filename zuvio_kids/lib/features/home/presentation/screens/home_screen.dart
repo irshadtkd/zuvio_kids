@@ -22,6 +22,8 @@ import 'package:zuvio_kids/core/widgets/kid_idle.dart';
 import 'package:zuvio_kids/core/widgets/level_badge.dart';
 import 'package:zuvio_kids/core/widgets/streak_badge.dart';
 import 'package:zuvio_kids/features/achievements/presentation/providers/achievements_provider.dart';
+import 'package:zuvio_kids/features/adventure/presentation/providers/adventure_provider.dart';
+import 'package:zuvio_kids/features/adventure/presentation/widgets/adventure_banner.dart';
 import 'package:zuvio_kids/features/alphabet/presentation/providers/alphabet_provider.dart';
 import 'package:zuvio_kids/features/animals/presentation/providers/animals_provider.dart';
 import 'package:zuvio_kids/features/colors/presentation/providers/colors_provider.dart';
@@ -200,6 +202,7 @@ class HomeScreen extends ConsumerWidget {
     await ref.read(appThemeNotifierProvider.notifier).resetToDefault();
     await ref.read(streakNotifierProvider.notifier).clear();
     await ref.read(stickersNotifierProvider.notifier).clear();
+    await ref.read(adventureProgressNotifierProvider.notifier).clear();
     await ref.read(achievementsNotifierProvider.notifier).clearAll();
     if (!context.mounted) return;
     Navigator.pushNamedAndRemoveUntil(
@@ -340,13 +343,22 @@ class HomeScreen extends ConsumerWidget {
               ),
               const SizedBox(height: 12),
 
-              // ── Listen & Play ─────────────────────────────────────────
-              ListenPlayBanner(
-                friendAvatar: avatar,
-                onTap: () {
-                  ref.read(listeningNotifierProvider.notifier).start();
-                  Navigator.pushNamed(context, AppRoutes.listening);
-                },
+              // ── Adventure Path + Listen & Play ────────────────────────
+              _HomeBanners(
+                adventure: AdventureBanner(
+                  starsByStop:
+                      ref.watch(adventureProgressNotifierProvider).valueOrNull ??
+                          const {},
+                  onTap: () =>
+                      Navigator.pushNamed(context, AppRoutes.adventure),
+                ),
+                listenAndPlay: ListenPlayBanner(
+                  friendAvatar: avatar,
+                  onTap: () {
+                    ref.read(listeningNotifierProvider.notifier).start();
+                    Navigator.pushNamed(context, AppRoutes.listening);
+                  },
+                ),
               ),
               const SizedBox(height: 18),
 
@@ -437,6 +449,39 @@ class HomeScreen extends ConsumerWidget {
     ),
   ),
 );
+  }
+}
+
+/// The two big play buttons: stacked, or side by side on wide screens.
+class _HomeBanners extends StatelessWidget {
+  const _HomeBanners({required this.adventure, required this.listenAndPlay});
+
+  final Widget adventure;
+  final Widget listenAndPlay;
+
+  @override
+  Widget build(BuildContext context) {
+    final isWide = context.kidLayout(
+      phone: false,
+      upright: false,
+      sideways: true,
+    );
+    if (isWide) {
+      return Row(
+        children: [
+          Expanded(child: adventure),
+          const SizedBox(width: AppSizes.gapM),
+          Expanded(child: listenAndPlay),
+        ],
+      );
+    }
+    return Column(
+      children: [
+        adventure,
+        const SizedBox(height: AppSizes.gapM),
+        listenAndPlay,
+      ],
+    );
   }
 }
 

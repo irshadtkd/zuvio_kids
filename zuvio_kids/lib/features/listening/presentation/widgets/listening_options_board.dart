@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:zuvio_kids/core/constants/app_colors.dart';
 import 'package:zuvio_kids/core/constants/app_sizes.dart';
 import 'package:zuvio_kids/core/theme/app_theme_palette.dart';
+import 'package:zuvio_kids/core/widgets/fitted_tiles.dart';
 import 'package:zuvio_kids/core/widgets/kid_answer_reaction.dart';
 import 'package:zuvio_kids/core/widgets/kid_bounce.dart';
 import 'package:zuvio_kids/core/widgets/kid_idle.dart';
 import 'package:zuvio_kids/core/widgets/kid_pop_in.dart';
 import 'package:zuvio_kids/features/listening/domain/entities/listening_question.dart';
 import 'package:zuvio_kids/features/listening/presentation/providers/listening_state.dart';
-import 'package:zuvio_kids/features/listening/presentation/widgets/fitted_tiles.dart';
 import 'package:zuvio_kids/features/listening/presentation/widgets/listening_item_visual.dart';
 
 /// Big picture cards to choose from. After a wrong pick, the right card

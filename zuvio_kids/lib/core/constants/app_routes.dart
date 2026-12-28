@@ -27,4 +27,6 @@ abstract final class AppRoutes {
   static const String trophyRoom = '/trophy-room';
   static const String listening = '/listening';
   static const String stickers = '/stickers';
+  static const String adventure = '/adventure';
+  static const String adventureGame = '/adventure/game';
 }

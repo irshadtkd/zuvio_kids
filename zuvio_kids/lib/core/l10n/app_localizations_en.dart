@@ -991,4 +991,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get btnErase => 'Erase';
+
+  @override
+  String get adventureTitle => 'Adventure Path';
+
+  @override
+  String get adventureAllDone => 'You finished the path!';
+
+  @override
+  String get adventureMapGuide => 'Tap the animal that wiggles!';
+
+  @override
+  String get adventureOddHint => 'Which one is different?';
+
+  @override
+  String get adventurePatternHint => 'What comes next?';
+
+  @override
+  String get adventureLetterHint => 'Which letter does it start with?';
+
+  @override
+  String get adventureMoreHint => 'Which one has more?';
+
+  @override
+  String get adventureMemoryHint => 'Find two the same!';
+
+  @override
+  String get adventureStepDone => 'You did it!';
+
+  @override
+  String get adventureNextStep => 'Next step';
+
+  @override
+  String adventureStep(int step, int total) {
+    return 'Step $step of $total';
+  }
 }

@@ -1001,4 +1001,39 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get btnErase => 'മായ്ക്കുക';
+
+  @override
+  String get adventureTitle => 'സാഹസിക പാത';
+
+  @override
+  String get adventureAllDone => 'പാത പൂർത്തിയാക്കി!';
+
+  @override
+  String get adventureMapGuide => 'ഇളകുന്ന മൃഗത്തെ തൊടൂ!';
+
+  @override
+  String get adventureOddHint => 'വ്യത്യസ്തമായത് ഏത്?';
+
+  @override
+  String get adventurePatternHint => 'അടുത്തത് എന്താണ്?';
+
+  @override
+  String get adventureLetterHint => 'ഇംഗ്ലീഷിൽ ആദ്യ അക്ഷരം ഏത്?';
+
+  @override
+  String get adventureMoreHint => 'കൂടുതൽ ഉള്ളത് ഏതിൽ?';
+
+  @override
+  String get adventureMemoryHint => 'ഒരുപോലെയുള്ള രണ്ടെണ്ണം കണ്ടെത്തൂ!';
+
+  @override
+  String get adventureStepDone => 'നന്നായി ചെയ്തു!';
+
+  @override
+  String get adventureNextStep => 'അടുത്ത പടി';
+
+  @override
+  String adventureStep(int step, int total) {
+    return 'പടി $step / $total';
+  }
 }

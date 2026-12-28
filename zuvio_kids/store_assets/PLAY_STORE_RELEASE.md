@@ -1,6 +1,6 @@
 # Releasing ZuvioKids on Google Play
 
-App ID: `com.zuvio.kids` (permanent after the first upload). Version: `1.0.0+1`.
+App ID: `com.zuvio.kids` (permanent after the first upload). Version: `2.0.0+2`.
 For every later upload, raise the number after `+` in `pubspec.yaml`.
 
 ## 1. Test first
@@ -45,6 +45,8 @@ Letters, numbers, shapes, colors and animal sounds for Pre-KG, LKG and UKG.
 ZuvioKids makes first learning feel like play. A friendly animal reads every
 instruction out loud, so children can play before they can read.
 
+- Adventure Path: 15 small steps with odd one out, patterns, first letters,
+  which has more and matching pairs. Each step opens the next
 - Alphabet: hear, trace and match letters
 - Numbers: count, trace and revise
 - Shapes and colors: find, match and paint
@@ -61,6 +63,10 @@ freesound.org/s/35143, CC BY 4.0 (creativecommons.org/licenses/by/4.0), trimmed.
 
 **Images:** icon `PlayStore_icon_512.png`, banner `PlayStore_banner_1024x500.png`,
 and real phone and tablet screenshots that you take from the running app.
+
+**What's new (2.0.0):**
+New Adventure Path! 15 small steps with five new kinds of learning game, from
+matching pairs to patterns. Finish a step to win stars and open the next one.
 
 ## 5. App content answers in Play Console
 

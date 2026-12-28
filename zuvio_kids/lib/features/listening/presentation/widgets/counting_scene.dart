@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:zuvio_kids/core/constants/app_colors.dart';
 import 'package:zuvio_kids/core/theme/app_text_styles.dart';
 import 'package:zuvio_kids/core/utils/kid_sound_service.dart';
+import 'package:zuvio_kids/core/widgets/fitted_tiles.dart';
 import 'package:zuvio_kids/core/widgets/kid_bounce.dart';
 import 'package:zuvio_kids/core/widgets/kid_pop_in.dart';
 import 'package:zuvio_kids/features/listening/data/datasources/listening_question_data.dart';
 import 'package:zuvio_kids/features/listening/domain/entities/listening_question.dart';
-import 'package:zuvio_kids/features/listening/presentation/widgets/fitted_tiles.dart';
 import 'package:zuvio_kids/features/listening/presentation/widgets/listening_item_visual.dart';
 
 /// Animals to count. Each tap gives the next animal its number and says it.

@@ -1430,5 +1430,57 @@
   "btnErase": "മായ്ക്കുക",
   "@btnErase": {
     "description": "Button that confirms erasing all progress"
+  },
+  "adventureTitle": "സാഹസിക പാത",
+  "@adventureTitle": {
+    "description": "Name of the step-by-step path of learning games"
+  },
+  "adventureAllDone": "പാത പൂർത്തിയാക്കി!",
+  "@adventureAllDone": {
+    "description": "Shown when every step of the path is finished"
+  },
+  "adventureMapGuide": "ഇളകുന്ന മൃഗത്തെ തൊടൂ!",
+  "@adventureMapGuide": {
+    "description": "Guide text on the Adventure Path screen"
+  },
+  "adventureOddHint": "വ്യത്യസ്തമായത് ഏത്?",
+  "@adventureOddHint": {
+    "description": "Hint for the odd one out game"
+  },
+  "adventurePatternHint": "അടുത്തത് എന്താണ്?",
+  "@adventurePatternHint": {
+    "description": "Hint for the pattern game"
+  },
+  "adventureLetterHint": "ഇംഗ്ലീഷിൽ ആദ്യ അക്ഷരം ഏത്?",
+  "@adventureLetterHint": {
+    "description": "Hint for the first letter game"
+  },
+  "adventureMoreHint": "കൂടുതൽ ഉള്ളത് ഏതിൽ?",
+  "@adventureMoreHint": {
+    "description": "Hint for the which has more game"
+  },
+  "adventureMemoryHint": "ഒരുപോലെയുള്ള രണ്ടെണ്ണം കണ്ടെത്തൂ!",
+  "@adventureMemoryHint": {
+    "description": "Hint for the matching pairs game"
+  },
+  "adventureStepDone": "നന്നായി ചെയ്തു!",
+  "@adventureStepDone": {
+    "description": "Title after finishing one step"
+  },
+  "adventureNextStep": "അടുത്ത പടി",
+  "@adventureNextStep": {
+    "description": "Button that starts the next step of the path"
+  },
+  "adventureStep": "പടി {step} / {total}",
+  "@adventureStep": {
+    "description": "How far the child has come on the path",
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
   }
 }

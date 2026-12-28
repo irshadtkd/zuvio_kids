@@ -1939,6 +1939,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Erase'**
   String get btnErase;
+
+  /// Name of the step-by-step path of learning games
+  ///
+  /// In en, this message translates to:
+  /// **'Adventure Path'**
+  String get adventureTitle;
+
+  /// Shown when every step of the path is finished
+  ///
+  /// In en, this message translates to:
+  /// **'You finished the path!'**
+  String get adventureAllDone;
+
+  /// Guide text on the Adventure Path screen
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the animal that wiggles!'**
+  String get adventureMapGuide;
+
+  /// Hint for the odd one out game
+  ///
+  /// In en, this message translates to:
+  /// **'Which one is different?'**
+  String get adventureOddHint;
+
+  /// Hint for the pattern game
+  ///
+  /// In en, this message translates to:
+  /// **'What comes next?'**
+  String get adventurePatternHint;
+
+  /// Hint for the first letter game
+  ///
+  /// In en, this message translates to:
+  /// **'Which letter does it start with?'**
+  String get adventureLetterHint;
+
+  /// Hint for the which has more game
+  ///
+  /// In en, this message translates to:
+  /// **'Which one has more?'**
+  String get adventureMoreHint;
+
+  /// Hint for the matching pairs game
+  ///
+  /// In en, this message translates to:
+  /// **'Find two the same!'**
+  String get adventureMemoryHint;
+
+  /// Title after finishing one step
+  ///
+  /// In en, this message translates to:
+  /// **'You did it!'**
+  String get adventureStepDone;
+
+  /// Button that starts the next step of the path
+  ///
+  /// In en, this message translates to:
+  /// **'Next step'**
+  String get adventureNextStep;
+
+  /// How far the child has come on the path
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total}'**
+  String adventureStep(int step, int total);
 }
 
 class _AppLocalizationsDelegate

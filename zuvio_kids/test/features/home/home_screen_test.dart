@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zuvio_kids/core/l10n/app_localizations.dart';
 import 'package:zuvio_kids/core/utils/kid_sound_service.dart';
 import 'package:zuvio_kids/core/widgets/kid_screen_scaler.dart';
+import 'package:zuvio_kids/features/adventure/presentation/widgets/adventure_banner.dart';
 import 'package:zuvio_kids/features/home/presentation/screens/home_screen.dart';
 import 'package:zuvio_kids/features/home/presentation/widgets/category_card.dart';
 import 'package:zuvio_kids/features/listening/presentation/widgets/listen_play_banner.dart';
@@ -18,7 +19,7 @@ const _sizes = {
 
 void main() {
   for (final MapEntry(key: name, value: size) in _sizes.entries) {
-    testWidgets('Home shows Listen & Play and lessons on a $name',
+    testWidgets('Home shows games and lessons on a $name',
         (tester) async {
       SharedPreferences.setMockInitialValues({});
       KidSoundService.instance.setMuted(true);
@@ -40,6 +41,7 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
       await tester.pump(const Duration(seconds: 1));
 
+      expect(find.byType(AdventureBanner), findsOneWidget);
       expect(find.byType(ListenPlayBanner), findsOneWidget);
       expect(find.byType(CategoryCard), findsNWidgets(6));
       expect(tester.takeException(), isNull);
